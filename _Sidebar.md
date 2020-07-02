@@ -13,7 +13,6 @@
 
 * [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC)
 * [RQt](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC-RQt)
-   * What is RQt?
    * Overview of Architecture
    * Setting Layout
    * RQt IO
