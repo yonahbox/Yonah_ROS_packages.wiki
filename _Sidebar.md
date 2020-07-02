@@ -1,6 +1,6 @@
 # Yonah ROS Wiki
 
-* [Home](https://github.com/yonahbox/Yonah_ROS_packages)
+[Home](https://github.com/yonahbox/Yonah_ROS_packages)
 
 ### Installation Procedure
 
