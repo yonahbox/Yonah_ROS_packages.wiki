@@ -12,9 +12,17 @@
 ### Ground Control System (GCS)
 
 * [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC)
+* General Operating Information
+   * First-time setup
+   * Prepare-For-Flight (PFF) procedures
+* SBD Link
+* SMS Link
+* Telegram Link
+* Mission Handling
+* Identifiers
 * [RQt](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC-RQt)
    * Overview of Architecture
    * Setting Layout
    * RQt IO
- 
+* Statustext Handling
 
