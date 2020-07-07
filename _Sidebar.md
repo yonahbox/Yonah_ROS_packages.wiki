@@ -2,22 +2,48 @@
 
 [Home](https://github.com/yonahbox/Yonah_ROS_packages)
 
-### Installation Procedure
+## Installation Procedure
 
 * Getting Started
 * Required Packages
 * Installation on Ubuntu 16.04
 * Installation on Ubuntu 20.04
 
-### Ground Control System (GCS)
+## Ops Ground Control (OGC)
 
-* [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC)
-* General Operating Information
-   * First-time setup
-   * Prepare-For-Flight (PFF) procedures
+### [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC)
+
+### Setup
+
+* Integrating a new aircraft
+* Integrating a new GCS
+* Establishing a delivery node
+
+### Daily Operation
+
+* Prepare for Flight (PFF)
+* Before Push-Out (BPO)
+* During Flight
+* Post Flight
+* Post Crash
+* Misc
+
+### Maintenance
+
+* Data top-up
+* Rock Seven Credits top-up
+* Adding a new aircraft/GCS
+
+### Development
+
 * SBD Link
 * SMS Link
 * Telegram Link
+* Despatchers
+   * Message Headers
+   * Message List
+   * Regular Payload Design
+   * Link Switching Logic
 * Mission Handling
 * Identifiers
 * [RQt](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC-RQt)
@@ -25,4 +51,3 @@
    * Setting Layout
    * RQt IO
 * Statustext Handling
-
