@@ -11,7 +11,7 @@
 
 ## Ops Ground Control (OGC)
 
-### [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC)
+### [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Ops-Ground-Control-(OGC))
 
 ### Setup
 
