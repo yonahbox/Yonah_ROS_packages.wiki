@@ -1,18 +1,18 @@
 # Introduction
 
-The Ops Ground Control (OGC) is Yonah's custom ground control station to be used in operations.
+The Ops Ground Control (OGC) is Yonah's custom ground control station (GCS) to be used in operations.
 
 Note that this is different from the ground control that is used for technical development (MAVProxy)
 
 # Background
 
-Existing GCSes such as MAVProxy and Mission Planner provide low-latency, high-fidelity control over MAVlink. This has served Yonah well in technical development (see the Data Tech workspace for more details)
+Existing GCS such as MAVProxy and Mission Planner provide low-latency, high-fidelity control over MAVlink. This has served Yonah well in technical development (see the Data Tech workspace for more details)
 
 However, they have their drawbacks when it comes to actual operations:
 
-* **Clunky**: The proliferation of MAVlink data can be overwhelming to a new user. This is not helpful in operations where efficiency is key. At the end of the day, the ground operator only needs a few key information and commands to do their job
+* **Clunky**: The proliferation of MAVlink data can be overwhelming. This is not helpful in operations where efficiency is key. At the end of the day, the ground controllers only need key information and commands to do their job
 * **Multi-aircraft handling**: Most existing GCS do not have the ability to monitor and control multiple UAVs from a single terminal
-* **Difficult to operate in Yonah's operations context**: Yonah's ops require the GCS to provide reliable, long-range communication in rural environments, where cellular data may not always be available
+* **Inflexible for Yonah's operations context**: Yonah requires long-range communication that can be customized for operation in rural environments (e.g. it must be reliable even without cellular coverage). It is difficult for existing GCS to meet such requirements
 
 The OGC serves to tackle the problems stated above.
 
@@ -31,7 +31,7 @@ The OGC serves to tackle the problems stated above.
 * Telegram (Cellular Data) Telemetry
 * Identifiers
 
-**Wang HuaChen**
+**Wang Huachen**
 * Mission Handling
 * Statustext Handling
 * SMS Telemetry
