@@ -1,1 +1,0 @@
-This is a placeholder for the Ops Ground Control (OGC) Workspace
