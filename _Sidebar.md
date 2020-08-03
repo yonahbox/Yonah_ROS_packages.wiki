@@ -6,7 +6,6 @@
 
 * Getting Started
 * Required Packages
-* Installation on Ubuntu 16.04
 * Installation on Ubuntu 20.04
 
 ## Ops Ground Control (OGC)
@@ -36,7 +35,7 @@
 
 ### Development
 
-* SBD Link
+* [SBD Link](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SBD-Link)
 * SMS Link
 * Telegram Link
 * Despatchers
