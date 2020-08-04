@@ -47,8 +47,5 @@
 * Mission Handling
 * Identifiers
 * [RQt](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC-RQt)
-   * Overview of Architecture
-   * Setting Layout
-   * RQt IO
 * [Statustext Handling](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Statustext)
 * [RFF](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF)
