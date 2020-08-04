@@ -46,3 +46,18 @@ The output to UI is basically displaying the data received. This is mainly handl
 The output to ground despatcher is in the form of a command. These are the messages that you want the aircraft to receive and do something with it. Example of such messages is ARM commands, ping and load waypoint command. These messages are written in the command_window file
 
 The identifiers file is a .json file that lists down all the information of identified aircraft and GCSs. The rqt uses ROS service client call in order to obtain the identified aircraft and overwrite the values with the new values that the user input.
+
+## Miscellaneous
+Miscellaneous features are additional features which are not essential to the main function of rqt. These are mostly cautionary messages, checklists or other supporting features. 
+
+### Checklists
+
+Checklist code is located in checklist_window, and its main purpose is for the operator to have an in-built pre-flight checklist function. Before the operator completes the checklist of an aircraft, the ARM button would give a warning sign. This is to ensure that the pre-flight checklist has been conducted.
+
+### ROS log reader
+
+This function is to enable users to open a ROS log and read it in a clearer format. The feature, therefore, splits each ROS log message into the source of the message, the severity level, timestamp, and the message itself and display it in a table format with a condensed message. This is to allow the user to read the logs easily and scroll through the entire log faster.
+
+### Telegram Sync Method
+
+This function is responsible to sync the waypoint and identifiers folder between the GCS and a target aircraft.
