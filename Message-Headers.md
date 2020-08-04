@@ -2,7 +2,7 @@
 
 Every message transmitted across the OGC's links come with their own message headers. A breakdown of the headers is as shown:
 
-![Message-Headers](images/development/despatchers/message-headers/message-headers.png)
+![Message-Headers](images/ogc/development/despatchers/message-headers/message-headers.png)
 
 * **Rockblock Prefix**: This is the prefix which is attached when sending messages using the RB-2-RB method over the SBD Link
     * When sending a binary compressed regular payload, the Rockblock Prefix takes the following form: **"RB" + <serial number of recipient Rockblock>** in bytes form.

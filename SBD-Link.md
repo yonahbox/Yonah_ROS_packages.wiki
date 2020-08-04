@@ -17,7 +17,7 @@ Because of this, the SBD link should not be relied on as a reliable, low latency
 
 A pair of [Rockblock 9603](https://www.rock7.com/products/rockblock-9603-compact-plug-play-satellite-transmitter) modems are required to communicate over the Iridium constellation.
 
-![Rockblock 9603](images/development/sbd-link/9603.jpeg)
+![Rockblock 9603](images/ogc/development/sbd-link/9603.jpeg)
 
 One Rockblock is installed on the aircraft, and connected to the companion computer's USB port through a [FTDI-USB cable](https://www.rock7.com/shop-product-detail?productId=54). The other Rockblock is connected to the GCS USB port using a similar cable. Make sure that both Rockblocks have a clear view of the sky during operation.
 
@@ -38,11 +38,11 @@ The following diagrams, taken from PaulZC's [Iridium 9603 Beacon Project](https:
 
 **Server Method (with internet)**:
 
-![Server Method](images/development/sbd-link/Beacon_with_Internet.jpeg)
+![Server Method](images/ogc/development/sbd-link/Beacon_with_Internet.jpeg)
 
 **RB-2-RB Method (without internet)**:
 
-![RB-2-RB Method](images/development/sbd-link/Beacon_without_Internet.jpeg)
+![RB-2-RB Method](images/ogc/development/sbd-link/Beacon_without_Internet.jpeg)
 
 @TODO: Replace with our own image
 
