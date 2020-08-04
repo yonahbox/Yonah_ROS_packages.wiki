@@ -18,12 +18,31 @@ For waypoint_window and aircraft_info, the python file is purely for UI purposes
 Other than the main 3 sections on the main-page of rqt, there are other UI elements such as pop-up windows and warning-windows. These are located in the popup_window.py file.
 
 ## Input Output (I/O)
-###Input
+### Input
 The rqt receives input from several sources. These sources are:
 
 - Ground Despatcher
 - Status Text Handler
 
-Ground despatcher publishes information to rqt through ROS publisher/subscriber function. rqt receives 2 types of message from ground despatcher, namely Regular Payload and On Demand text. 
+Ground despatcher publishes information to rqt through ROS publisher/subscriber function. rqt receives 2 types of message from ground despatcher, namely Regular Payload and On-Demand text. 
 
-Regular Payload is a message type that consists of crucial aircraft information such as airspeed, altitude, GPS location, etc (more on RegularPayload link here). The ground dispatcher takes the message, decode it and send it to rqt through the ogc/from_despatcher/regular topic. The rqt then receives the message, obtain the aircraft id of the sender and display all the relevant information to the respective UI elements. For example, the current waypoint and the total waypoint is used to display the waypoint progress bar, and altitude is displayed both in the summary page and in the individual aircraft page.
+- Regular Payload is a message type that consists of crucial aircraft information such as airspeed, altitude, GPS location, etc (more on RegularPayload link here). The ground dispatcher takes the message, decode it and send it to rqt through the ogc/from_despatcher/regular topic. The rqt then receives the message, obtain the aircraft id of the sender and display all the relevant information to the respective UI elements. For example, the current waypoint and the total waypoint is used to display the waypoint progress bar, and altitude is displayed both in the summary page and in the individual aircraft page.
+
+- On-Demand messages are miscellaneous texts that do not belong to Regular Payload or Status Text. It generally consists of confirmation messages or error messages. The rqt displays these on-demand messages in the text boxes located at the top of the summary_window. If the on-demand texts are from an aircraft, it will display it with the aircraft ID. For example, "Aircraft 1: ARM Command received".
+
+Status Text Handler
+Status Text Handler is a function that decodes the message received from Air Despatcher that informs the state of the aircraft (entering VTOL mode, moving to waypoint 6, etc)
+- The rqt receives messages from status text handler in the form of a string that has the message type, sender id and the timestamp along with the main message. rqt then split this message and display only the sender id, message type and the message itself to the text boxes. Sample of a status text message is "Aircraft 2 [INFO]: Executing VTOL Transition"
+
+### Output
+rqt's output can be generally classified into 3 types. These are:
+
+- Output to UI display
+- Output to gnd_despatcher
+- Output to identifiers
+
+The output to UI is basically displaying the data received. This is mainly handled in the my_module file where each input message (such as airspeed, altitude, on-demand messages)
+
+The output to ground despatcher is in the form of a command. These are the messages that you want the aircraft to receive and do something with it. Example of such messages is ARM commands, ping and load waypoint command. These messages are written in the command_window file
+
+The identifiers file is a .json file that lists down all the information of identified aircraft and GCSs. The rqt uses ROS service client call in order to obtain the identified aircraft and overwrite the values with the new values that the user input.
