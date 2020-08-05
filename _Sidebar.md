@@ -37,7 +37,7 @@
 
 * [SBD Link](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SBD-Link)
 * SMS Link
-* Telegram Link
+* [Telegram Link](Telegram-Link.md)
 * Despatchers
    * [Message Headers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Message-Headers)
    * Message List
