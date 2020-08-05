@@ -8,13 +8,27 @@ As statustext is text, some of them are long and it is not cost-efficient to sen
 
 # Code architecture
 
-## On the airplane
+## On the aircraft
 
-placeholder
+The statustext node on the aircraft subscribes to the `/mavros/statustext/recv/` topic and converts relevant statustext to 4 alphanumeric fields for efficient communication. 
 
-## On the ground control software
+1. Prefix
+    This includes I (info), W (warning) and E (error) and it will be shown on the RQT along with different coloured text so that the operator is able to focus on the statustext which may require immediate attention. 
 
-placeholder
+2. Type
+    Type is a single digit assigned to Throttle, Mission, Waypoint, Transition, Land, Baro, GPS, VTOL, PreArm and Compass. They are the category which the statustext belongs to. 
+
+3. Status
+    Status determines the actual message that the statustext contains and is specific to each type. For example, a status of 1 in the Throttle type implies that the throttle has been armed. 
+
+4. Details
+    Details will contain the additional information that is required in a float. This usually includes distances such as the distance to the next waypoint. If there are no details, this field will be left as 0. 
+
+The 4 fields will then have the normal message headers (@TODO: LINK) added to them in the despatcher node and sent via the various links to the ground control station for decoding. 
+
+## On the ground control station
+
+On the ground control station, the message is decoded using the same dictionary and converted into readable strings to be displayed on the GUI. 
 
 # Misc
 
@@ -56,7 +70,7 @@ placeholder
 >		223 : "Engine Control", 
 >		3000 : "VTOL Transition", 
 >	### 2 : Waypoint
->		# No handling here
+>		No handling here
 >	### 3 : Transition
 >		0 : "Transition done", 
 >		1 : "Reached transition speed ", 
