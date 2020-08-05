@@ -39,5 +39,25 @@ Sample of Regular Payload
 | 18      | signed char    | total waypoint             | 10           | Total waypoint loaded                                                                                                       | -     |
 | 19      | unsigned int   | UNIX timestamp             | 1591089280   |                                                                                                                             | s     |
 ## Annex A:
-
-[ArduPilot custom Nodes](https://www.notion.so/1e8e042b467c4125814c973058321c70)
+| Numeric | String       |
+|---------|--------------|
+| 0       | MANUAL       |
+| 1       | CIRCLE       |
+| 2       | STABILIZE    |
+| 3       | TRAINING     |
+| 4       | ACRO         |
+| 5       | FBWA         |
+| 6       | FBWB         |
+| 7       | CRUISE       |
+| 8       | AUTOTUNE     |
+| 10      | AUTO         |
+| 11      | RTL          |
+| 12      | LOITER       |
+| 14      | LAND         |
+| 15      | GUIDED       |
+| 16      | INITIALISING |
+| 17      | QSTABILIZE   |
+| 18      | QHOVER       |
+| 19      | QLOITER      |
+| 20      | QLAND        |
+| 21      | QRTL         |
