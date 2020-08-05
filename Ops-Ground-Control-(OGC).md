@@ -8,13 +8,19 @@ Note that this is different from the ground control that is used for technical d
 
 Existing GCS such as MAVProxy and Mission Planner provide low-latency, high-fidelity control over MAVlink. This has served Yonah well in technical development (see the Data Tech workspace for more details)
 
-However, they have their drawbacks when it comes to actual operations:
+![MAVProxy](images/ogc/overview/mavproxy_linux.jpg)
 
-* **Clunky**: The proliferation of MAVlink data can be overwhelming. This is not helpful in operations where efficiency is key. At the end of the day, the ground controllers only need key information and commands to do their job
-* **Multi-aircraft handling**: Most existing GCS do not have the ability to monitor and control multiple UAVs from a single terminal
-* **Inflexible for Yonah's operations context**: Yonah requires long-range communication that can be customized for operation in rural environments (e.g. it must be reliable even without cellular coverage). It is difficult for existing GCS to meet such requirements
+_MAVProxy on Ubuntu. Image from [MAVProxy documentation](https://ardupilot.github.io/MAVProxy/html/index.html)_
 
-The OGC serves to tackle the problems stated above.
+However, they have their drawbacks when it comes to actual operations: The proliferation of MAVlink data can be clunky and overwhelming, and existing solutions are not suited for multi-aircraft, rural operations.
+
+Yonah's OGC serves to value add on the following:
+
+* **User-friendly**: At the end of the day, the ground controllers only need certain key information and commands to do their job; acccess to all MAVlink data is not essential. A efficient, user-friendly interface is more important.
+* **Multi-aircraft handling**: Provide the ability to monitor and control several aircraft from a single GCS
+* **Flexible, long-range comms**: Provide reliable, long-range communication that can adapt to in rural environments; for example, being able to work with and without cellular coverage
+
+![NEMO-UAV](images/ogc/overview/nemo.JPG)
 
 # Contributors
 
@@ -26,12 +32,15 @@ The OGC serves to tackle the problems stated above.
 **Petrus Kanisius Dani**
 * RQT User Interface
 * Regular Payload
+* Feedback and Debug Message Design
 
 **Rumesh Sudhaharan**
 * Telegram (Cellular Data) Telemetry
 * Identifiers
+* File Syncing
 
 **Wang Huachen**
 * Mission Handling
 * Statustext Handling
 * SMS Telemetry
+* Return-From-Flight (Rff) Ops
