@@ -29,7 +29,7 @@ Yonah's OGC serves to value add on the following:
 * SBD (Satellite) Telemetry
 * Message Headers
 
-**Petrus Kanisius Dani**
+**Dani Purwadi**
 * RQT User Interface
 * Regular Payload
 * Feedback and Debug Message Design
