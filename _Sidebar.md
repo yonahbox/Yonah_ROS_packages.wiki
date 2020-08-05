@@ -10,7 +10,7 @@
 
 ## Ops Ground Control (OGC)
 
-### [Overview](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Ops-Ground-Control-(OGC))
+### [Overview](Ops-Ground-Control-(OGC))
 
 ### Setup
 
@@ -35,17 +35,18 @@
 
 ### Development
 
-* [SBD Link](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SBD-Link)
-* [SMS Link](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SMS-Link)
+* [SBD Link](SBD-Link)
+* [SMS Link](SMS-Link)
 * [Telegram Link](Telegram-Link)
-* [Despatchers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Despatchers)
-   * [Message Headers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Message-Headers)
+* [Despatchers](Despatchers)
+   * [Message Headers](Message-Headers)
    * Message List
    * Regular Payload Design
    * Link Switching Logic
-* [Full Message list](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Full-Message-List)
-* Mission Handling
+* [Full Message list](Full-Message-List)
+* [Mission Handling](Mission-Handling)
+   * Mission syncing
+   * [RFF](RFF)
 * Identifiers
-* [RQt](https://github.com/yonahbox/Yonah_ROS_packages/wiki/OGC-RQt)
-* [Statustext Handling](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Statustext)
-* [RFF](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF)
+* [RQt](OGC-RQt)
+* [Statustext Handling](Statustext)
