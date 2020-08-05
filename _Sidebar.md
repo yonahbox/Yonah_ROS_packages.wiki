@@ -41,7 +41,7 @@
 * [Despatchers](Despatchers)
    * [Message Headers](Message-Headers)
    * Message List
-   * [Regular Payload Design](Regular Payload Design)
+   * [Regular Payload Design](Regular-Payload-Design)
    * Link Switching Logic
 * [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
