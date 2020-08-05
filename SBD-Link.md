@@ -178,6 +178,8 @@ The python struct module is used to perform the binary compression/uncompression
 
 ## Switching between RB-2-RB and server methods
 
+**_Note: This is a beta feature_**
+
 The SBD Ground Node is configured to switch automatically between server and RB-2-RB methods, and inform the Air Node when such a switch takes place (currently, there is no way for the air node to automatically detect whether a switch is required)
 
 The SBD Gnd Node communicates with our AWS server via an ssh connection. Any time the connection is broken - which usually occurs when cellular connection is intermittent - it triggers a switch to the RB-2-RB method, and the ground will send commands to all aircraft (via the RB-2-RB method) to switch accordingly. The logic for this can be found in the Gnd Node's `recv_msg` function.

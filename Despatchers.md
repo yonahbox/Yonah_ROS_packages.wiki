@@ -8,11 +8,11 @@ The despatcher package contains the air and ground despatcher nodes. A simplifie
 
 ![despatcher](images/ogc/development/despatchers/despatcher.png)
 
-The air despatcher extracts data from the Autopilot/MAVROS topics and compresses them into messages to be sent out via the three links. It also interprets incoming data from the links, and calls the required MAVROS services to issue commands to the aircraft. The ground despatcher performs similar actions, with the RQT GUI replacing MAVROS.
-
 # Code Architecture
 
 ## Air Despatcher
+
+The air despatcher extracts data from MAVROS topics and compresses them into messages to be sent out via the three links. It also interprets incoming data from the links, and calls the required MAVROS services to issue commands to the aircraft.
 
 ### Handling A2G Messages
 
@@ -38,12 +38,43 @@ These G2A handler functions are located in the despatcher package's G2A module. 
 
 ## Ground Despatcher
 
+The ground despatcher interprets incoming data from the links, and publishes them to the downstream interfaces (e.g. RQT, Statustext Handler). It also receives commands from the RQT GUI, prepares them and sends them out on the three links.
+
+## Handling A2G messages
+
+A2G messages are handled by `check_incoming_msgs`. The function first checks if the message is new, and rejects any "old" msgs. It then strips the headers, parses the message, and publishes it to either the RQT or Statustest Handler depending on the message type:
+
+* If the message is a regular payload, it is published to the RQT's regular payload topic
+* If the message is an encoded statustext, it is published to the statustext handler for decoding
+* If the message is a mission update message, it will trigger the sequence of events for mission file syncing **_(beta)_**
+* All other messages are published to the RQT's on-demand topic
+
+## Handling G2A messages
+
+G2A commands are handled by `handle_outgoing_msgs`.
+
+* If the command is invalid, it will publish an "Invalid Message" error to RQT
+* Otherwise, the required headers will be added to the command, and published to one of the three links (depending on the status of `self._link_select`)
+* It will then notify RQT that the command has been published to the links
+
 # Misc
 
-## Regular Payload Module
+## Interaction with other nodes
 
-## G2A Module
+Apart from the interaction with MAVROS, RQT and the three links as described above, the despatcher node also interacts with the following nodes:
 
-## Mission Handling Modules
+**RFF**: When receiving mission/wp commands, the air despatcher will publish feedback messages accordingly to the RFF node via the `ogc/to_rff` topic. The handler functions for these actions are in the G2A module. Any triggers by the RFF node (e.g. pressing the button) will also relay mission commands to the air despatcher via the `ogc/from_telegram` topic. See the [RFF documentation](RFF) for more details.
 
-# Resources
+**Statustext Handler**: The air despatcher receives encoded statustext messages from the air statustext node before forwarding them to the links. Correspondingly, the ground despatcher receives the same statustext messages from the three links, and forwards them to the ground statustext node for decoding. See the [Statustext documentation](Statustext) for more details.
+
+## Despatcher Modules
+
+Despatcher uses the following modules, which are located in the `scripts` folder of the despatcher package:
+
+**G2A**: Consolidates all G2A commands. File name: `g2a.py`. @TODO: Add instructions on how to add a new G2A command
+
+**Regular Payload**: Consolidates all handling of regular payload. File name: `regular.py`. See the [Regular Payload documentation](Regular-Payload-Design) for more details
+
+**Waypoint**: Consolidates handling of MAVROS waypoint logic (e.g. pushing a waypoint file to MAVROS). File name: `waypoint.py`. See the [Mission Handling documentation](Mission-Handling) documentation for more details
+
+**Mission Server _(deprecated)_**: Handles syncing of mission files via a centralized server. This has been deprecated in favour of other file syncing methods. 
