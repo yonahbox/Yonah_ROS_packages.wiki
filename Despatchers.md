@@ -4,7 +4,7 @@ The despatcher forms the bridge between the three links and MAVROS (for air) or 
 
 # Overview
 
-The despatcher package contains the air and ground despatcher nodes. A simplified diagram of the centralised role which they play is shown below:
+The despatcher package contains the air and ground despatcher nodes. A simplified diagram of the centralised role which they play is shown below, with the despatchers highlighted in red:
 
 ![despatcher](images/ogc/development/despatchers/despatcher.png)
 
@@ -40,7 +40,7 @@ These G2A handler functions are located in the despatcher package's G2A module. 
 
 The ground despatcher interprets incoming data from the links, and publishes them to the downstream interfaces (e.g. RQT, Statustext Handler). It also receives commands from the RQT GUI, prepares them and sends them out on the three links.
 
-## Handling A2G messages
+### Handling A2G messages
 
 A2G messages are handled by `check_incoming_msgs`. The function first checks if the message is new, and rejects any "old" msgs. It then strips the headers, parses the message, and publishes it to either the RQT or Statustest Handler depending on the message type:
 
@@ -49,7 +49,7 @@ A2G messages are handled by `check_incoming_msgs`. The function first checks if 
 * If the message is a mission update message, it will trigger the sequence of events for mission file syncing **_(beta)_**
 * All other messages are published to the RQT's on-demand topic
 
-## Handling G2A messages
+### Handling G2A messages
 
 G2A commands are handled by `handle_outgoing_msgs`.
 
