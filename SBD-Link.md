@@ -42,7 +42,7 @@ The SBD Link communicates via two methods: **Server Method** and **RB-2-RB metho
 
 ![RB-2-RB Method](images/ogc/development/sbd-link/sbd_without_internet.png)
 
-The SBD link is configured to switch automaticall between both methods depending on internet availability. See ["Switching between RB-2-RB and Server Methods" section](SBD-link/#switching-between-rb-2-rb-and-server-methods) for more details.
+The SBD link is configured to switch automatically between both methods depending on internet availability. See ["Switching between RB-2-RB and Server Methods" section](SBD-link/#switching-between-rb-2-rb-and-server-methods) for more details.
 
 Rockblock and Iridium use the following nomenclature for outgoing and incoming messages:
 
@@ -55,29 +55,31 @@ These terms are used throughout the SBD code, unless it leads to ambiguity - in 
 
 The SBD handlers are placed in the **sbd** package, and split into two nodes: **sbd_air_node** and **sbd_gnd_node**. As their names suggest, the former should be run on the air side, and the latter on the ground side.
 
-Unlike the Telegram and SMS nodes, which send and receive messages on an on-demand basis, the SBD link works on a **scheduled mailbox check basis**. This is because each mailbox check costs 1 credit, regardless of whether any data was transferred during the session.
+Unlike the Telegram and SMS nodes, which send and receive messages on an on-demand basis, the SBD link works on a **scheduled mailbox check basis**.
 
 > **Note**
 >
-> A mailbox check refers to the Rockblock modem establishing a session with the Iridium Constellation, to either send messages or check for incoming messages. The modem does not receive notifications for incoming messages, rather, they need to be requested, or "pulled" from the satellite via a mailbox check
+>A mailbox check refers to the Rockblock modem establishing a session with the Iridium Constellation, to either send messages or check for incoming messages. The modem does not receive notifications for incoming messages; rather, they need to be requested, or "pulled" from the satellite via a mailbox check
+>
+>**Each mailbox check costs 1 credit**, regardless of whether any data was transferred during the session.
 
 The implications of this design is that (1) There is an expected latency between when a outgoing message is received by the SBD node to when it is actually delivered to the Iridium constellation, and (2) There is a significant delay between the reception of each incoming message, so as to avoid cost overruns.
 
 ## SBD Air Node
 
-The SBD Air Node forms the bridge between the air despatcher and the aircraft Rockblock modem. It performs scheduled mailbox checks to receive MT messages, and send MO messages.
+The SBD Air Node forms the bridge between the air despatcher and the aircraft Rockblock modem. It performs scheduled mailbox checks to receive MT messages, and send MO messages. The behaviour is similar regardless of which method is used: Server of RB-2-RB.
 
 ### Sending MO messages
 
-The SBD Air node subscribes to the **ogc/to_sbd** topic to receive messages from the air despatcher. These messages are handled in the callback function `sbd_get_mo_msg`. If the messages are accepted, they are placed in a local MO msg buffer `self._buffer` in preparation to be pushed out to the modem (and subsequently the Iridium constellation) during the next scheduled mailbox check.
+The SBD Air node subscribes to the **ogc/to_sbd** topic to receive messages from the air despatcher. These messages are handled in the callback function `sbd_get_mo_msg`. If the messages are accepted, they are placed in a local MO msg buffer `self._buffer`.
 
 >**Important**
 >
 > If the local MO msg buffer already has a message of higher priority than the incoming msg, then the incoming msg will be dropped. Otherwise, the incoming msg will overwrite the existing msg in the buffer. The priority levels of each msg type are stored in `self._msg_priority`
 
-After the message is successfully written to the local MO buffer, it will be pushed to the Rockblock in the next scheduled mailbox check, which is handled by `sbd_check_mailbox`. After the mailbox check is complete, the function checks if any new messages have entered the local MO buffer. If no new messages were received, the local MO buffer is cleared
+The message in the local MO buffer will then be pushed to the Rockblock - and subsequently the Iridium Constellation - in the next scheduled mailbox check. This "push" is handled by `sbd_check_mailbox`. After the mailbox check is complete, the function checks if any new messages have entered the local MO buffer. If no new messages were received, the local MO buffer is cleared to prevent repeat sending of messages.
 
-> **Note**
+> **Important**
 >
 >If the mailbox check fails, the current SBD logic does not attempt to re-deliver the message, and will simply drop it. This is to prevent hogging of the local MO buffer
 >
@@ -85,11 +87,11 @@ After the message is successfully written to the local MO buffer, it will be pus
 
 ### Receiving MT messages/performing mailbox checks
 
-Receiving MT messages are done during the scheduled mailbox checks. Unlike Telegram/SMS links, which have separate functions for sending and receiving messages, the SBD link performs both actions within the same function: `sbd_check_mailbox`. The function is called at regular intervals (regulated by the `self._interval` variable) by the rospy Timer.
+Receiving MT messages is also done during the scheduled mailbox checks. Unlike Telegram/SMS links, which have separate functions for sending and receiving messages, the SBD link performs both actions within the same function, `sbd_check_mailbox`. The function is called at regular intervals (regulated by the `self._interval` variable) by the rospy Timer.
 
 > It is recommended to set this interval to anywhere between 5 - 10 minutes, so as to balance between reliability and cost of operating the link.
 
-The way the function operates has already been described in the "Sending MO messages" category: The actual mailbox check is performed by calling the pyRockblock library. The pyRockblock library then calls the corresponding callback functions within the SBD Air Node depending on whether the mailbox check was successful. For example, if the mailbox check is successful, the `rockBlockRxReceived` function is called, which publishes any received MT message to the air despatcher.
+The way the function operates is described in the "Sending MO messages" category; the actual mailbox check is performed by calling the pyRockblock library. The pyRockblock library then calls the corresponding callback functions within the SBD Air Node depending on whether the mailbox check was successful. For example, if the mailbox check is successful, the `rockBlockRxReceived` function is called, which publishes any received MT message to the air despatcher.
 
 The response from the satellite will also indicate if there are additional MT msgs waiting in the Iridium constellation. If so, further mailbox check sessions will be established to download these MT msgs until none are left.
 
@@ -97,15 +99,13 @@ The response from the satellite will also indicate if there are additional MT ms
 
 The SBD Gnd Node is the corresponding ground node that handles all communication on the SBD link. Unlike the SBD Air Node, which only communicates via an air Rockblock, the ground node communicates via both the Internet (server method) and the ground Rockblock (RB-2-RB method).
 
-To communicate via RB-2-RB, the SBD Gnd Node interacts with the ground Rockblock the same way the air node interacts with the aircraft Rockblock, and inherits code from the air node for this purpose.
-
-The difference between both nodes comes in when the server method is employed.
+To communicate via RB-2-RB, the SBD Gnd Node interacts with the ground Rockblock the same way the air node interacts with the aircraft Rockblock, and inherits code from the air node for this purpose. The difference between both nodes comes in when the server method is employed.
 
 ### Sending outgoing messages
 
 The SBD Gnd node subscribes to the **ogc/to_sbd** topic to receive messages from the gnd despatcher. These messages are handled in the callback function `send_msg`
 
-* The function first tries to send the message by doing a HTTP post to the Rock Seven server. The documentation on posting to the Rock Seven server can be found [here](https://docs.rockblock.rock7.com/reference#testinput).
+* The function first tries to send the message via HTTP post to the Rock Seven server. See relevant documentation [here](https://docs.rockblock.rock7.com/reference#testinput).
 * Should the above fail, the function falls back on the ground Rockblock, by calling the `sbd_get_mo_msg` function similar to how the sbd air node handles outgoing msgs
 
 ### Receiving incoming messages
@@ -118,7 +118,7 @@ If the server method is used, A2G data is delivered to Yonah's AWS server via HT
 
 > **Note**: The file in Yonah's AWS Instance has a buffer size of 1. It gets overwritten each time new data is received from the aircraft. Hence, the time interval between each request to the AWS Instance should be lower than the interval between mailbox checks of the air Rockblock
 
-The SBD gnd node then pulls the data from the AWS server via an ssh connection. Any time the ssh connection gets broken, it prompts the node to switch to the RB-2-RB method. The switching logic will be elaborated in greater detail below.
+The SBD gnd node then pulls the data from the AWS server via a ssh connection.
 
 ## pyRockblock Library
 
@@ -142,8 +142,6 @@ As the mailbox check can sometimes fail, measures are taken to ensure higher pro
 
 Note that in our adaptation of pyRockblock, the number of failed signal queries is reduced from 10 to 5.
 
-In addition, the `messageCheck` function also checks for two things when transferring msgs from the local MO msg buffer to the Rockblock MO buffer: (1) Whether the msg is a regular payload, which is used to determine whether binary compression of the MO msgs is required; (2) Whether the server or RB-2-RB methods are used, which is used to determine whether a Rockblock prefix is required. The handlers for this checks will explained in greater detail below.
-
 # Misc
 
 ## Handling the RB-2-RB Method
@@ -152,7 +150,7 @@ When messaging between Rockblocks, a prefix specifying the receipient's Rockbloc
 
 Each time a mailbox check is performed, the sbd nodes inform the pyRockblock `messageCheck` function whether the prefix is required, and pass it the receipient's serial number. The pyRockblock module then does the actual work of attaching the prefix.
 
-In addition, when a message is received either through pyRockblock or the SBD Gnd Node's server method (sometime, messages sent via the RB-2-RB method also end up in the server), it is first checked to see whether a Rockblock prefix is present. If so, the prefix is removed before being passed to the SBD and subsequently the despatcher nodes.
+In addition, when a message is received either through pyRockblock or the SBD Gnd Node's server method (sometimes, messages sent via the RB-2-RB method also end up in the server), it is first checked to see whether a Rockblock prefix is present. If so, the prefix is removed before being passed to the SBD and subsequently the despatcher nodes.
 
 Finally, depending on whether a message is sent in binary or plaintext form, the prefix format will differ. This has implications when it comes to binary-compression of regular payload, which will be elaborated upon in the next section.
 
@@ -184,7 +182,7 @@ _State machine detailing the switch between both methods_
 
 The SBD Ground Node is configured to switch automatically between server and RB-2-RB methods, and inform the Air Node when such a switch takes place.
 
-Any time the SSH connection between the gnd node and AWS server is broken - e.g. during intermittent cellular connection - it triggers a switch to the RB-2-RB method, and the ground will send commands to all aircraft (via the RB-2-RB method) to switch accordingly.
+Any time the SSH connection between the gnd node and AWS server is broken - e.g. during intermittent cellular connection - it triggers a switch to the RB-2-RB method. The ground will send commands to all aircraft (via the RB-2-RB method) to switch accordingly.
 
 However, informing all the aircraft to switch involves a delay due to the time intervals between the rospy Timer. This delay increases with the number of aircraft. To overcome this delay, an intermediate **switch state** is introduced; in this state, the ground side has switched to the RB-2-RB method, but is _still in the process of informing all aircraft to switch_. In this state,
 
