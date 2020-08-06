@@ -2,12 +2,12 @@
 
 This is the link which communicates over Iridium Short-Burst-Data (SBD) Satellite Telemetry.
 
-The SBD Link capitalizes on Iridium's global coverage to allow communication from anywhere across the globe. It is designed to allow communication in regions without cellular coverage.
+The advantage of this link lies in Iridium's global network of satellites, which allows communication even in regions without cellular coverage.
 
 The main drawbacks of the SBD Link are:
 
 * High cost: Each message costs an average of 0.1 GBP (or 0.13 USD)
-* High latency: Connections to the Iridium constellation can fail for a variety of reasons, resulting in a practical latency of 3 - 5 minutes between each successful message
+* High latency: Connections to the Iridium constellation can fail for a variety of reasons, resulting in a practical latency of 5 - 10 minutes between each successful message
 
 Because of this, the SBD link should not be relied on as a reliable, low latency link (that job goes to the Telegram and SMS links). Instead, it is a last-resort link in extreme circumstances (e.g. when cellular connection is lost)
 
@@ -31,20 +31,18 @@ The SBD code communicates with the Rockblocks by sending AT commands through the
 
 The SBD Link communicates via two methods: **Server Method** and **RB-2-RB method**
 
-1. **Server Method**: Communication is done via the Rock 7 servers. The air Rockblock sends and receives messages from the Rock 7 servers, and the ground extracts data from the server without using a Rockblock. Used if cellular connection on the ground side is reliable
-2. **RB-2-RB Method**: Rockblock-to-Rockblock method.; messaging is done between the air and ground Rockblocks. Used when there is no cellular connection on the ground side.
-
-The following diagrams, taken from PaulZC's [Iridium 9603 Beacon Project](https://github.com/PaulZC/Iridium_9603_Beacon), are a good visualization of how the two methods work (imagine that the balloon is our aircraft, and the laptop is our ground):
+1. **Server Method**: Communication is done via the Rock 7 servers. Lower latency and lower cost than RB-2-RB. Used when there is internet on ground side
+2. **RB-2-RB Method**: Rockblock-to-Rockblock method; messaging is done between the air and ground Rockblocks. Higher latency and higher cost than server method. Used when there is no internet on ground side
 
 **Server Method (with internet)**:
 
-![Server Method](images/ogc/development/sbd-link/Beacon_with_Internet.jpeg)
+![Server Method](images/ogc/development/sbd-link/sbd_with_internet.png)
 
 **RB-2-RB Method (without internet)**:
 
-![RB-2-RB Method](images/ogc/development/sbd-link/Beacon_without_Internet.jpeg)
+![RB-2-RB Method](images/ogc/development/sbd-link/sbd_without_internet.png)
 
-@TODO: Replace with our own image
+The SBD link is configured to switch automaticall between both methods depending on internet availability. See ["Switching between RB-2-RB and Server Methods" section](SBD-link/#switching-between-rb-2-rb-and-server-methods) for more details.
 
 Rockblock and Iridium use the following nomenclature for outgoing and incoming messages:
 
@@ -116,11 +114,9 @@ This is handled by the `recv_msg` function.
 
 If the RB-2-RB method is used, `recv_msg` will call `sbd_check_mailbox` to perform a mailbox check, with the rest of the steps being similar to the sbd air node.
 
-If the server method is used, data is obtained from the Rock 7 server without going through the gnd Rockblock. In Yonah's application, the air Rockblock is configured to forward MO msgs via the Rock 7 server to Yonah's AWS EC2 Instance. The AWS Instance receives the data via HTTP Webhook (see the [Rock 7 docs](https://docs.rockblock.rock7.com/reference#receiving-mo-messages-via-http-webhook) on how to configure this) and stores them in a file called `/satcomms_server/buffer.txt`
+If the server method is used, A2G data is delivered to Yonah's AWS server via HTTP Webhook (see the [Rock 7 docs](https://docs.rockblock.rock7.com/reference#receiving-mo-messages-via-http-webhook) on how to configure this). The AWS Instance stores the incoming data in a file called `/satcomms_server/buffer.txt`
 
 > **Note**: The file in Yonah's AWS Instance has a buffer size of 1. It gets overwritten each time new data is received from the aircraft. Hence, the time interval between each request to the AWS Instance should be lower than the interval between mailbox checks of the air Rockblock
-
-@TODO: Add diagram to explain flow of data from Rock 7 to AWS to Gnd
 
 The SBD gnd node then pulls the data from the AWS server via an ssh connection. Any time the ssh connection gets broken, it prompts the node to switch to the RB-2-RB method. The switching logic will be elaborated in greater detail below.
 
@@ -128,9 +124,11 @@ The SBD gnd node then pulls the data from the AWS server via an ssh connection. 
 
 The pyRockblock library does the heavy lifting of interfacing directly with the Rockblock modem. It was adopted and modified from Makersnake's [pyRockblock](https://github.com/MakerSnake/pyRockBlock) module. The module is located in the sbd package, under `scripts/rockBlock.py`
 
-The scheduled mailbox checks are handled by `messageCheck`. It will first ensure that the connection status is ok, by querying the network time and checking the signal strength. Next, it pushes any pending MO messages from the local MO msg buffer to the Rockblock's MO buffer. Afterwards, it performs the mailbox check. Finally, it passes any MT msgs or error codes back to the SBD node via the callback functions.
+The scheduled mailbox checks are handled by `messageCheck`:
 
-As the mailbox check can sometimes fail, measures are taken to ensure higher probability of delivery. Makersnake's explanation of these measures in his [tutorial](http://makersnake.com/rockblock/) are more than sufficient, hence we will quote him here:
+![messageCheck function](images/ogc/development/sbd-link/sbd_pymessagecheck.png)
+
+As the mailbox check can sometimes fail, measures are taken to ensure higher probability of delivery. Makersnake's explanation of these measures in his [tutorial](http://makersnake.com/rockblock/) are sufficient to illustrate this:
 
 >"When you try to and send a message the library will first query the signal strength from the modem (AT+CSQ). The signal strength is expressed on a 0 to 5 scale, where 0 is no signal, and 5 is perfect signal – just like the signal bars on your mobile/cell phone.
 >
@@ -160,7 +158,7 @@ Finally, depending on whether a message is sent in binary or plaintext form, the
 
 ## Binary Compression of Regular Payload
 
-Rock 7's services charge 1 credit for every 50 bytes of payload sent. To save cost, every message sent across the SBD link is kept to a maximum length of 50 bytes. This can be problematic for the regular payload, which can easily reach lengths of 50 - 60 characters in plaintext form. In order to satisfy the 50 byte limit, binary compression of the regular payload - inclusive of its message headers - is essential.
+Rock 7's services charge 1 credit for every 50 bytes of payload sent. To save cost, every message sent across the SBD link is kept to a maximum length of 50 bytes. This can be problematic for the regular payload, which can easily reach lengths of 50 - 60 characters in plaintext form. In order to satisfy the 50 byte limit, binary compression of the regular payload is essential.
 
 For the time being, regular payloads are the only message type in the OGC system which require binary compression.
 
@@ -180,17 +178,21 @@ The python struct module is used to perform the binary compression/uncompression
 
 **_Note: This is a beta feature_**
 
-The SBD Ground Node is configured to switch automatically between server and RB-2-RB methods, and inform the Air Node when such a switch takes place (currently, there is no way for the air node to automatically detect whether a switch is required)
+![Switch State Machine](images/ogc/development/sbd-link/sbd_switch_state.png)
 
-The SBD Gnd Node communicates with our AWS server via an ssh connection. Any time the connection is broken - which usually occurs when cellular connection is intermittent - it triggers a switch to the RB-2-RB method, and the ground will send commands to all aircraft (via the RB-2-RB method) to switch accordingly. The logic for this can be found in the Gnd Node's `recv_msg` function.
+_State machine detailing the switch between both methods_
 
-However, informing all the aircraft to switch involves a delay, which increases with the number of aircraft. Suppose there are 5 aircraft talking to one GCS, with a mailbox check interval of 5 minutes. The time taken for the GCS to finish informing all aircraft to switch - assuming all mailbox checks are successful - is thus 25 minutes!
+The SBD Ground Node is configured to switch automatically between server and RB-2-RB methods, and inform the Air Node when such a switch takes place.
 
-To overcome this delay, an intermediate **switch state** is introduced; in this state, the ground side has switched to the RB-2-RB method, but is still in the process of informing all aircraft to switch. In this switch state, the usual timer controlling the interval between mailbox checks is paused, with the switch state carrying out mailbox checks as quickly as possible to send the switch commands to all aircraft. After this is done, the ground side exits the switch state and resumes the timer.
+Any time the SSH connection between the gnd node and AWS server is broken - e.g. during intermittent cellular connection - it triggers a switch to the RB-2-RB method, and the ground will send commands to all aircraft (via the RB-2-RB method) to switch accordingly.
 
-@TODO: Insert state machine diagram
+However, informing all the aircraft to switch involves a delay due to the time intervals between the rospy Timer. This delay increases with the number of aircraft. To overcome this delay, an intermediate **switch state** is introduced; in this state, the ground side has switched to the RB-2-RB method, but is _still in the process of informing all aircraft to switch_. In this state,
 
-While in the RB-2-RB state, the SBD gnd node will continually attempt to re-establish the ssh connection to the server (within the `recv_msg` function). If the connection is successfully re-established, the process is the reverse of the above; the ground node will enter the switch state to inform all aircraft to switch back to the server method.
+* The timer controlling the interval between mailbox checks is paused
+* Mailbox checks are carried out as quickly as possible to send the switch commands to all aircraft
+* After all commands are sent, the ground side exits the switch state and resumes the timer.
+
+While in the RB-2-RB state, the SBD gnd node will continually attempt to re-establish the ssh connection to the server. If the connection is successfully re-established, the ground node will enter the switch state to inform all aircraft to switch back to the server method.
 
 The commands used in the switch state are:
 
