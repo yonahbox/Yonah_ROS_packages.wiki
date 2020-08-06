@@ -33,16 +33,14 @@
 * Rock Seven Credits top-up
 * Adding a new aircraft/GCS
 
-### Development
+### [0evelopment](Development)
 
 * [SBD Link](SBD-Link)
 * [SMS Link](SMS-Link)
 * [Telegram Link](Telegram-Link)
 * [Despatchers](Despatchers)
    * [Message Headers](Message-Headers)
-   * Message List
    * [Regular Payload Design](Regular-Payload-Design)
-   * Link Switching Logic
 * [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
    * Mission syncing
