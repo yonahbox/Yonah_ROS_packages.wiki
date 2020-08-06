@@ -119,7 +119,7 @@ This service type returns all the editable details about a specific device. It e
 `id` is an integer specifying the identifier of the device.
 `is_air` is a boolean specifying if the device is an aircraft or a GCS. `True` represents an aircraft and `False` represents a GCS.
 
-It returns the following strings, their description is available in the [identifiers](#identifiers) section
+It returns the following strings, their description is available in the [device](#device) section
  - `label`
  - `number`
  - `imei`
@@ -143,7 +143,7 @@ It does not expect any input and return the following strings
 
 This service type is used to add a new device into the identifiers file. It is designed to be used by the rqt gui.
 
-This service expects the following input, their description is available in the [identifers](#identifiers) section
+This service expects the following input, their description is available in the [device](#device) section
 
 | Attribute | Type 		|
 | :---		| :---:		|
