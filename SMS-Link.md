@@ -24,10 +24,10 @@ The SMS link uses the gsmctl commands available to the Teltonika RUTXXX Routers 
 
 **Note:** If using different routers, make sure that the commands work on the routers used before starting the link
 
-| Command	                	| Description	|
-| :---		                	| :---			|
-| `gsmctl -S -r <MSG NO>`		|  This reads the selected message (MSG NO) stored in the router memory. The number starts at 1, with 1 being the oldest message. |
-| `gsmctl -S -d <MSG NO>`		|  This deletes the selected message (MSG NO) in the stored memory. The number starts at 1, with 1 being the oldest message. |
+| Command	                            	| Description	|
+| :---		                            	| :---			|
+| `gsmctl -S -r <MSG NO>`		            |  This reads the selected message (MSG NO) stored in the router memory. The number starts at 1, with 1 being the oldest message. |
+| `gsmctl -S -d <MSG NO>`		            |  This deletes the selected message (MSG NO) in the stored memory. The number starts at 1, with 1 being the oldest message. |
 | `gsmctl -S -s "<NUMBER> <MESSAGE>"`		|  This is the command used to send messages using the router. The message is sent and received as a string. (the data is processed by the [despatcher node](/Despatchers.md) before being sent to the links as strings) |
 
 # Code architecture
