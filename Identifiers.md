@@ -83,20 +83,20 @@ This node creates the following services
 
 | Service 						| Service Type							| Description 	|
 | :---							| :---									| :---			|
-| /identifiers/get/number		| [GetDetails](###GetDetails)			| Get phone number associated with an identifier |
-| /identifiers/get/imei 		| [GetDetails](###GetDetails)			| Get imei number associated with an identifier	|
-| /identifiers/get/serial 		| [GetDetails](###GetDetails)			| Get serial number associated with an identifier	|
-| /identifiers/get/ids 			| [GetIds](###GetIds)	 				| Get list of all ids that exist in the identifiers file |
-| /identifiers/get/telegram_id 	| [GetDetails](###GetDetails)			| Get telegram_id associated with an identifier	|
-| /identifiers/get/all 			| [GetAllDetails](###GetAllDetails)		| Get the device object associated with an identifier	|
-| /identifiers/self/imei 		| [GetSelfDetails](###GetSelfDetails)	| Get imei number of own device	|
-| /identifiers/self/serial 		| [GetSelfDetails](###GetSelfDetails)	| Get serial number of own device |
-| /identifiers/self/sbd 		| [GetSBDDetails](###GetSBDDetails)		| Get SBD details needed for SBD communication	|
-| /identifiers/add/device 		| [AddNewDevice](###AddNewDevice)		| Add a new device to the identifiers file	|
-| /identifiers/add/telegram_id 	| [EditDevice](###EditDevice)			| Add the telegram_id for an existing device	|
-| /identifiers/edit/device 		| [AddTelegramId](###AddTelegramId)		| Edit an existing device in the identifiers file	|
-| /identifiers/check/proper 	| [CheckSender](###CheckSender)			| Perform a proper check to see if message was sent by a valid sender	|
-| /identifiers/check/lazy 		| [CheckSender](###CheckSender)			| Perform a lazy check (Check message headers) to see if message was sent by a valid sender. Mainly used in SBD rockblock to rockblock communication |
+| /identifiers/get/number		| [GetDetails](#GetDetails)			| Get phone number associated with an identifier |
+| /identifiers/get/imei 		| [GetDetails](#GetDetails)			| Get imei number associated with an identifier	|
+| /identifiers/get/serial 		| [GetDetails](#GetDetails)			| Get serial number associated with an identifier	|
+| /identifiers/get/ids 			| [GetIds](#GetIds)	 				| Get list of all ids that exist in the identifiers file |
+| /identifiers/get/telegram_id 	| [GetDetails](#GetDetails)			| Get telegram_id associated with an identifier	|
+| /identifiers/get/all 			| [GetAllDetails](#GetAllDetails)		| Get the device object associated with an identifier	|
+| /identifiers/self/imei 		| [GetSelfDetails](#GetSelfDetails)	| Get imei number of own device	|
+| /identifiers/self/serial 		| [GetSelfDetails](#GetSelfDetails)	| Get serial number of own device |
+| /identifiers/self/sbd 		| [GetSBDDetails](#GetSBDDetails)		| Get SBD details needed for SBD communication	|
+| /identifiers/add/device 		| [AddNewDevice](#AddNewDevice)		| Add a new device to the identifiers file	|
+| /identifiers/add/telegram_id 	| [EditDevice](#EditDevice)			| Add the telegram_id for an existing device	|
+| /identifiers/edit/device 		| [AddTelegramId](#AddTelegramId)		| Edit an existing device in the identifiers file	|
+| /identifiers/check/proper 	| [CheckSender](#CheckSender)			| Perform a proper check to see if message was sent by a valid sender	|
+| /identifiers/check/lazy 		| [CheckSender](#CheckSender)			| Perform a lazy check (Check message headers) to see if message was sent by a valid sender. Mainly used in SBD rockblock to rockblock communication |
 
 ## Services
 
