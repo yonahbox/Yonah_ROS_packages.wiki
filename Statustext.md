@@ -4,7 +4,7 @@ MAVROS statustext contains a lot of information about the the system but not all
 
 # Overview
 
-As statustext is text, some of them are long and it is not cost-efficient to send them as-is. Instead, we use a dictionary to map them to numbers and decode on the receiving side using the same dictionary. 
+As statustext is primarily text, some are too long and it is not cost-efficient to send them as-is. Instead, we use a dictionary to encode them to a few characters. They are decoded on the receiving side using the same dictionary. 
 
 # Code architecture
 
@@ -12,23 +12,16 @@ As statustext is text, some of them are long and it is not cost-efficient to sen
 
 The statustext node on the aircraft subscribes to the `/mavros/statustext/recv/` topic and converts relevant statustext to 4 alphanumeric fields for efficient communication. 
 
-1. Prefix
-    This includes I (info), W (warning) and E (error) and it will be shown on the RQT along with different coloured text so that the operator is able to focus on the statustext which may require immediate attention. 
-
-2. Type
-    Type is a single digit assigned to Throttle, Mission, Waypoint, Transition, Land, Baro, GPS, VTOL, PreArm and Compass. They are the category which the statustext belongs to. 
-
-3. Status
-    Status determines the actual message that the statustext contains and is specific to each type. For example, a status of 1 in the Throttle type implies that the throttle has been armed. 
-
-4. Details
-    Details will contain the additional information that is required in a float. This usually includes distances such as the distance to the next waypoint. If there are no details, this field will be left as 0. 
-
-The 4 fields will then have the normal message headers (@TODO: LINK) added to them in the despatcher node and sent via the various links to the ground control station for decoding. 
+| Field     | Description	|
+| :---      | :---			|
+| Prefix    | This includes I (info), W (warning) and E (error) and it will be shown on the GUI along with different coloured text so that the operator is able to easily identify the statustext that require immediate attention. |
+| Type      | Type is a single digit assigned to Throttle, Mission, Waypoint, Transition, Land, Baro, GPS, VTOL, PreArm and Compass. These are the categories to which the statustext belong. |
+| Status    | Status determines the actual message that the statustext contains and is specific to each type. For example, a status of 1 in the Throttle type implies that the throttle has been armed. |
+| Details   | Details will contain the additional information that is required in a float. This usually includes distances such as the distance to the next waypoint. If there are no details, this field will be left as 0.0 |
 
 ## On the ground control station
 
-On the ground control station, the message is decoded using the same dictionary and converted into readable strings to be displayed on the GUI. 
+On the ground control station, the message is decoded using the same dictionary and converted into readable strings to be displayed on the GUI. The dictionary used can be found in `/scripts/gnd_statustext.py`. 
 
 # Misc
 
