@@ -33,7 +33,7 @@
 * Rock Seven Credits top-up
 * Adding a new aircraft/GCS
 
-### [0evelopment](Development)
+### [Development](Development)
 
 * [SBD Link](SBD-Link)
 * [SMS Link](SMS-Link)
