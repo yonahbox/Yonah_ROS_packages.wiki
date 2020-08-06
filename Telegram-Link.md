@@ -54,6 +54,11 @@ TDLib assigns each user a unique `user_id` which is needed to send messages to o
 
 The telegram link works by adding numbers given in the identifiers file (see identifiers section) to the contacts and then searching the contacts to get the user_id. The user_id is then stored in the identifiers file as well to avoid checking the contacts everytime.
 
+Due to the nature of the telegram link, its initialization is co-dependent on the `identifiers_server` node. The following diagram should explain the relationship
+
+
+![telegram identifiers init relationship](images/ogc/development/telegram/telegram_identifiers_init_flow.png)
+
 ### Functions
 The functions in the `Td` class are just wrappers to make it easier to interact with tdlib. A short description of what each function does is included in the script itself as comments.
 
@@ -94,7 +99,9 @@ The path to the file is also sent as a caption with the file.
 ## Adding contacts
 The link listens to the `ogc/to_telegram/contact` for `ContactInfo` messages. the information received in this topic will be added to the telegram accounts contacts.
 
-Currently only the identifiers node sends messages over this topic
+Currently only the identifiers node sends messages over this topic. The flow of events within telegram once a request to add contact is as follows
+
+![telegram add contacts](images/ogc/development/telegram/get_telegram_id_for_identifiers.png)
 
 ## Receiving messages
 
@@ -111,3 +118,5 @@ The remaining messages are handled by the link.
 	* if a text message was received from a valid sender, the contents of the message are published in the `ogc/from_telegram` topic.
 	* if a file is received from a valid sender, a request to download the file is sent and the file location is stored in the `file_locations` object.
 * An `updateFile` object contains details about file download status. If the file has completed downloading, it will be moved to the appropriate location from the `file_locations` object.
+
+![telegram download file](images/ogc/development/telegram/telegram_download_file.png)
