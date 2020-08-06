@@ -31,11 +31,11 @@ Currently, OGC supports the following message types:
 * **e**: Error level commands/messages
 
 
-See the [full message list](/Full-Message-List.md) to see which message types does each message fall under
+See the [full message list](Full-Message-List) to see which message types does each message fall under
 
 # Code Architecture
 
-The Rockblock Prefix is handled within the SBD Link Node. See the [SBD Link Documentation](/SBD-Link.md#binary-compression-of-regular-payload) on how the prefix is added.
+The Rockblock Prefix is handled within the SBD Link Node. See the [SBD Link Documentation](SBD-Link#binary-compression-of-regular-payload) on how the prefix is added.
 
 The rest of the headers are handled by the despatcher nodes.
 
