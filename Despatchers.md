@@ -28,7 +28,7 @@ Non-regular payloads - also known as "on-demand" messages, are handled in a vari
 * Special alerts are handled by `check_alerts`
 * Acknowledgment messages are handled by `_send_ack`
 
-Before publishing to the link nodes, all message first have their headers attached to them (see [Message Headers](/Message-Headers.md) documentation). The messsage is then published together with the ID number of the ground receipient, in the form of a LinkMessage.
+Before publishing to the link nodes, all message first have their headers attached to them (see [Message Headers](Message-Headers) documentation). The messsage is then published together with the ID number of the ground receipient, in the form of a LinkMessage.
 
 ### Handling G2A messages
 
