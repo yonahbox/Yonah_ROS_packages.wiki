@@ -28,7 +28,7 @@ The SMS link uses the gsmctl commands available to the Teltonika RUTXXX Routers 
 | :---		                            	| :---			|
 | `gsmctl -S -r <MSG NO>`		            |  This reads the selected message (MSG NO) stored in the router memory. The number starts at 1, with 1 being the oldest message. |
 | `gsmctl -S -d <MSG NO>`		            |  This deletes the selected message (MSG NO) in the stored memory. The number starts at 1, with 1 being the oldest message. |
-| `gsmctl -S -s "<NUMBER> <MESSAGE>"`		|  This is the command used to send messages using the router. The message is sent and received as a string. (the data is processed by the [despatcher node](/Despatchers.md) before being sent to the links as strings) |
+| `gsmctl -S -s "<NUMBER> <MESSAGE>"`		|  This is the command used to send messages using the router. The message is sent and received as a string. (the data is processed by the [despatcher node](Despatchers) before being sent to the links as strings) |
 
 # Code architecture
 
@@ -36,7 +36,7 @@ The router commands can be found in `/scripts/RuTOS.py`, and additional commands
 
 ## Sending a message
 
-The SMS-link uses the send message command `gsmctl -S -s "<NUMBER> <MESSAGE>"` to send messages in plaintext. The messages are fomatted by the [despatcher node](/Despatchers.md) to pass on metadata such as sender, timestamp etc. 
+The SMS-link uses the send message command `gsmctl -S -s "<NUMBER> <MESSAGE>"` to send messages in plaintext. The messages are fomatted by the [despatcher node](Despatchers) to pass on metadata such as sender, timestamp etc. 
 
 ## Receiving a message
 
