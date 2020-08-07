@@ -27,7 +27,7 @@ Sample of Regular Payload
 | 6       | unsigned char  | battery health             | 1            | 1 if quad-battery is healthy and 0 if unhealthy                                                                             | -     |
 | 7       | unsigned char  | fuel health                | 1            | 1 if fuel system is healthy and 0 if unhealthy                                                                              | -     |
 | 8       | unsigned char  | groundspeed                | 30           |                                                                                                                             | m/s   |
-| 9       | signed char    | latitude                   | 2            |                                                                                                                             | -     |
+| 9       | signed char    | latitude                   | 2            | integer value of the latitude                                                                                                                            | -     |
 | 10      | short          | second latitude            | 2315         |                                                                                                                             | -     |
 | 11      | unsigned char  | longitude                  | 102          |                                                                                                                             | -     |
 | 12      | short          | second longitude           | 6857         |                                                                                                                             | -     |
