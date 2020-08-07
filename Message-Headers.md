@@ -6,7 +6,7 @@ Every message transmitted across the OGC's links come with their own message hea
 
 | Header Name | Description |
 |-------------|-------------|
-| Rockblock Prefix | Serial number of receipient Rockblock. This prefix is attached **only** when sending messages using the RB-2-RB method over the SBD Link<br>When sending a binary compressed regular payload, the Rockblock Prefix takes the following form: **"RB" + <serial number of recipient Rockblock>** in bytes form.<br>When sending other messages, the Rockblock Prefix takes the following form: **"RB00" + <serial number of recipient Rockblock>**, in plaintext. |
+| Rockblock Prefix | Serial number of receipient Rockblock. This prefix is attached **only** when sending messages using the RB-2-RB method over the SBD Link<br>When sending a binary compressed regular payload, the Rockblock Prefix takes the following form: **"RB" + serial number of recipient Rockblock** in bytes form.<br>When sending other messages, the Rockblock Prefix takes the following form: **"RB00" + serial number of recipient Rockblock**, in plaintext. |
 | Msg Prefix | Lists the category which the message falls under (see "Message Types" section below) |
 | Device Type | Type of device that the message originated from.<br>1 = Originated from aircraft, 0 = originated from GCS.
 | System ID (SYS ID) | ID that is associated with the aircraft or GCS.<br>E.g. if the message originated from Aircraft 2, then this field contains "2". |
