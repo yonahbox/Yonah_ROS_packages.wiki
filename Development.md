@@ -19,15 +19,11 @@ While most packages have two separate environments - one for the aircraft and on
 
 | Package   | Node(s)        | Category   | Description						    |
 |-----------|----------------|------------|-------------------------------------|
-| telegram   | telegram_link  | link      | Handles Telegram Cellular Data Link. Symmetrical on both air and ground |
-| sms        | sms_link       | link      | Handles SMS Link. Symmetrical on both air and ground |
-| sbd        | sbd_air_node   | link      | Handles SBD Link on the air side |
-| sbd        | sbd_gnd_node   | link      | Handles SBD Link on the ground side |
-| despatcher | air_despatcher | despatcher| Consolidates message handling on air side |
-| despatcher | gnd_despatcher | despatcher| Consolidates message handling on ground side |
-| rqt_mypkg  | rqt_mypkg      | endpoints | RQT Graphical User Interface for ground operators |
-| statustext | air_statustext | misc      | Statustext Handling for air side |
-| statustext | gnd_statustext | misc      | Statustext Handling for ground side |
-| rff        | rff            | misc      | Monitoring and activation of return-from-flight button on aircraft |
-| identifiers| identifiers_server | misc      | Provisioning of key device identifiers for a given device. Symmetrical on both air and ground |
-| identifiers| syncthing      | misc      | Syncing of files between air and ground (_beta_) |
+| telegram | telegram_link | link | Handles Telegram Cellular Data Link. Symmetrical on both air and ground |
+| sms | sms_link       | link      | Handles SMS Link. Symmetrical on both air and ground |
+| sbd | sbd_air_node<br>sbd_gnd_node | link | Handles SBD Link on the air side<br>Handles SBD Link on the ground side |
+| despatcher | air_despatcher<br>gnd_despatcher | despatcher | Consolidates message handling on air side<br>Consolidates message handling on ground side |
+| rqt_mypkg | rqt_mypkg | endpoints | RQT Graphical User Interface for ground operators |
+| statustext | air_statustext<br>gnd_statustext | misc | Statustext Handling for air side<br>Statustext Handling for ground side |
+| rff | rff | misc | Monitoring and activation of return-from-flight button on aircraft |
+| identifiers| identifiers_server<br>syncthing | misc | Provisioning of key device identifiers for a given device. Symmetrical on both air and ground<br>Syncing of files between air and ground (_beta_) |
