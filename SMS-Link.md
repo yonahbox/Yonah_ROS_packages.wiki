@@ -8,7 +8,8 @@ Advantages of this link
 * Low latency compared to SBD-Link
 
 Disadvantages
-* Limited to 160 characters (cost goes up for long messages)
+* Limited to 160 characters (cost goes up for messages exceeding 160 characters)
+* Message will be split if longer than 160 characters, affecting processing
 
 # Overview
 

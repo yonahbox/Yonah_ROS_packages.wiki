@@ -41,10 +41,14 @@
 * [Despatchers](Despatchers)
    * [Message Headers](Message-Headers)
    * [Regular Payload Design](Regular-Payload-Design)
+   * [G2S Module](G2A)
 * [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
    * Mission syncing
    * [RFF](RFF)
 * [Identifiers](Identifiers)
+* File Syncing
+   * Telegram
+   * SyncThing
 * [RQt](OGC-RQt)
 * [Statustext Handling](Statustext)

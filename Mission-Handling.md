@@ -1,11 +1,23 @@
 # Introduction
 
-
+Nemo is set up to be an autonomous cargo delivery drone which is capable of safely delivering items to inaccessible areas. While ardupilot does offer automous navigation, each destination is required to have it's waypoints manually loaded before this happens. Mission handling tries to make the loading of waypoint files as seamless and easy as possible. 
 
 # Overview
 
+Mission handling does not have it's own node and is integrated into the despatcher node. It adds a few features as follows: 
+
+1. **Waypoint Folder**
+
+    The waypoint folder is a located in `home/_user_/Sync/Waypoints` and contains all the files related to the mission. This includes waypoint files as well as mission files.
+
+2. **Waypoint File**
+
+    The waypoint file is a file containing the coordinates of each waypoint along the way to a particular destination, and only contains 1 takeoff and landing. This is similar to that of 
+
+3. **Mission File**
 
 
-### Mission Syncing
 
-### [RFF](/RFF.md)
+| Command   | Description   |
+| :---      | :---          |
+|

@@ -14,7 +14,7 @@ The statustext node on the aircraft subscribes to the `/mavros/statustext/recv/`
 
 | Field     | Description	|
 | :---      | :---			|
-| Prefix    | This includes I (info), W (warning) and E (error) and it will be shown on the GUI along with different coloured text so that the operator is able to easily identify the statustext that require immediate attention. |
+| Prefix    | This includes I (info), W (warning) and E (error) and it will be shown on the GUI along with different coloured text so that the operator is able to easily identify the statustext that require immediate attention. <br>**Note:** This is different from the IWE prefixes in message headers and is only relevant to Statustext. |
 | Type      | Type is a single digit assigned to Throttle, Mission, Waypoint, Transition, Land, Baro, GPS, VTOL, PreArm and Compass. These are the categories to which the statustext belong. |
 | Status    | Status determines the actual message that the statustext contains and is specific to each type. For example, a status of 1 in the Throttle type implies that the throttle has been armed. |
 | Details   | Details will contain the additional information that is required in a float. This usually includes distances such as the distance to the next waypoint. If there are no details, this field will be left as 0.0 |
