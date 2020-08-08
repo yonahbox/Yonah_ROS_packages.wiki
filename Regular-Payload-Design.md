@@ -12,9 +12,7 @@ On the ground, `gnd_despatcher.py` receives the regular payload and parse the da
 
 ## Data Structure
 
-Sample of Regular Payload
-
-`r 1 2 0 5 0 0 0 0 37 6193 -122 -3766 5 0 0 0 0 11 1596009073`
+Sample of a Regular Payload `r 1 2 0 5 0 0 0 0 37 6193 -122 -3766 5 0 0 0 0 11 1596009073`
 
 | Entries | Data Type      | Name                       | Sample Entry | Details                                                                        | Units |
 |---------|----------------|----------------------------|--------------|--------------------------------------------------------------------------------|-------|
