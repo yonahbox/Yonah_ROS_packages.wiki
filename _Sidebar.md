@@ -49,6 +49,6 @@
 * [Identifiers](Identifiers)
 * File Syncing
    * Telegram
-   * SyncThing
+   * [SyncThing](Syncthing)
 * [RQt](OGC-RQt)
 * [Statustext Handling](Statustext)

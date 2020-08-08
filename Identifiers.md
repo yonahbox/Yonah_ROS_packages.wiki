@@ -3,10 +3,10 @@
 ## About
 To work in a multiple-aircraft scenario with multiple unique communication links, we needed an addressing method to uniquely identify each aircraft and ground control station (GCS) irrespsective of the link. We decided to identify each device with 2 integers.
 
-| Digit | Range | Description						|
-| :---:	| :---:	| :---:	 							|
-| 0		| 0,1	| 0 - Aircraft, 1 - GCS 			|
-| 1		| 1-255	| Unique integer for each device	|
+| Digit | Range | Description								|
+| :---:	| :---:	| :---	 									|
+| 0		| 0,1	| Device Type, 0 - Aircraft, 1 - GCS 		|
+| 1		| 1-255	| System ID, Unique integer for each device	|
 
 These identifiers along with their respective information are stored in a JSON file stored in `$HOME/Sync/identifiers.json`. 
 
@@ -50,7 +50,7 @@ This is the object containing all the required information about a specific devi
 | Name			| Data type	| Description	|
 | :---			| :---:		| :---			|
 | label			| string	| This is short description of the device, does not affect the code itself, it is more of a human benefit |
-| id 			| uint8_t	| unique integer identifier of the device, provided by the identifiers class when new device is created |
+| id 			| uint8_t	| unique integer identifier of the device, provided by the identifiers class when new device is created. This is the system id mentioned in the [message headers](Message-Headers) section |
 | number		| string	| Phone number associated with the device |
 | imei			| string	| IMEI number of the rockblock module for that device |
 | rb_serial		| string	| serial number of the rockblock module for that device |
@@ -103,10 +103,12 @@ This node creates the following services
 ### GetDetails
 
 This service type is to get some specific information about a certain device. 
-It expects a valid id as its input and returns the information requested. 
+It expects a valid system id as its input and returns the information requested. 
 
 If the requested information is a string the value will be stored in the `data` attribute.
 If the requested information is an integer, it will be stored in the `data_int` attribute.
+
+All services using this service type return information about the opposite device type. i.e If the device is an aircraft, it will return information about a GCS and if it is a GCS, it will return information about an aircraft.
 
 ### GetIds
 
@@ -116,8 +118,8 @@ Two `uint8_t` arrays are returned, `air_ids` contains all the identifiers in use
 ### GetAllDetails
 
 This service type returns all the editable details about a specific device. It expects two inputs, `id` and `is_air`.
-`id` is an integer specifying the identifier of the device.
-`is_air` is a boolean specifying if the device is an aircraft or a GCS. `True` represents an aircraft and `False` represents a GCS.
+`id` is the system id of the device we need information about
+`is_air` is a boolean specifying the device type. `True` represents an aircraft and `False` represents a GCS.
 
 It returns the following strings, their description is available in the [device](#device) section
  - `label`
@@ -143,7 +145,7 @@ It does not expect any input and return the following strings
 
 This service type is used to add a new device into the identifiers file. It is designed to be used by the rqt gui.
 
-This service expects the following input, their description is available in the [device](#device) section
+This service expects the following input, their description is available in the [device](#device) section. `is_air` is a boolean value representing the device type as mentioned in [GetAllDetails](#GetAllDetails)
 
 | Attribute | Type 		|
 | :---		| :---:		|
