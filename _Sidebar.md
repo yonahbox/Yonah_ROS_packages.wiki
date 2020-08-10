@@ -2,11 +2,11 @@
 
 [Home](https://github.com/yonahbox/Yonah_ROS_packages/wiki)
 
-## Installation Procedure
+## [Getting Started](Getting-Started)
 
-* Getting Started
-* Required Packages
-* Installation on Ubuntu 20.04
+* [Required Hardware](Required-Hardware)
+* [Required Software](Required-Software)
+* [Software Installation](Software-Installation)
 
 ## Ops Ground Control (OGC)
 
@@ -14,8 +14,7 @@
 
 ### Setup
 
-* Integrating a new aircraft
-* Integrating a new GCS
+* Integrating a new aircraft/GCS
 * Establishing a delivery node
 
 ### Daily Operation
@@ -41,7 +40,7 @@
 * [Despatchers](Despatchers)
    * [Message Headers](Message-Headers)
    * [Regular Payload Design](Regular-Payload-Design)
-   * [G2S Module](G2A)
+   * [G2A Module](G2A)
 * [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
    * Mission syncing
