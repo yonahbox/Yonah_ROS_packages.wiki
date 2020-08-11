@@ -51,3 +51,10 @@
    * [SyncThing](Syncthing)
 * [RQt](OGC-RQt)
 * [Statustext Handling](Statustext)
+
+### August 2020 Release
+
+* [Episode 0: Introduction](Aug-Release-0.md)
+* [Episode 1: Triple-redundant communication](Aug-Release-1.md)
+* [Episode 2: The User Interface](Aug-Release-2.md)
+* [Episode 3: Back-end intelligence](Aug-Release-3.md)
