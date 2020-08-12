@@ -13,11 +13,11 @@ The code is roughly split into 3 parts, the code that determines the UI and layo
 
 This is the part of the code that deals with the UI aspect of the `rqt`. Since our `rqt` was developed on top of the tutorial version of `rqt` (link here), it has a similar code structure to the tutorial `rqt`.  
 
-When the script is executed, it reads through my_module.py. It then loads the layout in the main_window.ui. In this case, the main_window only contain a vertical box layout with 2 columns which will be populated by the widgets. The main layout is split into several sections, mainly command_window, aircraft_info and waypont_window. Each section has its own python file where the section will be populated by its own set of widgets.
+When the script is executed, it reads through `my_module.py`. It then loads the layout in the `main_window.ui`. `main_window.ui` contains a vertical box layout with 2 columns which will be populated by the widgets. The main layout is split into several sections, mainly `command_window`, `summary_window` and `waypont_window`. Each section has its own python file where the section will be populated by its own set of widgets.
 
-For waypoint_window and aircraft_info, the python file is purely for UI purposes. However, the command_window due to its nature has both the UI elements and the I/O functionality for each of the UI element. 
+For `waypoint_window` and `aircraft_info`, the python file is purely for UI purposes. However, the `command_window` due to its nature has both the UI elements and the I/O functionality for each of the UI element. 
 
-Other than the 3 main sections on the main-page of `rqt`, there are other UI elements such as pop-up windows and warning windows. These are located in the popup_window.py file.
+Other than the 3 main sections on the main-page of `rqt`, there are other UI elements such as pop-up windows and warning windows. These are located in the `popup_window.py`.
 
 ## Input Output (I/O)
 ![IO](images/ogc/development/rqt/rqtIO.png)
@@ -43,10 +43,10 @@ As mentioned previously, information from input needs to be passed through a [Si
 
 For example, the airspeed data is obtained through `ogc/from_despatcher/regular` and is passed into `regular_payload` function. Inside the function you will see the  `Communicate` class being instantiated. Then the signal-slot will be declared by using `.connect()` function. In our case, we will be using `airspeed_signal` for the airspeed data and we will connect it to the `self.airspeed_display` which will display the airspeed in the UI. Then we use `.emit()` to emit the data to the destination. 
 
-The number of data and the data type that can be passed through is declared inside the `Communicate()` class, when you declare the signal-slot function. Taking the airspeed example, we see that `airspeed_signal = Signal(float, str)` which means the `.emit()` must have 2 arguments, a float and an integer (float for airspeed data and integer for the aircraft ID the data is coming from). Hence the full emit expression will be `Communicate.airspeed_signal.emit(data.airspeed, aircraft_id)`. Similarly, the receiving function, `airspeed_display` must have 2 arguments as well to receive both data properly. 
+The number of data and the data type that can be passed through is declared inside the `Communicate()` class. Taking the airspeed example, we declared the airspeed signal as such `airspeed_signal = Signal(float, str)` which means the `.emit()` must have 2 arguments, a float and an integer (float for airspeed data and integer for the aircraft ID the data is coming from). Hence the full emit expression will be `Communicate.airspeed_signal.emit(data.airspeed, aircraft_id)`. Similarly, the receiving function, `airspeed_display` must have 2 arguments as well to receive both data properly. 
 
 ### Output
-`rqt`'s output can be generally classified into 3 types. These are:
+`rqt` output can be generally classified into 3 types. These are:
 
 - Output to UI display
 - Output to gnd_despatcher
