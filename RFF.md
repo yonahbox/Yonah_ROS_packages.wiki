@@ -17,12 +17,12 @@ Once the button is pressed, a 'mission next' command will be sent to the despatc
 
 ## Button
 
-![Button](images/ogc/development/rff/button.jpg)
+![Button](images/ogc/development/rff/Button.jpg)
 The button uses the Teltonika RUT955 Router's I/O ports in order to detect when it is activated. The circuit is closed when the button is pressed and the code checks the status using `gpio.sh get DIN1` every 0.5s. If the button is held down for more than 2 seconds, the code will register the activation and trigger the arming events after a countdown. 
 
 ## Sounds and lights
 
-![Buzzer](images/ogc/development/rff/buzzer.jpg)
+![Buzzer](images/ogc/development/rff/Buzzer.jpg)
 During the countdown, there will be lights and sounds flashing in order to warn everyone nearby to stay clear. The lights will come from the button while the sounds will be played by this internal continuous piezo buzzer. 
 These are controlled by the Beaglebone Black as well as the output of the RUT955 and they draw power from the CPSB. They will continue sounding and flashing until the arming command has been executed successfully. 
 
