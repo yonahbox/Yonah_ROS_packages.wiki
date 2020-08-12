@@ -61,6 +61,7 @@ This is located at `ogc_ws/src/rqt_mypkg/src/rqt_mypkg` and this is where the UI
         - Then check whether the signal is connected to the correct function you want it to go, and the function that receives it (the slot) has the correct arguments to receive the data you pass it to.
         - Check the display function (the receiving function), and ensure that the data received is being converted to properly into the data type suitable for display (generally `string`).
 > [NOTE] data for every entry is processed differently, hence you might need to change other things depending on what entry you are changing. For example, the `mode_status_display` uses list to convert the integer into a `MODE` that is located in `command_window.py`. Hence if you change the data type of this entry, you need to change the list in the `command_window.py` as well. Hence, it is important to know clearly how each entry is processed for display purposes
+
 > [NOTE] To create a new entry and display it in the `rqt`, create a new signal channel, a new display function, and a new textbox where the data will be displayed. This requires an understanding of how I/O in rqt is processed, hence it is recommended for you to read the [rqt wiki page](OGC-RQt) first. 
 
 
