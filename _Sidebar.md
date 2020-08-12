@@ -43,10 +43,9 @@
    * [G2A Module](G2A)
 * [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
-   * Mission syncing
    * [RFF](RFF)
 * [Identifiers](Identifiers)
-* File Syncing
+* [File Syncing](File-Syncing)
    * Telegram
    * [SyncThing](Syncthing)
 * [RQt](OGC-RQt)

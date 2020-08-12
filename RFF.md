@@ -12,12 +12,19 @@ The physical button will be able to be pressed by the receiver once the cargo ha
 
 # Code architecture
 
+RFF does not add additional code, but instead uses the existing commands from [G2A](G2A) to trigger the responses of the aircraft. The button will only be activated when the plane is disarmed and on a 'hop mission', controlled by the flags `self.armStatus` and `self.hopStatus`. The plane is defined to be on a hop mission when a mission file is loaded (see [Mission Handling](Mission-Handling) for more info). 
+Once the button is pressed, a 'mission next' command will be sent to the despatcher and a 10s countdown will start, after which the RFF node will arm the aircraft and execute the misison. 
+
 ## Button
 
-The button uses the Teltonika RUT955 Router's I/O ports in order to detect when it is activated. The circuit is closed when the button is activated and the code checks the status using `gpio.sh get DIN1` every 0.5s. If the button is held down for more than 2 seconds, the code will register the activation and trigger the arming events after a countdown. 
+![Button](images/ogc/development/rff/button.jpg)
+The button uses the Teltonika RUT955 Router's I/O ports in order to detect when it is activated. The circuit is closed when the button is pressed and the code checks the status using `gpio.sh get DIN1` every 0.5s. If the button is held down for more than 2 seconds, the code will register the activation and trigger the arming events after a countdown. 
 
 ## Sounds and lights
 
-During the countdown, there will be lights and sounds flashing in order to warn everyone nearby to stay clear. These are controlled by the Beaglebone Black as well as the output of the RUT955. They will continue sounding and flashing until the arming command has been executed successfully. 
+![Buzzer](images/ogc/development/rff/buzzer.jpg)
+During the countdown, there will be lights and sounds flashing in order to warn everyone nearby to stay clear. The lights will come from the button while the sounds will be played by this internal continuous piezo buzzer. 
+These are controlled by the Beaglebone Black as well as the output of the RUT955 and they draw power from the CPSB. They will continue sounding and flashing until the arming command has been executed successfully. 
 
 # Misc
+The [button](https://sg.rs-online.com/web/p/push-button-switches/9131771/) that we use is rated at 5V and the [buzzer](https://sg.rs-online.com/web/p/piezo-buzzer-components/7542009/) is 12V. 

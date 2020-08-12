@@ -15,7 +15,7 @@ Disadvantages
 
 ## Hardware
 
-<img src="images/ogc/development/sms-link/rut955.png" width="500"/>
+![RUT955](images/ogc/development/sms-link/rut955.png)
 
 The [Teltonika RUT955 Router](https://teltonika-networks.com/product/rut955/) is used by Yonah for all our cellular communication needs. Each system (aircraft/ground control) requires it's own router and sim card. However the code should work with all Teltonika RUTXXX Routers and can also be adapted to other brands. 
 
