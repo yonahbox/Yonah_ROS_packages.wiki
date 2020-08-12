@@ -43,10 +43,10 @@ As mentioned previously, information from input needs to be passed through a [Si
 
 For example, the airspeed data is obtained through `ogc/from_despatcher/regular` and is passed into `regular_payload` function. Inside the function you will see the  `Communicate` class being instantiated. Then the signal-slot will be declared by using `.connect()` function. In our case, we will be using `airspeed_signal` for the airspeed data and we will connect it to the `self.airspeed_display` which will display the airspeed in the UI. Then we use `.emit()` to emit the data to the destination. 
 
-The number of data and the data type that can be passed through is declared inside the `Communicate()` class, when you declare the signal-slot function. Taking the airspeed example, we see that `airspeed_signal = Signal(float, str)` which means the `.emit()` must have 2 arguments, a float and an integer (float for airspeed data and integer for the aircraft ID the data is coming from). Hence the full emit expression will be `Communicate.airspeed_signal.emit(data.airspeed, aircraft_id)`. Similarly, the receiving function, `airspeed_display` must have 2 arguments as well to receive both data properly. 
+The number of data and the data type that can be passed through is declared inside the `Communicate()` class. Taking the airspeed example, we declared the airspeed signal as such `airspeed_signal = Signal(float, str)` which means the `.emit()` must have 2 arguments, a float and an integer (float for airspeed data and integer for the aircraft ID the data is coming from). Hence the full emit expression will be `Communicate.airspeed_signal.emit(data.airspeed, aircraft_id)`. Similarly, the receiving function, `airspeed_display` must have 2 arguments as well to receive both data properly. 
 
 ### Output
-`rqt`'s output can be generally classified into 3 types. These are:
+`rqt` output can be generally classified into 3 types. These are:
 
 - Output to UI display
 - Output to gnd_despatcher
