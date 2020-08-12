@@ -4,7 +4,7 @@
 >
 >This page is a placeholder for drafting our August 2020 release. It will be deleted after the release
 
-# Part 0: Introduction
+# Introduction
 
 Yonah - a social enterprise dedicated to delivering peace and comfort to underdeveloped communities, through the use of autonomous drone technology. Last year, we successfully test flew our Nemo cargo drone, with our findings shared [here](https://discuss.ardupilot.org/t/yonahs-nemo-quadplane-finally-autonomous/46461).
 
@@ -59,8 +59,20 @@ Here are some takeaways that we had at the architectural level (more detailed in
 * MAVROS is a robust and effective system, but it does not give us all that we know
 * Syncing files across ground and air is challenging - we will elaborate in Episode 3
 * Dissimilar redundancy is not a well-researched area
+* Developing the system in the middle of a pandemic, with limited access to the workshop, was a challenge. However, being able to test it while working from home is testament to the long-range capabilites of the system!
 
 # Moving foward
 
 * Intelligent Link-Switching
 * File syncing - still in beta phase!
+
+# Conclusion
+
+This wraps up the introduction to Yonah's Ops Ground Control (beta). We will describe our triple-redundant, dissimilar link system in greater detail in a follow-up post.
+
+Our list of contributors can be found [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Ops-Ground-Control-(OGC)#contributors)
+
+Signing out,
+
+(insert usernames)
+Yonah
