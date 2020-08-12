@@ -17,14 +17,14 @@ Sample of a Regular Payload `r 1 2 0 5 0 0 0 0 37 6193 -122 -3766 5 0 0 0 0 11 1
 | Entries | Data Type      | Name                       | Sample Entry | Details                                                                        | Units |
 |---------|----------------|----------------------------|--------------|--------------------------------------------------------------------------------|-------|
 | 0       | string         | Regular Payload identifier | r            | Informs that the message is a regular payload message                          | -     |
-| 1       | unsigned char  | is_aircraft                | 1            | Identifier to show that the message is from Air to Ground                      | -     |
-| 2       | unsigned char  | aircraft id                | 2            | ID number of the aircraft that sends the RegularPayload message                | -     |
+| 1       | unsigned char  | Device Type                | 1            | Type of device that the message originated from.1 = Originated from aircraft, 0 = originated from GCS.                      | -     |
+| 2       | unsigned char  | SYS ID                     | 2            | ID that is associated with the aircraft or GCS. E.g. if the message originated from Aircraft 2, then this field contains "2".                | -     |
 | 3       | unsigned char  | airspeed                   | 30           | Airspeed of the aircraft                                                       | m/s   |
-| 4       | short          | altitude                   | 226          | Relative altitude                                                              | m     |
+| 4       | short          | altitude                   | 226          | Altitude of the aircraft                                                       | m     |
 | 5       | unsigned char  | arm status                 | 1            | 1 if aircraft is ARMED and 0 if it is DISARMED                                 | -     |
 | 6       | unsigned char  | battery health             | 1            | 1 if quad-battery is healthy and 0 if unhealthy                                | -     |
 | 7       | unsigned char  | fuel health                | 1            | 1 if fuel system is healthy and 0 if unhealthy                                 | -     |
-| 8       | unsigned char  | groundspeed                | 30           |                                                                                | m/s   |
+| 8       | unsigned char  | groundspeed                | 30           | Groundspeed of the aircraft                                                    | m/s   |
 | 9       | signed char    | latitude                   | 2            | integer value of the latitude                                                  | -     |
 | 10      | short          | second latitude            | 2315         | decimal value of latitude                                                      | -     |
 | 11      | unsigned char  | longitude                  | 102          | integer value of the longitude                                                 | -     |
@@ -65,25 +65,25 @@ This is located at `ogc_ws/src/rqt_mypkg/src/rqt_mypkg` and this is where the UI
 
 
 ## Annex A:
-| Numeric | String       |
-|---------|--------------|
-| 0       | MANUAL       |
-| 1       | CIRCLE       |
-| 2       | STABILIZE    |
-| 3       | TRAINING     |
-| 4       | ACRO         |
-| 5       | FBWA         |
-| 6       | FBWB         |
-| 7       | CRUISE       |
-| 8       | AUTOTUNE     |
-| 10      | AUTO         |
-| 11      | RTL          |
-| 12      | LOITER       |
-| 14      | LAND         |
-| 15      | GUIDED       |
-| 16      | INITIALISING |
-| 17      | QSTABILIZE   |
-| 18      | QHOVER       |
-| 19      | QLOITER      |
-| 20      | QLAND        |
-| 21      | QRTL         |
+>| Numeric | String       |
+>|---------|--------------|
+>| 0       | MANUAL       |
+>| 1       | CIRCLE       |
+>| 2       | STABILIZE    |
+>| 3       | TRAINING     |
+>| 4       | ACRO         |
+>| 5       | FBWA         |
+>| 6       | FBWB         |
+>| 7       | CRUISE       |
+>| 8       | AUTOTUNE     |
+>| 10      | AUTO         |
+>| 11      | RTL          |
+>| 12      | LOITER       |
+>| 14      | LAND         |
+>| 15      | GUIDED       |
+>| 16      | INITIALISING |
+>| 17      | QSTABILIZE   |
+>| 18      | QHOVER       |
+>| 19      | QLOITER      |
+>| 20      | QLAND        |
+>| 21      | QRTL         |
