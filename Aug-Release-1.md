@@ -16,7 +16,36 @@ We settled on the following three links:
 
 ## Telegram
 
-(filled in by Rumesh)
+The ideal communication link would be low latency and low cost. We decided to use telegram as our backend for this link as it was free and open source. Considering the popularity of telegram as a platform we could also count on its reliability. While playing around with the API, we found that telegram could also be a lot more flexible than regular SMS. We no longer had a character limit, could send files and sending too many messages while testing no longer has a cost (I apologize to the people I spammed while testing this link). 
+
+### The start of the journey
+
+The first issue we had to tackle was deciding how to identfiy our various accounts. Telegram internally uses its own `user_id` or `chat_id`. This was not easy to find without diving into the code so we decided to use phone numbers to identify the devices. This meant we could use the same information for both SMS and telegram links.
+
+Just using phone numbers was not that easy unfortunately. we need the aforementioned `user_id` to actually send a message to another account. The first challenge was getting the `user_id`. In the early days of this work, the link initialization was convoluted. There were no guarantees for the link to start up properly because it depended on too many factors. Here is a short description of how the link started up
+
+1. link starts
+2. Get the 10 most recent chats
+3. Get details about each chat
+4. If chat is a private conversation, check the phone number of the account
+5. If phone number matches, get the `user_id` and finish initialization
+6. Otherwise go to step 2
+
+There were obviously many issues with the way this worked. If the phone number we want to talk to was not within the first 10 chats, the link would just not start up. If there are no prior converstation between the two numbers, the link would not start up. If the phone number was hidden because of the other ends privacy settings, the link would not start up.
+
+### How can we improve the terrible first version
+
+The first step to improve this behaviour was to search the accounts contacts instead of the chats. Searching the contacts meant we did not need to care about the receiving ends privacy settings (if the phone number is stored in the contacts). This still needs the phone number to be added to the contacts in the first place. The next step was to add numbers to the contacts if it was not already there. 
+
+These changes already fixed majority of the problems with the first telegram link, but it still needed to query telegram everytime it started up. Initially there was no way around this but when I was working on [identifiers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Identifiers). I now had a more permanent method of storing and accessing link related data. Storing the `user_id` into the identifiers file meant the link no longer had to query telegram everytime it started unless it needed to.
+
+### The end of the journey
+
+The current setup is that the identifiers node will check which phone numbers do not have an associated `user_id` available and request telegram for these numbers. As a result, the link is now guaranteed to start and it does so much faster than before. 
+
+There were just two instances during this journey when I was pleasantly surprised by how fast the link worked. The first was our first test for the link where the messages were received almost instanteously and the second was how fast the link started after implementing all the above changes. This was also the only time I removed so much code without feeling like I am removing features.
+
+Despite all the benefits telegram offers, there was still one major disadvantage that we had to account for. Telegram reqiured cellular connection to work. In our testing the messages were sent almost instantaneously but the actual conditions can be expected to be much much worse than our testing conditions and so we still needed other links to make sure we can communicate
 
 ## SMS
 
