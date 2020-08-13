@@ -26,7 +26,11 @@ We settled on the following three links:
 
 ## SBD
 
-(filled in by YH)
+Iridium Short-Burst-Data. The final line of defense, when all other forms of communication have broken down. The SBD link takes advantage of Iridium's global satellite network to offer truly global communication even in regions without cellular coverage.
+
+In our setup, we chose the [Rockblock 9603](https://www.rock7.com/products/rockblock-9603-compact-plug-play-satellite-transmitter) satellite modem, which was recommended by other projects such as [SPL Global Telemetry](https://discuss.ardupilot.org/t/global-satellite-telemetry-for-ardupilot/18452) and [PX4](https://docs.px4.io/v1.9.0/en/advanced_features/satcom_roadblock.html). With its small form factor, relatively low cost (compared to other satellite modems!) and ease of operation, it is not difficult to see why it is so popular among hobbyists. Most satellite modems in the market were designed for large scale, industrial usage - they were too bulky to be fitted on our drones, had minimum-order-quantities (MOQs) running into the hundreds, and their APIs were closed-source. Rock Seven's solution was one of the few that catered to hobby and R&D purposes.
+
+The Rockblock 9603 modem uses the Iridium Short-Burst-Data technology provided by Rock Seven Mobile Services. Interaction with the modem is done using AT commands.
 
 ## Insights
 

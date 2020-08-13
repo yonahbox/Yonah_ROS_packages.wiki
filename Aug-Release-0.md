@@ -75,4 +75,5 @@ Our list of contributors can be found [here](https://github.com/yonahbox/Yonah_R
 Signing out,
 
 (insert usernames)
+
 Yonah
