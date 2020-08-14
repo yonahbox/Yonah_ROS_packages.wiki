@@ -61,11 +61,6 @@ Here are some takeaways that we had at the architectural level (more detailed in
 * Dissimilar redundancy is not a well-researched area
 * Developing the system in the middle of a pandemic, with limited access to the workshop, was a challenge. However, being able to test it while working from home is testament to the long-range capabilites of the system!
 
-# Moving foward
-
-* Intelligent Link-Switching
-* File syncing - still in beta phase!
-
 # Conclusion
 
 This wraps up the introduction to Yonah's Ops Ground Control (beta). We will describe our triple-redundant, dissimilar link system in greater detail in a follow-up post.

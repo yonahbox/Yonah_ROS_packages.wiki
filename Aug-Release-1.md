@@ -76,7 +76,7 @@ To accomodate these asynchronous communication methods, our SBD package is split
 
 While figuring out how to integrate the Rockblock into our system, we came across this excellent tutorial by [Makersnake](http://makersnake.com/rockblock/), alongside his [pyRockblock module](https://github.com/MakerSnake/pyRockBlock). His work proved to be of enormous help to our development, as it handled the nitty-gritty of interfacing with the Rockblock through AT commands, allowing us to focus on our "higher-level" logic.
 
-Nevertheless, we did have to modify certain parts of the module before integrating it into our packages, for example:
+Nevertheless, we did have to modify certain parts of the module before integrating it, for example:
 
 1. Converting the code to Python 3
 2. Figuring out how to pack the data in binary format before sending it to the modem
@@ -112,4 +112,13 @@ The method we settled upon was designed to balance between cost and latency; the
 
 # Moving forward
 
-(filled in by Rumesh, HC, YH. Add in our insights as bullet points)
+Improvements to links:
+
+* Intelligent link-switching not implemented yet
+
+Throughout the development of our link system, we have been fortunate to receive much help from the following:
+
+1. The [Tdlib API developers](https://github.com/tdlib/td)
+2. Teltonika's well documented [wiki](https://wiki.teltonika-networks.com/view/Gsmctl_commands)
+3. [Makersnake](https://github.com/MakerSnake/pyRockBlock) for his excellent tutorial and pyRockblock module
+4. Rock Seven customer services for their prompt assistance when we needed it. Those guys are quite helpful and responsive!
