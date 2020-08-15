@@ -37,7 +37,7 @@ There were obviously many issues with the way this worked. If the phone number w
 
 The first step to improve this behaviour was to search the accounts contacts instead of the chats. Searching the contacts meant we did not need to care about the receiving ends privacy settings (if the phone number is stored in the contacts). This still needs the phone number to be added to the contacts in the first place. The next step was to add numbers to the contacts if it was not already there. 
 
-These changes already fixed majority of the problems with the first telegram link, but it still needed to query telegram everytime it started up. Initially there was no way around this but when I was working on [identifiers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Identifiers). I now had a more permanent method of storing and accessing link related data. Storing the `user_id` into the identifiers file meant the link no longer had to query telegram everytime it started unless it needed to.
+These changes already fixed majority of the problems with the first telegram link, but it still needed to query telegram everytime it started up. Initially there was no way around this but when I was working on [identifiers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Identifiers). I now had a more permanent method of storing and accessing link related data. Storing the `user_id` into the identifiers file meant the link no longer had to query telegram everytime it started unless it needed to. We will be talking more about identifiers in part 3 of this series.
 
 ### The end of the journey
 

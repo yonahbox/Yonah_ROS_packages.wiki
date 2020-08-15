@@ -1,4 +1,5 @@
 # Syncthing
+*note: this work is still in beta and not considered stable for use just yet*
 
 ## About
 
