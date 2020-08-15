@@ -49,7 +49,21 @@ Despite all the benefits telegram offers, there was still one major disadvantage
 
 ## SMS
 
-(filled in by HC)
+SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available albeit slowly being phased out by internet based messaging services such as telegram, whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that our Telegram link fails. The router which we are using, the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) is able to send short messages directly through the command line interface and thus we decided to try this out as a backup. 
+
+### Slow, but secure
+
+The very first version of this link used the python 'subprocess' function, which is able to execute command line actions from within the code. This allowed us to securely enter the router's operating system via SSH and send messages. There were some problems that surfaced with this iteration. 
+
+1. New messages were appended to the list instead of being pushed up to the top, which meant that given that it can only store 30 messages, message numbers may change once the 31st message is received and the first message is deleted, shifting all the messages 1 number down. 
+
+    We found this to be inconvenient as there would always need to be checks for the largest message number with a message. Instead, we decided to always work on an empty message list. Since messages will be time sensitive (we don't want to receive outdated commands and still execute them), we would delete messages once they are read so that the first message will always be the newest message. 
+
+2. Another problem was that subprocess was not able to keep the SSH session alive, ending it once the line of code has been executed. This caused the initialisatoin of the node to be slow, as we had to iteratively delete all messages in the storage after the plane has started up in order to start on a clean slate. Each delete command would require an SSH connection to be established with the router and then delete the message, taking roughly 1 second each. This means that for 30 seconds after startup, we are just waiting for the messages to be deleted before being able to properly receive messages. 
+
+### Fast and secure
+
+After actually using the subprocess method in the field(live testing), we decided to make the switch to paramiko, a python library for SSH functions. 
 
 ## SBD
 

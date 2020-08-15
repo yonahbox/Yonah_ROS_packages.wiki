@@ -46,7 +46,7 @@
    * [RFF](RFF)
 * [Identifiers](Identifiers)
 * [File Syncing](File-Syncing)
-   * Telegram
+   * [Telegram](Sync-Telegram)
    * [SyncThing](Syncthing)
 * [RQt](OGC-RQt)
 * [Statustext Handling](Statustext)
