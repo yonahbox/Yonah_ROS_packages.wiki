@@ -55,11 +55,13 @@ Our system is designed around the ROS framework in a Linux environment. It inter
 
 Here are some takeaways that we had at the architectural level (more detailed insights will be talked about in subsequent releases)
 
-* Making something that works is the simple part. Making it simple to work is the difficult part.
-* MAVROS is a robust and effective system, but it does not give us all that we know
-* Syncing files across ground and air is challenging - we will elaborate in Episode 3
-* Dissimilar redundancy is not a well-researched area
-* Developing the system in the middle of a pandemic, with limited access to the workshop, was a challenge. However, being able to test it while working from home is testament to the long-range capabilites of the system!
+MAVROS is a flexible and robust package that serves our needs, but does not give us all the MAVlink info that we desire. For example, we would love a ROS topic giving the EKF status (similar to how Mission Planner displays the EKF status in a pop-up menu). That said, we currently have no bandwidth to consider messing around with MAVROS...
+
+Developing the system in the middle of a pandemic, with limited access to the workshop, was a challenge. There were many times when we had to test the communication system remotely, with different hardware components in different teammates' houses. At least, this is testament to the long-range nature of our system...
+
+One thing that greatly accelerated our testing was the integration of [ROS with SITL](https://ardupilot.org/dev/docs/ros-sitl.html), which was a lot easier to test remotely than having to set up actual hardware.
+
+Making something that works is the simple part. Making it simple to use is the difficult part.
 
 # Conclusion
 
