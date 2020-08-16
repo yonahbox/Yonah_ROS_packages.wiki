@@ -20,9 +20,25 @@ But in fast-paced, delivery operations where efficiency is key, such a solution 
 2. **Multi-aircraft handling**: Provide the ability to monitor and control several aircraft from a single GCS
 3. **Flexible, long-range comms**: Provide reliable, long-range communication that can adapt to the hostile conditions of rural areas; for example, being able to work without cellular coverage
 
-After 3 months of coding amidst a pandemic-induced lockdown, we are happy to share our beta version of Yonah's OGC to the world. We have decided to share our insights, both to seek guidance from the open-source community, as well as in the hope that our work may benefit someone out there working on similar projects.
+After 3 months of coding amidst pandemic-induced measures, we are happy to release our beta version of Yonah's OGC to the world. We have decided to share our insights, both to seek guidance from the open-source community, as well as in the hope that our work may benefit someone out there working on similar projects.
 
 The full documentation of our code can be found on our [Github Wiki](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Ops-Ground-Control-(OGC)). In today's post, we will provide a brief overview of the overall architecture as well as our insights, and make frequent references to the documentation.
+
+# Target users
+
+We set ourselves a two-stage goal for the development of our Ops Ground Control:
+
+**Stage 1**: The OGC should be usable by _any of Yonah's team members_, regardless of whether they were mechanical, electrical or software trained.
+
+That meant that anyone with a basic engineering education, but may not be familiar with software and terminal-based commands, should find our system simple to use.
+
+This was based on the premise that Yonah's field operations in the near future would be handled by our own engineers; they had to be comfortable with using our system with minimal help from the software team.
+
+**Stage 2**: The OGC should be usable by _non-engineering-trained personnel_, such as a healthcare worker working in a rural hospital.
+
+In the far future, Yonah envisioned that drone delivery services established in rural areas would be operated by the local community rather than our own engineers; we had to train the local populace how to operate our system. Not surprisingly, that called for a **very** user-friendly ground control system.
+
+In this beta release, our efforts were geared towards the fulfillment of Stage 1.
 
 # Pre-requisites
 
