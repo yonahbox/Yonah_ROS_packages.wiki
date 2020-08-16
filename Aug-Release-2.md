@@ -62,8 +62,19 @@ Another preventive measure that exists in rqt against human mistakes is the sync
 [//insert](//insert) picture
 ## Insights
 
-(Add in our insights as bullet points)
+I embarked on this process with basic knowledge on python, did only one project with ROS before and a complete stranger to Qt or rqt. But I think looking back there are a few tips that I wish I could tell myself developing this
 
+1. Follow the tutorial, but more importantly look at the developed rqt plugins and see how they do it. This is because the tutorial doesn't really teach you a lot about the Qt framework part (for example, how to make a button do something, or assign data from a textbox to a variable). I have listed down some resources that I used and find it very helpful inside Annex A
+2. Generally try not to use the .ui file if your application is very complex in terms of layout or if you are developing for a dynamic layout. In the tutorial you will be guided to use a .ui file to generate your layout, but I would recommend to not use it if you have a lot of elements (like the rqt I am developing) because personally I find it really hard to add a element in a .ui file by manually modifying the file (you can try it for yourself!). I don't know whether I am just not proficient enough in using .ui file, but I find it way easier to just declare a textbox on the python file itself. Also it makes it easier if you need to repeat elements which you can do easily by using a loop in python. I don't know whether there is a shortcut to do this in a .ui file, but as far as I know if you want to repeat elements in the .ui file you would need to write each element manually. 
+3. DO NOT use Qt Designer. Qt designer is a developer tool that will automatically generate a .ui file just by dragging and dropping elements (such as textbox or buttons). Although it is a good first-step to know what are the elements inside Qt, setting it up for ROS environment is a hassle that is not worth your time (at least from personal experience). Also in line with the previous point, I prefer adding the layout elements using python instead of modifying a .ui file (which is what Qt Designer does).
+4. If you are writing using python, google for pyqt instead of qt when you do a google search. This is because qt is written in c++ meanwhile pyqt is the python version of the Qt framework. (I know this sounds dumb, but it took me weeks before I realized this difference)
+5. Start with small steps! Try to achieve something small first (like putting a button in the layout and connecting it to a function that does something) before moving on to the bigger picture. Slowly work your way up and don't be too intimidated reading the Qt documentation. If you are stuck try searching for code samples and see how they do it.
 ## Moving forward
 
-(Add in our insights as bullet points)
+Future improvements for rqt:
+
+- Complete move from using a .ui file (now it still uses a .ui file for basic layout)
+- Improvement on command window UI
+- Dynamic UI (hide the aircrafts that are offline and only show online aircrafts)
+- Proper data saving mechanism (upon crash rqt will start anew and will not keep any data from the previous run)
+- Further feature enhancements (see github issues list)
