@@ -2,36 +2,25 @@
 
 ## Background Context
 
-Previously, Yonah has been using [MAVProxy](https://ardupilot.org/mavproxy/) as our GCS for flight-tests. MAVProxy is a great tool, but it has a steep learning curve, especially when introduced to a layman who has no technical background. For example, you would need to be familiar with the basic terminal commands and the Linux system to operate it. Since our end-goal is for the Yonah system to be operated by people who have nearly zero technical background, we decided to create a more user-friendly interface that allows the operator to send commands through buttons instead of command lines. Hence, the birth of this system
+Previously, Yonah has been using [MAVProxy](https://ardupilot.org/mavproxy/) as our GCS for flight-tests. MAVProxy is a great tool, but it has a steep learning curve, especially when introduced to a layman who has no technical background. For example, you would need to be familiar with the basic terminal commands and the Linux system to operate it. Since our end-goal is for the Yonah system to be operated by people who have nearly zero technical background, we decided to create a more user-friendly interface that allows the operator to send commands through buttons instead of command lines. Hence, the birth of this project.
 
 # The frontend interface
-
-Since our system uses the Robot Operating System (ROS), we decided to use the rqt framework to help us build the frontend interface. rqt is a software framework of ROS that implements the various GUI tools in the form of plugins. It is based on the Qt framework and users can write a custom plugin using python or C++.
+Since our system uses the [Robot Operating System (ROS)](http://wiki.ros.org/), we decided to use the rqt to help us build the frontend interface. [rqt](http://wiki.ros.org/rqt) is a software framework of ROS that implements the various GUI tools in the form of plugins. It is based on the [Qt framework](https://wiki.qt.io/About_Qt) and users can write a custom plugin using python or C++.
 
 There are a few reasons why we chose to use rqt for our GUI:
-
 1. It is based on ROS, which our system uses also
 2. Qt framework it is based on has quite a large number of users, and also there are quite a few well-developed open-sourced rqt plugin available
 3. It is written in python or C++ — languages that are familiar to our avionics team.
-
-Rundown of rqt features
-
-- Multi-aircraft support (only when using Yonah's triple redundancy link)
-- Display important information in a user-friendly manner
-- Ability to send commands (arm, disarm, change flight mode, load waypoint file) to aircraft
-- Ability to change authorized ground and air units (using edit identifiers function)
-- Opening ROS logs
-- Load a pre-flight checklist
 
 (insert picture of rqt)
 
 # Details
 
-To install rqt see procedure here 
+To install Yonah's rqt see procedure [on our wiki page](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Required-Software) 
 
 Once you have rqt running and opened, you should see an interface that looks something like this
 
-[//insert](//insert) picture
+![rqtalpharelease.png](images/ogc/development/rqt/rqtalpharelease.png)
 
 The User-Interface (UI) is roughly segmented into 3 parts — the waypoint window, the command window and the summary/aircraft info window. The names are quite explanatory, but the waypoint window shows the current waypoint of the aircraft and the percentage completion of it. The command window is what is responsible for sending commands to the aircraft or other components. Lastly, the summary window contains condensed information of each aircraft whereas the tabs next to it are the aircrafts info window which contains the detailed information for every aircraft.
 
