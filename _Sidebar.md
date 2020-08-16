@@ -43,18 +43,17 @@
    * [G2A Module](G2A)
 * [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
-   * Mission syncing
    * [RFF](RFF)
 * [Identifiers](Identifiers)
-* File Syncing
-   * Telegram
+* [File Syncing](File-Syncing)
+   * [Telegram](Sync-Telegram)
    * [SyncThing](Syncthing)
 * [RQt](OGC-RQt)
 * [Statustext Handling](Statustext)
 
 ### August 2020 Release
 
-* [Episode 0: Introduction](Aug-Release-0.md)
-* [Episode 1: Triple-redundant communication](Aug-Release-1.md)
-* [Episode 2: The User Interface](Aug-Release-2.md)
-* [Episode 3: Back-end intelligence](Aug-Release-3.md)
+* [Episode 0: Introduction](Aug-Release-0)
+* [Episode 1: Triple-redundant communication](Aug-Release-1)
+* [Episode 2: The User Interface](Aug-Release-2)
+* [Episode 3: Back-end intelligence](Aug-Release-3)
