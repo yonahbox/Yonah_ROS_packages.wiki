@@ -49,13 +49,13 @@ Despite all the benefits telegram offers, there was still one major disadvantage
 
 ## SMS
 
-SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available albeit slowly being phased out by internet based messaging services such as telegram, whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that our Telegram link fails. The router which we are using, the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) is able to send short messages directly through the command line interface and thus we decided to try this out as a backup. 
+SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available albeit slowly being phased out by internet based messaging services such as telegram, whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that our Telegram link fails. The router which we are using, the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) was chosen in part due to its ability to send short messages out without any need for another device, and it can be done through a command line interface instead of a web ui. While we already had a link which used cellular data, the first iteration did not make use of telegram and was less accessible, which led to the development of the SMS node to allow operators to even send commands to the aircraft without the GCS. 
 
 ### Slow, but secure
 
-The very first version of this link used the python 'subprocess' function, which is able to execute command line actions from within the code. This allowed us to securely enter the router's operating system via SSH and send messages. There were some problems that surfaced with this iteration. 
+The very first version of this link used the python 'subprocess' function, which is able to execute command line actions from within the code. This allowed us to securely enter the router's operating system via SSH and send messages. However there were some problems that surfaced with this iteration. 
 
-1. New messages were appended to the list instead of being pushed up to the top, which meant that given that it can only store 30 messages, message numbers may change once the 31st message is received and the first message is deleted, shifting all the messages 1 number down. 
+1. The router's SMS management system appended new messages to the list instead of being pushed up to the top, which meant that given that it can only store 30 messages, message numbers may change once the 31st message is received and the first message is deleted, shifting all the messages 1 number up. 
 
     We found this to be inconvenient as there would always need to be checks for the largest message number with a message. Instead, we decided to always work on an empty message list. Since messages will be time sensitive (we don't want to receive outdated commands and still execute them), we would delete messages once they are read so that the first message will always be the newest message. 
 
@@ -63,7 +63,9 @@ The very first version of this link used the python 'subprocess' function, which
 
 ### Fast and secure
 
-After actually using the subprocess method in the field(live testing), we decided to make the switch to paramiko, a python library for SSH functions. 
+After actually using the subprocess method in the field(live testing) and waiting patiently through the 30 seconds for the node to initialise, we decided to make the switch to [paramiko](http://docs.paramiko.org/en/stable/), a python library for SSH functions which we used in [RFF](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF) development. Paramiko is able to securely open a SSH session into the router and keep the session open until we are finished with all the commands that we need to execute. We realised that this could potentially reduce the amount of time taken for each command to be executed on the RUT955 as time is saved on establishing the connection each time. We managed to 'upgrade' the SMS link to use paramiko and observed a huge decrease in the amount of time taken for the node to start up. 
+
+One thing about both the links so far is that they both require a connection to a cell tower, and therefore require the router to be working in order to function properly. There is a need for a third method in the event that the router fails, or the plane has flown into an area with low cellular coverage. This leads us to the final link, the SBD link. 
 
 ## SBD
 

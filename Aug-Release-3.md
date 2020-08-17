@@ -61,6 +61,18 @@ You might be wondering what is the point of editing the file if it would only st
 
 ## Mission Handling
 
+Mission handling does not exist as a package by itself and is instead integrated into the other nodes. This was born as a result of not having a way to autonomously continue onto the next location after a landing as that was a limitation of the ArduPilot code. As a waypoint file was defined as a file which contained the waypoints of a particular mission, we decided to define a mission file as a file which contains the list of missions to be executed consecutively. To keep it simple, we made it human readable and kept it in a text file, but this may change as we start integrating waypoint and mission functions into the GUI for easier visualisation of each mission on a world map and to edit these waypoint and mission files through a UI. 
+
+### RFF
+
+After the misson handling logic was thought through, the question of how the plane knew when to take off again after a delivery was genesised. It is not possible to have trained operators at each receiving site, which would make it dangerous for the plane to arm itself without first making sure that the payload has been removed and the area is cleared for takeoff. We decided that adding a button is the best way to go which the personnel receiving the payload can easily press. Once pressed, having flashing lights and beeping buzzers would be enough to warn people near the plane to stay clear and prepare for takeoff. 
+
+The RFF button uses one of the mission handling commands to change to the next mission, while adding it's own arm command and delay so that there is enough time for people to get to a safe distance. 
+
 ## Statustext Handling
+
+For a mission like ours where the plane may be travelling long distances to deliver a payload, it is crucial to have information on the status of the aircraft at all times. While ArduPilot does have an information stream 'statustext' where almost all information on the aircraft is published, there are some which may not be important to us. It is good to remove these less important statustexts so that they do not clutter our GUI and also do not cost us too much money for sending them. As such, we found the need to apply handling to the statustexts coming from MAVROS to better suit our needs. Sending them as a text string would also cost a large sum of money if a character-limited link was used (mainly SMS), thus there was also a need to convert them to unique but short codes easily coded and decoded. 
+
+Since the statustexts are actually hardcoded into the ArduPilot code, it was easy enough to figure out exactly how the statustexts will be phrased and map it to a code. This is then sent over one of our three links to the Ground Control Station and decoded using the same mapping system to convert it back to a human-readable string for display on the GUI. However this would mean that the node will need to be edited as development continues and the statustexts that we need change over time. 
 
 # Moving Forward
