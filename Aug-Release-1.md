@@ -1,6 +1,6 @@
 # Yonah Ops Ground Control (OGC) beta showcase: Part 1
 
-In our previous post, we provided an overview of our Ops Ground Control architecture. Today, we will go through the workings of the triple-redundant link system in greater detail.
+In our previous post, we provided an overview of our Ops Ground Control architecture. Today, we go through the workings of the triple-redundant link system in greater detail.
 
 # Triple-redundant link system
 
@@ -14,58 +14,68 @@ We settled on the following three links:
 
 **SBD**: Handles communication via Iridium Short-Burst-Data (SBD) Satellite Telemetry. This is a high-latency backup when _both_ internet and cellular connection are down.
 
+![OGC architecture](images/ogc/development/ogc_dev_architecture.png)
+
+_Our triple-redundant link system highlighted in green_
+
 ## Telegram
 
-The ideal communication link would be low latency and low cost. We decided to use telegram as our backend for this link as it was free and open source. Considering the popularity of telegram as a platform we could also count on its reliability. While playing around with the API, we found that telegram could also be a lot more flexible than regular SMS. We no longer had a character limit, could send files and sending too many messages while testing no longer has a cost (I apologize to the people I spammed while testing this link). 
+The ideal communication link would be low latency and low cost. We decided to use Telegram as our backend for this link as it was free and open source. Considering the popularity of Telegram as a platform, we could also count on its reliability. While playing around with the API, we found that Telegram could also be a lot more flexible than regular SMS - there was no character limit, could send files, and could send a high volume of messages at minimal cost (we apologize to the people we spammed while testing this link). 
+
+The full details of the Telegram link are documented in our [Wiki](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Telegram-Link); today we share more insights into the development journey.
 
 ### The start of the journey
 
-The first issue we had to tackle was deciding how to identfiy our various accounts. Telegram internally uses its own `user_id` or `chat_id`. This was not easy to find without diving into the code so we decided to use phone numbers to identify the devices. This meant we could use the same information for both SMS and telegram links.
+The first issue we had to tackle was deciding how to identfiy our various accounts. Telegram internally uses its own `user_id` or `chat_id`. This was not easy to find without diving into the code so we decided to use phone numbers to identify the devices. This meant we could use the same identifying information for both SMS and Telegram links (phone number).
 
-Just using phone numbers was not that easy unfortunately. we need the aforementioned `user_id` to actually send a message to another account. The first challenge was getting the `user_id`. In the early days of this work, the link initialization was convoluted. There were no guarantees for the link to start up properly because it depended on too many factors. Here is a short description of how the link started up
+Unfortunately, just using phone numbers was not that easy; we needed the aforementioned `user_id` to actually send a message to another account. The first challenge was getting the `user_id`. In the early days of this work, the link initialization was convoluted. There were no guarantees for the link to start up properly because it depended on too many factors. Here is a short description of how the link started up:
 
-1. link starts
+1. Link starts
 2. Get the 10 most recent chats
 3. Get details about each chat
 4. If chat is a private conversation, check the phone number of the account
 5. If phone number matches, get the `user_id` and finish initialization
 6. Otherwise go to step 2
 
-There were obviously many issues with the way this worked. If the phone number we want to talk to was not within the first 10 chats, the link would just not start up. If there are no prior converstation between the two numbers, the link would not start up. If the phone number was hidden because of the other ends privacy settings, the link would not start up.
+There were obviously many issues with the way this worked. If the phone number we want to talk to was not within the first 10 chats, the link would not start. If there was no prior conversations between the two numbers, the link would not start. If the phone number was hidden because of the other end's privacy settings, the link would not start.
 
 ### How can we improve the terrible first version
 
-The first step to improve this behaviour was to search the accounts contacts instead of the chats. Searching the contacts meant we did not need to care about the receiving ends privacy settings (if the phone number is stored in the contacts). This still needs the phone number to be added to the contacts in the first place. The next step was to add numbers to the contacts if it was not already there. 
+The first step to improve this behaviour was to search the account's contacts instead of the chats. Searching the contacts meant we did not need to care about the receiving ends privacy settings (if the phone number is stored in the contacts). This still required the phone number to be added to the contacts in the first place. The next step was to add numbers to the contacts if it was not already there. 
 
-These changes already fixed majority of the problems with the first telegram link, but it still needed to query telegram everytime it started up. Initially there was no way around this but when I was working on [identifiers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Identifiers). I now had a more permanent method of storing and accessing link related data. Storing the `user_id` into the identifiers file meant the link no longer had to query telegram everytime it started unless it needed to. We will be talking more about identifiers in part 3 of this series.
+These changes fixed majority of the problems with the first Telegram link, but it still needed to query Telegram everytime it initialized. There was no way around this until we started working on the [Identifiers](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Identifiers) package, which gave us a permanent method of storing and accessing link related data. Storing the `user_id` into the identifiers file meant the link no longer had to query Telegram everytime it started, unless it needed to. We will talk more about identifiers in Part 3 of this series.
 
 ### The end of the journey
 
-The current setup is that the identifiers node will check which phone numbers do not have an associated `user_id` available and request telegram for these numbers. As a result, the link is now guaranteed to start and it does so much faster than before. 
+In the current setup, the Identifiers node checks which phone numbers do not have an associated `user_id` available and request Telegram for these numbers. As a result, the link is now guaranteed to start and it does so much faster than before. 
 
-There were just two instances during this journey when I was pleasantly surprised by how fast the link worked. The first was our first test for the link where the messages were received almost instanteously and the second was how fast the link started after implementing all the above changes. This was also the only time I removed so much code without feeling like I am removing features.
+There were two instances during this journey where we were pleasantly surprised by how fast the link worked. The first was our first test for the link where the messages were received almost instanteously and the second was how fast the link started after implementing all the above changes. This was also the only time we removed so much code without feeling like we were removing features.
 
-Despite all the benefits telegram offers, there was still one major disadvantage that we had to account for. Telegram reqiured cellular connection to work. In our testing the messages were sent almost instantaneously but the actual conditions can be expected to be much much worse than our testing conditions and so we still needed other links to make sure we can communicate
+Despite all of Telegram's benefits, there was one major disadvantage that we must account for: Telegram requires Internet connection to work. Additionally, although messages were sent almost instantaneously in our tests, the actual conditions in a rural environment could be expected to be much worse than our testing conditions (think of regions that still rely on 2G!). Thus, we still needed other links as a backup form of communication.
 
 ## SMS
 
-SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available albeit slowly being phased out by internet based messaging services such as telegram, whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that our Telegram link fails. The router which we are using, the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) was chosen in part due to its ability to send short messages out without any need for another device, and it can be done through a command line interface instead of a web ui. While we already had a link which used cellular data, the first iteration did not make use of telegram and was less accessible, which led to the development of the SMS node to allow operators to even send commands to the aircraft without the GCS. 
+SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available albeit slowly being phased out by Internet based messaging services such as Telegram, Whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that the Telegram link fails. The documentation for the SMS link can be found [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SMS-Link).
+
+We selected the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) cellular router to maange this link, due to its in-built SMS functions ([RuTOS](https://wiki.teltonika-networks.com/view/Gsmctl_commands)) that could be accessed through a command line interface instead of a web UI. This was crucial in allowing us to manipulate SMS commands programmatically. 
+
+![RUT955](images/ogc/development/sms-link/rut955.png)
 
 ### Slow, but secure
 
-The very first version of this link used the python 'subprocess' function, which is able to execute command line actions from within the code. This allowed us to securely enter the router's operating system via SSH and send messages. However there were some problems that surfaced with this iteration. 
+The very first version of this link used the python 'subprocess' library to execute command line actions from within the code. This allowed us to securely enter the router's OS via SSH and send messages. However there were some problems that surfaced with this iteration. 
 
 1. The router's SMS management system appended new messages to the list instead of being pushed up to the top, which meant that given that it can only store 30 messages, message numbers may change once the 31st message is received and the first message is deleted, shifting all the messages 1 number up. 
 
-    We found this to be inconvenient as there would always need to be checks for the largest message number with a message. Instead, we decided to always work on an empty message list. Since messages will be time sensitive (we don't want to receive outdated commands and still execute them), we would delete messages once they are read so that the first message will always be the newest message. 
+    We found this to be inconvenient as there would always need to be checks for the largest message number with a message. Instead, we decided to always work on an empty message list. Since messages are time sensitive (we don't want to receive outdated commands and still execute them), we would delete messages once they are read so that the first message will always be the newest message. 
 
-2. Another problem was that subprocess was not able to keep the SSH session alive, ending it once the line of code has been executed. This caused the initialisatoin of the node to be slow, as we had to iteratively delete all messages in the storage after the plane has started up in order to start on a clean slate. Each delete command would require an SSH connection to be established with the router and then delete the message, taking roughly 1 second each. This means that for 30 seconds after startup, we are just waiting for the messages to be deleted before being able to properly receive messages. 
+2. Subprocess closed each SSH connection once the line of code was executed. This caused initialisation of the node to be slow, as we had to iteratively delete all messages in storage after the aircraft has started up in order to start on a clean slate. Each delete command would require an SSH connection to be established with the router and then delete the message, taking roughly 1 second each. Hence, 30 seconds were spent during startup waiting for all messages to be deleted, before being able to properly receive messages. 
 
 ### Fast and secure
 
-After actually using the subprocess method in the field(live testing) and waiting patiently through the 30 seconds for the node to initialise, we decided to make the switch to [paramiko](http://docs.paramiko.org/en/stable/), a python library for SSH functions which we used in [RFF](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF) development. Paramiko is able to securely open a SSH session into the router and keep the session open until we are finished with all the commands that we need to execute. We realised that this could potentially reduce the amount of time taken for each command to be executed on the RUT955 as time is saved on establishing the connection each time. We managed to 'upgrade' the SMS link to use paramiko and observed a huge decrease in the amount of time taken for the node to start up. 
+After experiencing the pain of the 30-second startup time in the field (live testing), we made the switch to [Paramiko](http://docs.paramiko.org/en/stable/), a SSH-based python library which we also used in [RFF](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF) development (RFF will be talked about in Part 3 of our release). Paramiko allowed us to open a SSH session into the router and keep it alive until we finish executing all desired commands. This eliminated the time required to establish a new SSH session for every command. After "upgrading" the SMS link from subprocess to paramiko, we observed a significant decrease in the amount of time taken for the node to start up. 
 
-One thing about both the links so far is that they both require a connection to a cell tower, and therefore require the router to be working in order to function properly. There is a need for a third method in the event that the router fails, or the plane has flown into an area with low cellular coverage. This leads us to the final link, the SBD link. 
+That said, the main limitations of both SMS and Telegram are that they both require cellular coverage, and also require the router to be working in order to function properly. There is a need for a third method in the event that the router fails, or the plane flies into an area with low cellular coverage. This leads us to the final link, the SBD link. 
 
 ## SBD
 
@@ -90,7 +100,7 @@ To accomodate these asynchronous communication methods, our SBD package is split
 
 ### Makersnake's pyRockblock
 
-While figuring out how to integrate the Rockblock into our system, we came across this excellent tutorial by [Makersnake](http://makersnake.com/rockblock/), alongside his [pyRockblock module](https://github.com/MakerSnake/pyRockBlock). His work proved to be of enormous help to our development, as it handled the nitty-gritty of interfacing with the Rockblock through AT commands, allowing us to focus on our "higher-level" logic.
+While figuring out how to integrate the Rockblock into our system, we came across this excellent tutorial by [Makersnake](http://makersnake.com/rockblock/), alongside his [pyRockblock module](https://github.com/MakerSnake/pyRockBlock). His work proved to be of enormous help to our development, as it handled the nitty-gritty of interfacing with the Rockblock through AT commands, allowing us to focus on "higher-level" logic.
 
 Nevertheless, we did have to modify certain parts of the module before integrating it, for example:
 
@@ -114,7 +124,7 @@ There were simple instructions on Rock Seven's documentation on how this should 
 >* The exact serial number of the unit (ex. if "1234" then "0004d2" in Hex)
 >* The message body (ex. if "Hello" then "48656c6c6f" in Hex)
 
-But what would have made our lives easier were concrete examples on how to implement this. Searching around on Github revealed insufficient data; most projects simply circumvented the problem by sending data in plaintext. This wasn't an option for us; we needed to compress our data to save money! (Rock Seven charges one credit for every 50 bytes transferred).
+But what would have made our lives easier were concrete examples on how to implement this. Searching around on Github revealed insufficient data; most projects simply circumvented the problem by sending data in plaintext. This wasn't an option for us; we needed to compress our data to save money! (Rock Seven charges one credit for every 50 bytes transferred)
 
 Eventually, we deciphered this mystery (you can see our implementation on [Github](https://github.com/yonahbox/Yonah_ROS_packages/blob/dev-ay1920sem1/ogc_ws/src/sbd/scripts/rockBlock.py#L195)); when sending binary data between Rockblocks, the key was that the receipient's serial number **had to be packed into 3 bytes, in big endian format**. Heads-up if you are implementing such a solution for your own projects!
 
@@ -128,13 +138,30 @@ The method we settled upon was designed to balance between cost and latency; the
 
 # Moving forward
 
-Improvements to links:
+There are two improvements which we need to make to our link system.
 
-* Intelligent link-switching not implemented yet
+The first improvement is one of security. While all our links employed encryption, not all this encryption was end-to-end. Telegram only encrypts data from the user to the server, and server to receipient; any data passing within the server would be unencrypted and readable by Telegram itself. Similarly, SMS only provides encryption from the user to the cell tower. We effectively placed our trust in Telegram's servers and the cell towers to safeguard our information...
 
-Throughout the development of our link system, we have been fortunate to receive much help from the following:
+Based on our threat model, is end-to-end encryption a must? If so, what is the best way to implement this; switch to more secure methods (e.g. Signal), or establish our own encrypted tunnel? This is something which we have yet to discover.
+
+The next improvement is to design an **intelligent link-switching algorithm** to detect if a link has failed, so that the system would automatically fall over to the next available link. In the OGC's present configuration, we can only manually configure (prior to initialization) which link the system would listen on during runtime, which is far from user-friendly. We are currently working on designing this; taking into account the costs and latencies involved, it seems that this task will be more complicated than expected...
+
+# Conclusion
+
+Throughout the development of our link system, we were fortunate to receive much help from the following:
 
 1. The [Tdlib API developers](https://github.com/tdlib/td)
 2. Teltonika's well documented [wiki](https://wiki.teltonika-networks.com/view/Gsmctl_commands)
-3. [Makersnake](https://github.com/MakerSnake/pyRockBlock) for his excellent tutorial and pyRockblock module
-4. Rock Seven customer services for their prompt assistance when we needed it. Those guys are quite helpful and responsive!
+3. [Parmiko's](http://docs.paramiko.org/en/stable/) developers
+4. [Makersnake](https://github.com/MakerSnake/pyRockBlock) for his excellent tutorial and pyRockblock module
+5. Rock Seven customer services for their prompt assistance when we needed it. Those guys are quite helpful and responsive!
+
+This concludes our coverage of our triple-redundant link system. In the next part, we will shift our focus on the ground side of things - the RQT user interface.
+
+Our list of contributors can be found [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Ops-Ground-Control-(OGC)#contributors)
+
+Signing out,
+
+(insert usernames)
+
+Yonah

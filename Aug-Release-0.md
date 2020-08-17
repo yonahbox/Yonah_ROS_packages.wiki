@@ -47,6 +47,7 @@ We refer to the aircraft as the **air side** and the ground control station as t
 In our systems, each drone operates a Cube Black Autopilot connected to a **Beaglebone Black Industrial Companion Computer**, which runs the bulk of the OGC software on the air side. The actual telemetry is handled by a RUT955 Cellular Router and Rockblock 9603 modem.
 
 ![Beaglebone](images/getting-started/required-hardware/beaglebone.jpg)
+
 _The Beaglebone Black Industrial SBC, brain of our Ops Ground Control software_
 
 The ground side runs a corresponding RUT955 and Rockblock 9603, connected to any Linux-based laptop that runs the bulk of the OGC ground side software.
