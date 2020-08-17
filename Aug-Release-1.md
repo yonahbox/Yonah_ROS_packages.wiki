@@ -4,7 +4,7 @@ In our previous post, we provided an overview of our Ops Ground Control architec
 
 # Triple-redundant link system
 
-As mentioned previously, one of the requirements of Yonah's OGC was to provide **reliable, long-range communication** that can operate in rural conditions. Could it survive without Internet? Or worse still, when cellular coverage is intermittent? Our design had to accomodate for such scenarios.
+As mentioned previously, one of the requirements of Yonah's OGC was to provide **reliable, long-range communication** that can operate in rural conditions. Could it survive without Internet? Or worse still, when cellular coverage is intermittent? Our design had to accommodate for such scenarios.
 
 We settled on the following three links:
 
@@ -26,7 +26,7 @@ The full details of the Telegram link are documented in our [Wiki](https://githu
 
 ### The start of the journey
 
-The first issue we had to tackle was deciding how to identfiy our various accounts. Telegram internally uses its own `user_id` or `chat_id`. This was not easy to find without diving into the code so we decided to use phone numbers to identify the devices. This meant we could use the same identifying information for both SMS and Telegram links (phone number).
+The first issue we had to tackle was deciding how to identify our various accounts. Telegram internally uses its own `user_id` or `chat_id`. This was not easy to find without diving into the code so we decided to use phone numbers to identify the devices. This meant we could use the same identifying information for both SMS and Telegram links (phone number).
 
 Unfortunately, just using phone numbers was not that easy; we needed the aforementioned `user_id` to actually send a message to another account. The first challenge was getting the `user_id`. In the early days of this work, the link initialization was convoluted. There were no guarantees for the link to start up properly because it depended on too many factors. Here is a short description of how the link started up:
 
@@ -49,7 +49,7 @@ These changes fixed majority of the problems with the first Telegram link, but i
 
 In the current setup, the Identifiers node checks which phone numbers do not have an associated `user_id` available and request Telegram for these numbers. As a result, the link is now guaranteed to start and it does so much faster than before. 
 
-There were two instances during this journey where we were pleasantly surprised by how fast the link worked. The first was our first test for the link where the messages were received almost instanteously and the second was how fast the link started after implementing all the above changes. This was also the only time we removed so much code without feeling like we were removing features.
+There were two instances during this journey where we were pleasantly surprised by how fast the link worked. The first was our first test for the link where the messages were received almost instantaneously and the second was how fast the link started after implementing all the above changes. This was also the only time we removed so much code without feeling like we were removing features.
 
 Despite all of Telegram's benefits, there was one major disadvantage that we must account for: Telegram requires Internet connection to work. Additionally, although messages were sent almost instantaneously in our tests, the actual conditions in a rural environment could be expected to be much worse than our testing conditions (think of regions that still rely on 2G!). Thus, we still needed other links as a backup form of communication.
 
@@ -57,7 +57,7 @@ Despite all of Telegram's benefits, there was one major disadvantage that we mus
 
 SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available, albeit losing out in popularity to Internet based messaging services such as Telegram, Whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that the Telegram link fails. The documentation for the SMS link can be found [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SMS-Link).
 
-We selected the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) cellular router to maange this link, due to its in-built SMS functions ([RuTOS](https://wiki.teltonika-networks.com/view/Gsmctl_commands)) that could be accessed through a command line interface instead of a web UI. This was crucial in allowing us to manipulate SMS commands programmatically. 
+We selected the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) cellular router to manage this link, due to its in-built SMS functions ([RuTOS](https://wiki.teltonika-networks.com/view/Gsmctl_commands)) that could be accessed through a command line interface instead of a web UI. This was crucial in allowing us to manipulate SMS commands programmatically. 
 
 ![RUT955](images/ogc/development/sms-link/rut955.png)
 
@@ -96,7 +96,7 @@ The documentation for our SBD package can be found [here](https://github.com/yon
 1. Communication between an aircraft-based Rockblock and our web-hosting solution. Lower latency, and used when there is ground-based internet connection
 2. Communication between and aircraft-based Rockblock and GCS-based Rockblock. Higher latency than Method 1, and used when there is no ground-based internet connection.
 
-To accomodate these asynchronous communication methods, our SBD package is split into two nodes; an air node and a ground node.
+To accommodate these asynchronous communication methods, our SBD package is split into two nodes; an air node and a ground node.
 
 ### Makersnake's pyRockblock
 
@@ -140,7 +140,7 @@ The method we settled upon was designed to balance between cost and latency; the
 
 There are two improvements which we need to make to our link system.
 
-The first improvement is one of security. While all our links employed encryption, not all this encryption was end-to-end. Telegram only encrypts data from the user to the server, and server to receipient; any data passing within the server would be unencrypted and readable by Telegram itself. Similarly, SMS only provides encryption from the user to the cell tower. We effectively placed our trust in Telegram's servers and the cell towers to safeguard our information...
+The first improvement is one of security. While all our links employed encryption, not all this encryption was end-to-end. Telegram only encrypts data from the user to the server, and server to recipient; any data passing within the server would be unencrypted and readable by Telegram itself. Similarly, SMS only provides encryption from the user to the cell tower. We effectively placed our trust in Telegram's servers and the cell towers to safeguard our information...
 
 Based on our threat model, is end-to-end encryption a must? If so, what is the best way to implement this; switch to more secure methods (e.g. Signal), or establish our own encrypted tunnel? This is something which we have yet to discover.
 
