@@ -9,7 +9,7 @@ Since our system uses the [Robot Operating System (ROS)](http://wiki.ros.org/), 
 
 There are a few reasons why we chose to use rqt for our GUI:
 1. It is based on ROS, which our system uses also
-2. Qt framework it is based on has quite a large number of users, and also there are quite a few well-developed open-sourced rqt plugin available
+2. The Qt framework has quite a large number of users, and also there are quite a few well-developed open-sourced rqt plugin available
 3. It is written in python or C++ — languages that are familiar to our avionics team.
 
 (insert picture of rqt)
@@ -18,13 +18,13 @@ There are a few reasons why we chose to use rqt for our GUI:
 
 To install Yonah's rqt see procedure [on our wiki page](https://github.com/yonahbox/Yonah_ROS_packages/wiki/Required-Software) 
 
-Once you have rqt running and opened, you should see an interface that looks something like this
+Once you have rqt running and opened, you should see an interface that looks something like the previous figure
 
 ![rqtalpharelease.png](images/ogc/development/rqt/rqtalpharelease.png)
 
-The User-Interface (UI) is roughly segmented into 3 parts — the waypoint window, the command window and the summary/aircraft info window. The names are quite explanatory, but the waypoint window shows the current waypoint of the aircraft and the percentage completion of it. The command window is what is responsible for sending commands to the aircraft or other components. Lastly, the summary window contains condensed information of each aircraft whereas the tabs next to it are the aircrafts info window which contains the detailed information for every aircraft.
+The User-Interface (UI) is roughly segmented into 3 parts — the waypoint window, the command window and the summary/aircraft info window. The names are quite explanatory -- the waypoint window shows the current waypoint of the aircraft and the percentage completion of a mission. The command window is what is responsible for sending commands to the aircraft or other components. Lastly, the summary window contains condensed information of each aircraft whereas the tabs next to it are the aircrafts info window which contains the detailed information for every aircraft.
 
-As of now, the rqt is only configured to run with MAVProxy SITL or Yonah's link system. To link it with SITL, simply run rqt and launch the SITL and the MAVROS script. You should automatically see the Aircraft 1 field populated. Note with SITL rqt only supports single aircraft usage and without the functionality of the command window (this is because command window is set to send the information through the Yonah links, which is not used in the case of SITL usage). 
+As of now, the rqt is only configured to run with MAVProxy SITL or Yonah's link system. To link it with SITL, simply run rqt and launch the SITL and the MAVROS script. You should automatically see the Aircraft 1 field populated. Note with SITL rqt only supports single aircraft usage and without the functionality of the command window (this is because command window is set to send the information through Yonah's triple-redundant links, which is not used in the case of SITL usage). 
 
 ### Design Decision
 
@@ -32,21 +32,23 @@ There are a few design decisions that were made that lead to this configuration.
 
 - It must be intuitive/easy to navigate through for users using the UI
 - User can see the important information quickly (in case of emergency)
-- Easy to see under less than ideal lighting conditions (such as under the sun)
+- Easy to see under less than ideal lighting conditions (such as under the bright sun)
 
 Therefore, we decided to layout the rqt as such (see figure 1.1). Human eyes tend to look from left to right, top to bottom, hence we put the most important information on the top left, which is the waypoint information and percentage completion of the mission (remember our end target are employees who are tasked to just fly the drone without a deep technical background, hence to them knowing how much the aircraft has flown is more important than the airspeed or altitude of the aircraft). 
 
 The next instinctive segment to look at is the summary window/aircraft info. We put a summary window because we want the user to be able to obtain the crucial information about the aircraft without even clicking once. However, should the user need to see more detailed information, he can still do so by visiting the aircraft info window which is just one click away.
 
-Lastly, all the command buttons are centralised at the bottom part of the rqt, where it won't distract the user's view angle so the user can focus on the top 2 important fields. The most important command buttons are located at the first row with the largest button size namely arming, disarming, and sending an aircraft, which allow the user to quickly identify these buttons should emergency cases arise
+All the command buttons are centralised at the bottom part of the rqt, where it won't distract the user's view angle so the user can focus on the top 2 important fields. The most important command buttons are located at the first row with the largest button size namely arming, disarming, and sending an aircraft, which allow the user to quickly identify these buttons should emergency cases arise
+
+This ensures that the user can quickly see key information and send commands easily without the need to search for the button for too long. We were also thinking of making a different colour scheme for rqt (see figure below) but considering the lighting conditions on the field, we decided a light theme is best suited for our purpose. Along with that, we also designed the colour of the field to change should it reach a certain threshold. For example, if the 
 
 ### Guarding against human mistakes
 
-In a system, human mistakes are the most dangerous, and at the same time, preventable cause of an accident. Therefore, rqt as a frontend needs to have safeguards to protect the system against as many human mistakes as possible. This is done through several methods such as confirmation windows. 
+In a system, human mistakes are the most dangerous, and at the same time, most preventable cause of an accident. Therefore, rqt as a frontend needs to have safeguards to protect the system against as many human mistakes as possible. This is done through several methods such as confirmation windows and automated change. 
 
 A confirmation window will be triggered when the user makes certain important decisions or when the user skips certain steps. For example, ARM and DISARM buttons all have a confirmation window to prevent accidental clicks which can cause tragic accidents to happen. This confirmation window is also present when the user tries to ARM the aircraft before performing a pre-flight checklist. 
 
-Another preventive measure that exists in rqt against human mistakes is the syncing of the aircraft info tab and the command window drop-down menu tab (see figure). When the user selects an aircraft info tab, the command window drop-down menu will automatically change to follow the aircraft info tab. This is to prevent user from sending a command to the wrong aircraft. 
+Another preventive measure that exists in rqt against human mistakes is the syncing of the aircraft info tab and the command window drop-down menu tab (see figure). When the user selects an aircraft info tab, the command window drop-down menu will automatically change to follow the aircraft info tab. This is to prevent the user from sending a command to the wrong aircraft because they are looking at the information of one aircraft but the command window is set to send to another aircraft. 
 
 [//insert](//insert) picture
 ## Insights
