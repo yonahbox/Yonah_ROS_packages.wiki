@@ -55,7 +55,7 @@ Despite all of Telegram's benefits, there was one major disadvantage that we mus
 
 ## SMS
 
-SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available albeit slowly being phased out by Internet based messaging services such as Telegram, Whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that the Telegram link fails. The documentation for the SMS link can be found [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SMS-Link).
+SMS is the second line of defense in our triple-redundant link system. Short Message Service is globally available, albeit losing out in popularity to Internet based messaging services such as Telegram, Whatsapp and the likes. Despite this, it is still reliable and has a low enough latency to serve as our backup in the event that the Telegram link fails. The documentation for the SMS link can be found [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/SMS-Link).
 
 We selected the [Teltonika RUT955](https://teltonika-networks.com/product/rut955/) cellular router to maange this link, due to its in-built SMS functions ([RuTOS](https://wiki.teltonika-networks.com/view/Gsmctl_commands)) that could be accessed through a command line interface instead of a web UI. This was crucial in allowing us to manipulate SMS commands programmatically. 
 
