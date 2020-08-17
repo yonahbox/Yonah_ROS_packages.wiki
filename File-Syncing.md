@@ -11,4 +11,4 @@ With multiple aircrafts and some files (mission files, waypoint files, identifie
 
 ## Using the telegram link
 
-Using the [Telegram](Sync-Telegram) link, we are also able to send updated files to a specific device to 'force' an update. 
+Using the [Telegram](Sync-Telegram) link, we are also able to send updated files to a specific device to 'force' an update when Syncthing is down/paused. 
