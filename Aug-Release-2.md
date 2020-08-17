@@ -69,3 +69,10 @@ Future improvements for rqt:
 - Dynamic UI (hide the aircraft that are offline and only show online aircraft)
 - Proper data saving mechanism (upon crash rqt will start anew and will not keep any data from the previous run)
 - Further feature enhancements (see GitHub issues list)
+
+## Annex A
+Resources list that are useful
+- [rqt wiki page](http://wiki.ros.org/rqt)
+- [rqt tutorials](http://wiki.ros.org/rqt/Tutorials)
+- [Existing rqt plugins](http://wiki.ros.org/rqt/Plugins)
+- [Guide to PyQt with code samples](https://www.tutorialspoint.com/pyqt/pyqt_introduction.htm)
