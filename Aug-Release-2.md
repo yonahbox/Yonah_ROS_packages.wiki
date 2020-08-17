@@ -75,4 +75,5 @@ Resources list that are useful
 - [rqt wiki page](http://wiki.ros.org/rqt)
 - [rqt tutorials](http://wiki.ros.org/rqt/Tutorials)
 - [Existing rqt plugins](http://wiki.ros.org/rqt/Plugins)
-- [Guide to PyQt with code samples](https://www.tutorialspoint.com/pyqt/pyqt_introduction.htm)
+- [PyQt Beginners guide with code samples] (https://pythonbasics.org/pyqt-hello-world/)
+- [Another guide to PyQt](https://www.tutorialspoint.com/pyqt/pyqt_introduction.htm)
