@@ -22,7 +22,7 @@ The full inner-workings of the despatcher package have been detailed in our [doc
 
 ### The importance of modularization
 
-Anyone who is familiar with basic programming will understand the importance of ensuring readable code. This is more so in a software engineering project. What if someone wanted to add a new ground-to-air command? Or a new entry in our regular payload? As our despatcher code expanded to accomodate more features, we had to take these into account; hence the presence of modules such as "G2A" and "Regular Payload", consolidating common topics and making future development more streamlined.
+Anyone who is familiar with basic programming will understand the importance of ensuring readable code. This is more so in a software engineering project. What if someone wanted to add a new ground-to-air command? Or a new entry in our regular payload? As our despatcher code expanded to accommodate more features, we had to take these into account; hence the presence of modules such as "G2A" and "Regular Payload", consolidating common topics and making future development more streamlined.
 
 ### Security vs Convenience
 
@@ -35,7 +35,7 @@ But in the process of adding these restrictions, it also made our testing much l
 
 ## Identifiers
 
-This package is integral for all our communication links. During the early stages of the OGC, we had to specify the phone number for each device we were testing with. As we moved onto multiple aircraft control, this proved tedious. We also had to provide more than just the phone number; for example, the SBD link would require the Rockblock serial and IMEI numbers. All these data had to be manually input to the system. This was a potential source of error during actual ops: What if an operator inputed the wrong info or forgot to change the information for all the links? For these reasons, we decided to come up a simpler, consolidated addressing system.
+This package is integral for all our communication links. During the early stages of the OGC, we had to specify the phone number for each device we were testing with. As we moved onto multiple aircraft control, this proved tedious. We also had to provide more than just the phone number; for example, the SBD link would require the Rockblock serial and IMEI numbers. All these data had to be manually input to the system. This was a potential source of error during actual ops: What if an operator input the wrong info or forgot to change the information for all the links? For these reasons, we decided to come up a simpler, consolidated addressing system.
 
 ### The addressing system
 
@@ -55,7 +55,7 @@ We decided to store all the information in a JSON file. In this file, each ident
 
 ### Initial work and improvements
 
-The identifiers was initially implemented as a class, with each link had having its own instance of the class running at all times. This was inefficient and limiting; if the identifiers file was modified, each link had to refresh its copy of the identifer. Any new package would also need to have its own instance of the identifiers class running. This had the problem of having to specify the identifiers to each link we intended to launch. This was again a possible source of human error.
+The identifiers was initially implemented as a class, with each link had having its own instance of the class running at all times. This was inefficient and limiting; if the identifiers file was modified, each link had to refresh its copy of the identifier. Any new package would also need to have its own instance of the identifiers class running. This had the problem of having to specify the identifiers to each link we intended to launch. This was again a possible source of human error.
 
 To fix this, the identifiers class was broken into its own package, with its data accessible by custom ROS services. With these changes, we only needed one instance of the identifiers class running at any time; the different services made would provide all the information any link would need. This made it possible to implement new services to edit the file itself, so operators could use our GUI to edit the identifiers file and without any need to access the raw JSON format unless something had gone wrong.
 
@@ -76,15 +76,15 @@ To keep it simple, mission and waypoint files were kept human-readable and store
 
 ### RFF
 
-After the misson handling logic was thought through, the question of how to safely take off again after a delivery was genesised. It was not possible to have trained operators at each receiving site, which would make it dangerous for the plane to arm itself without first making sure that the payload has been removed and the area is cleared for takeoff. We settled on integrating a button which the personnel receiving the payload could easily press. Once pressed, a system of lights and buzzers (inspired by CUAV's button, LED and buzzer system used in the [2018 outback challenge](http://canberrauav.org.au/outback-challenge-2018-debrief/)) would warn people near the plane to stay clear and prepare for takeoff. 
+After the mission handling logic was thought through, the question of how to safely take off again after a delivery was genesised. It was not possible to have trained operators at each receiving site, which would make it dangerous for the plane to arm itself without first making sure that the payload has been removed and the area is cleared for takeoff. We settled on integrating a button which the personnel receiving the payload could easily press. Once pressed, a system of lights and buzzers (inspired by CUAV's button, LED and buzzer system used in the [2018 outback challenge](http://canberrauav.org.au/outback-challenge-2018-debrief/)) would warn people near the plane to stay clear and prepare for takeoff. 
 
-This button, LED and buzzer system was compiiled into a RFF ("Return-from-flight") package, with the documentation [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF). The RFF button uses one of the mission handling commands to upload the next waypoint file, while adding its own arm command and delay to provide sufficient time for people to clear the area. 
+This button, LED and buzzer system was compiled into a RFF ("Return-from-flight") package, with the documentation [here](https://github.com/yonahbox/Yonah_ROS_packages/wiki/RFF). The RFF button uses one of the mission handling commands to upload the next waypoint file, while adding its own arm command and delay to provide sufficient time for people to clear the area. 
 
 ## Statustext Handling
 
 In Yonah's operations, where the plane may be travelling long distances to deliver a payload, it is crucial to have information on the status of the aircraft at all times. While ArduPilot does have a statustext information stream where almost all information on the aircraft is published (these are the texts which appear in Mission Planner's "Messages" screen and MAVProxy's console), there are some which are not important to us. It is good to filter selected statustexts so that they do not clutter our GUI and save cost on sending them. As such, we found the need to apply filtering to the statustexts coming from MAVROS to better suit our needs. Sending them as a text string would also cost a large sum of money if a character-limited link was used (e.g. SMS, SBD); thus there was also a need to convert them to unique but short codes that could be easily decoded. 
 
-Since the statustexts were hardcoded into the ArduPilot code, it was easy enough to figure out exactly how the statustexts will be phrased and map it to a code. This is then sent over one of our three links to the Ground Control Station and decoded using the same mapping system to convert it back to a human-readable string for display on the GUI. The limiation of such a system is that the node will need to be edited as development continues and the statustexts that we need change over time.
+Since the statustexts were hardcoded into the ArduPilot code, it was easy enough to figure out exactly how the statustexts will be phrased and map it to a code. This is then sent over one of our three links to the Ground Control Station and decoded using the same mapping system to convert it back to a human-readable string for display on the GUI. The limitation of such a system is that the node will need to be edited as development continues and the statustexts that we need change over time.
 
 # Moving Forward
 
