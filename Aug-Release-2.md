@@ -54,9 +54,9 @@ In a system, human mistakes are the most dangerous, yet most preventable cause o
 
 A confirmation window will be triggered when the user makes certain important decisions or when the user skips certain steps. For example, ARM and DISARM buttons all have a confirmation window to prevent accidental clicks which can cause tragic accidents to happen. This confirmation window is also present when the user tries to ARM the aircraft before performing a pre-flight checklist. 
 
-Another preventive measure is the syncing of the aircraft info tab and the command window drop-down menu tab (see figure). When the user selects an aircraft info tab, the command window drop-down menu will automatically change to follow the aircraft info tab. This is to prevent the user from sending a command to the wrong aircraft because they are looking at the information of one aircraft but the command window is set to send to another aircraft. 
+Another preventive measure is the syncing of the aircraft info tab and the command window drop-down menu tab (see image below). When the user selects an aircraft info tab, the command window drop-down menu will automatically change to follow the aircraft info tab. This is to prevent the user from sending a command to the wrong aircraft because they are looking at the information of one aircraft but the command window is set to send to another aircraft. 
 
-![rqtsynced.png](images/ogc/development/rqt/rqtsyncannotation.png)
+![rqtsynced.png](images/ogc/development/rqt/rqtsyncedannotated.png)
 
 # Insights
 
