@@ -14,7 +14,7 @@ There are a few reasons why we chose to use rqt for our GUI:
 2. The Qt framework has quite a large number of users, and also there are quite a few well-developed open-sourced rqt plugin available
 3. It is written in python or C++ — languages that are familiar to our avionics team.
 
-(insert picture of rqt)
+![rqtmainpage.png](images/ogc/development/rqt/rqtmainpage.png)
 
 # Details
 
@@ -24,7 +24,7 @@ A full documentation on Yonah's rqt is also included in our [wiki](https://githu
 
 Once you have rqt running and opened, you should see an interface that looks something like the previous figure
 
-![rqtalpharelease.png](images/ogc/development/rqt/rqtalpharelease.png)
+![rqtalpharelease.png](images/ogc/development/rqt/rqtmainpageannotated.png)
 
 The User-Interface (UI) is segmented into 3 parts — waypoint window, command window and summary/aircraft info window. The names are quite explanatory -- the waypoint window shows the current waypoint of the aircraft and the percentage completion of a mission. The command window is responsible for sending commands to the aircraft. The summary window contains condensed information of each aircraft whereas the tabs next to it are the aircraft info window, which contains the detailed information for every aircraft.
 
@@ -56,7 +56,7 @@ A confirmation window will be triggered when the user makes certain important de
 
 Another preventive measure is the syncing of the aircraft info tab and the command window drop-down menu tab (see figure). When the user selects an aircraft info tab, the command window drop-down menu will automatically change to follow the aircraft info tab. This is to prevent the user from sending a command to the wrong aircraft because they are looking at the information of one aircraft but the command window is set to send to another aircraft. 
 
-[//insert](//insert) picture
+![rqtsynced.png](images/ogc/development/rqt/rqtsyncannotation.png)
 
 # Insights
 
