@@ -1,4 +1,4 @@
-# Required Hardware
+# Required Software
 
 This section lists the key software packages required to operate Yonah's ROS Packages
 
