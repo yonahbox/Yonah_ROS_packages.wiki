@@ -2,6 +2,15 @@
 
 This section lists the key hardware required to operate Yonah's ROS Packages
 
+[RUT955](#RUT955_Cellular_Router)
+[SIM Card](#SIM_Card)
+[Rockblock 9603](#Rockblock_9603)
+[Beaglebone Black Industrial](#Beaglebone_Black_Industrial)
+[Cube Black](#Cube_Black)
+[Wiz Serial to Ethernet](#Wiz_Serial_to_Ethernet)
+[Button & Buzzer](#Button_&_Buzzer)
+[Laptop](#Laptop)
+
 # Common
 
 Hardware that is required on both air and ground sides
@@ -26,17 +35,23 @@ The rockblock connects us to Iridium satellites in order for the SBD node to wor
 
 Hardware that is required exclusively on air side
 
-## Beaglebone Black
+## Beaglebone Black Industrial
 
-![Beaglebone Black](images/BBB.png)
+![Beaglebone Black Industrial](images/BBB.png)
 
-We use a Beaglebone Black as a companion computer to run all our custom software. It is linked to the router for communication with the ground. It is also the device which stores the mission files which will be needed by the autopilot. 
+We use a Beaglebone Black Industrial as a companion computer to run all our custom software. It is linked to the router for communication with the ground. It is also the device which stores the mission files which will be needed by the autopilot. 
 
 ## Cube Black
 
 ![Cube Black](images/Cube.png)
 
 The cube is the autopilot responsible for piloting the aircraft. 
+
+## Wiz Serial to Ethernet
+
+![W5500S2E_Z1](images/Wiz.jpg)
+
+The WIZ serial to ethernet board is used to physically link the Cube Black to our RUT955 so that data can be transferred between our companion computer and the cube, as well as with the ground control station to afford more command and control to the operators. 
 
 ## Button & Buzzer
 
