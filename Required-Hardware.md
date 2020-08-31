@@ -2,21 +2,21 @@
 
 This section lists the key hardware required to operate Yonah's ROS Packages
 
-[*RUT955](#RUT955_Cellular_Router)
+*[RUT955](#RUT955_Cellular_Router)
 
-[*SIM Card](#SIM_Card)
+*[SIM Card](#SIM_Card)
 
-[*Rockblock 9603](#Rockblock_9603)
+*[Rockblock 9603](#Rockblock_9603)
 
-[*Beaglebone Black Industrial](#Beaglebone_Black_Industrial)
+*[Beaglebone Black Industrial](#Beaglebone_Black_Industrial)
 
-[*Cube Black](#Cube_Black)
+*[Cube Black](#Cube_Black)
 
-[*Wiz Serial to Ethernet](#Wiz_Serial_to_Ethernet)
+*[Wiz Serial to Ethernet](#Wiz_Serial_to_Ethernet)
 
-[*Button & Buzzer](#Button_&_Buzzer)
+*[Button & Buzzer](#Button_&_Buzzer)
 
-[*Laptop](#Laptop)
+*[Laptop](#Laptop)
 
 # Common
 
