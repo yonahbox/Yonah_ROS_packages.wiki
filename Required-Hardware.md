@@ -3,7 +3,6 @@
 This section lists the key hardware required to operate Yonah's ROS Packages
 
 * [RUT955](#RUT955_Cellular_Router)
-
 * [SIM Card](#SIM_Card)
 
 * [Rockblock 9603](#Rockblock_9603)
