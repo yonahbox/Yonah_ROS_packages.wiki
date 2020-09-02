@@ -91,6 +91,18 @@ The script will ask for the phone number (in the format 6512345678). Once entere
 
 ### Syncthing
 
+By default, syncthing only allows access to its web ui from the device itself. This can be changed by editing the `~/.config/syncthing/config.xml` file. You will need to open the file (using some text editing program like `nano` or `vim`) and change the tag in `configuration` -> `gui` -> `address` from `127.0.0.1:8384` to `0.0.0.0:8384` and restart syncthing.
+
+Once it has started, you will be able to access the syncthing web ui at `<ip address of bone>:8384`
+
+In the bottom right of the web ui, select `Add Remote Device`
+- If you are connected to the same network as another device running syncthing, it will appear here, if not you will have to enter a device id
+- Ensure that you name the device correctly (this can help with identifiying the device later on)
+- In the sharing menu, select introducer and folder to share
+
+You will now have to go to the other devices and accept the device request and folder request. This has to be done on all devices to ensure proper syncing
+
+You may also need to restart syncthing for all the connections to occur properly
 
 ### AWS
 
