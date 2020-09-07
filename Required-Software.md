@@ -66,6 +66,7 @@ Software required on ground side
 
 **Packages**
 * OGC
+* Mavros
 
 **Description**
 
