@@ -26,21 +26,10 @@ Syncthing is a third party software that we use in order to sync all our operati
 
 Paramiko is the SSH module that we use for our ssh connections within our systems. This allows for data to be transferred between devices easily and securely. 
 
-### htop
-
-htop is a system monitor which helps us monitor the CPU usage on our aircraft. 
-
-### git
-
-Git is a version control system used so that our software is always up-to-date. 
-
 ### tmux
 
 tmux allows multiple terminal sessions to be accessed simultaneously in a single window, to allow all our nodes to be visible to the user. 
 
-### Nmap
-
-Nmap is used for our data (tech) package to allow communication with a mobile device through the internet. 
 
 # Air
 
