@@ -1,6 +1,4 @@
-# Yonah ROS Wiki
-
-[Home](https://github.com/yonahbox/Yonah_ROS_packages/wiki)
+# [Yonah ROS Wiki](https://github.com/yonahbox/Yonah_ROS_packages/wiki)
 
 ## [Getting Started](Getting-Started)
 
@@ -41,7 +39,6 @@
    * [Message Headers](Message-Headers)
    * [Regular Payload Design](Regular-Payload-Design)
    * [G2A Module](G2A)
-* [Full Message list](Full-Message-List)
 * [Mission Handling](Mission-Handling)
    * [RFF](RFF)
 * [Identifiers](Identifiers)
