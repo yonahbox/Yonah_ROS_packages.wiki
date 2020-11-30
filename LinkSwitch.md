@@ -46,16 +46,46 @@ The switcher maintains a watchdog instance for each client; e.g. if 1 ground ope
 
 The switcher monitors incoming data from each link by subscribing to the **ogc/from_telegram** and **ogc/from_sms** topics. When incoming data from a particular client is received, a trigger is sent to the watchdog instance for that link to reset itself.
 
-When the watchdog instance for a particular client reaches zero, a link switch is triggered by modifying the **self._link** variable within the watchdog instance. At the same time, a notification is published to the despatchers informing them of the link switch. This notification uses the following format:
+When the watchdog instance for a particular client reaches zero, a link switch is triggered by modifying the **self._link** variable within the watchdog instance. At the same time, a notification is published to the despatchers (through the **ogc/from_switcher** topic) informing them of the link switch. This notification uses the following format:
 
 * <"client sysid"> + <"target link to switch to">
 
-### Despatcher Nodes
+### Air despatcher
 
-### Parameters to be tuned
+The air despatcher subscribes to the **ogc/from_switcher** topic, which is monitored by the **check_switcher** function. The notifications from the switcher are used to control the time interval of each regular payload handler (there are 3 handlers, one for each link), and start/stop them if necessary.
+
+> **Note**
+>
+> As the current design assumes only one GCS, the "client sysid" field in the switcher notification is ignored by the air despatcher. It is possible to expand the air despatcher link switching logic to accomodate for multiple GCS scenarios (in which the design will look similar to the ground despatcher multi-aircraft handling), but this is not on the to-do list yet.
+
+### Ground despatcher
+
+Similar to the air despatcher, the ground despatcher subscribes to the **ogc/from_switcher** topic, which is monitored by the **check_switcher** function. However, there are two major differences:
+
+1. As the ground side does not send regular payload, a heartbeat message is sent instead. Heartbeats have similar [message headers](Message-Headers) as other messages, with a "h" msg prefix and "HB" in the data field.
+
+> It is possible that in the future, a "regular payload" sort of message can be transmitted from the ground side (e.g. to inform aircraft of the ground's location)
+
+2. To accomodate multi-aircraft handling, a **aircraft** class is used to monitor the link status and send heartbeats for each aircraft. An instance of this class is created for each aircraft being monitored.
+
+When **check_switcher** receives a notification from switcher, it checks the client (aircraft) sysid and passes the notification to the appropriate aircraft instance. The instance switches the link of that particular aircraft, changing the time intervals of each heartbeat handler and starting/stopping them if necessary. This means it is possible for multiple aircraft instances to be on different links, e.g. The GCS talks to Aircraft 1 over Telegram and Aircraft 2 over SBD.
+
+> The aircraft instance only handles heartbeats and link switching for now. In the future, it could be expanded to handle more aircraft-specific jobs (e.g. sending non-heartbeat messages); this will make the despatcher code cleaner.
 
 # Optimizations
+
+As the baseline algorithm is reactive, the switch only happens after an failure has occured (similar to the P term in a PID controller). E.g. when aircraft loses internet connection and stops sending and receive messages over Telegram, the watchdog on both sides will count down to zero before switching to SMS. Naturally, there will be delays involved.
+
+To speed up the response time to failure, optimizations are added to the linkswitch code. They exploit the speed of detecting a local failure, as well as predictive control (similar to the "D" in a PID controller) to trigger a link switch earlier.
 
 ## Telegram
 
 ## SMS
+
+# Parameters to be tuned
+
+## Baseline
+
+**Watchdog time**: Time (seconds) for watchdog on each link to count down to zero. List of 3 integers (one for each link). Defined as **self._max_time** in the watchdog class within the switcher node. Note that a separate instance of this list will be defined for each client (e.g. 2 instances will be called for one GCS communicating with 2 aircraft)
+
+## Optimizations
