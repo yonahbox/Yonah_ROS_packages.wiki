@@ -24,6 +24,7 @@ Currently, OGC supports the following message types:
 | Msg Type | Description                                                                             |
 |----------|-----------------------------------------------------------------------------------------|
 | a        | Acknowledgements. Sent by aircraft to acknowledge G2A commands                          |
+| h        | Heartbeat messages. Sent by GCS to let aircraft know that ground side is alive          |
 | m        | Mission sync. Used when syncing mission/waypoint files over air and ground (**_beta_**) |
 | r        | Regular payload                                                                         |
 | s        | Statustext messages. Used to interpret Ardupilot Statustexts                            |
@@ -31,27 +32,42 @@ Currently, OGC supports the following message types:
 | w        | Warn level commands/messages                                                            |
 | e        | Error level commands/messages                                                           |
 
-See the [full message list](Full-Message-List) to see which message types does each message fall under
-
 # Code Architecture
+
+## Rockblock Prefix
 
 The Rockblock Prefix is handled within the SBD Link Node. See the [SBD Link Documentation](SBD-Link#binary-compression-of-regular-payload) on how the prefix is added.
 
-The rest of the headers are handled by the despatcher nodes.
+## Headers Module
 
-Attaching headers to outgoing messages is done prior to being published to any of the link topics. In air despatcher, this is handled by `attach_headers`. In ground despatcher, this is handled by `handle_outgoing_messages`. The variables that store outgoing message headers are:
+The rest of the headers are handled by the **headers** module, located within the **scripts** folder of the **despatcher** package. The headers module is called by the despatchers to process incoming/outgoing messages. The list of functions and classes in the headers module are:
 
-* **severity**: Msg Prefix. Passed as a parameter to `attach_headers`. (@TODO: Rename this variable; the msg prefix isn't really a severity level since it contains prefixes like "statustext" and "regular")
+* **new_msg_chk**: A class to monitor the timestamp of the last received message
+* **is_new_msg**: Function that takes in the timestamp and sysid of an incoming message, check the timestamp against the timestamp of the last received message for that sysid. Returns True if incoming message timestamp is newer than that of the last received message.
+* **split_headers**: Take in a message that has headers attached, split the message into the payload + headers. Returns the headers, along with a list containing the payload split into words. Return None if message is of an invalid format.
+* **attach_headers**: Take in a list of prefixes, a list of suffixes, and the payload. Return the payload with all headers attached. Return None if the headers are invalid.
+
+## Outgoing messages
+
+Attaching headers to outgoing messages is done prior to being published to any of the link topics. In air despatcher, this is handled by `_attach_headers`. In ground despatcher, this is handled by `handle_outgoing_messages`. These functions call `attach_headers` from the headers module.
+
+The variables in the despatcher nodes that store outgoing message headers are:
+
 * **self._is_air**: Device Type. Hardcoded into air/gnd despatcher
 * **self._id**: SYS ID. Passed to the despatcher as a rosparam
+* The msg type prefix is declared as a character immediately prior to being passed to `attach_headers`
 * The UNIX Timestamp is calculated directly using rospy's gettime function
 
-Headers of incoming messages is handled by `check_incoming_msgs` in both air and gnd despatchers. The function will first check the timestamp and reject any "old" messages, before stripping out the headers. Note that any messages which do not follow the header conventions will be automatically rejected with an "Invalid Message Format" error
+## Incoming messages
+
+Headers of incoming messages are handled by `check_incoming_msgs` in both air and gnd despatchers. The function will first check the timestamp and reject any "old" messages by utilizing the `new_msg_chk` class from the headers module. Next, the headers are stripped out by calling `split_headers` from the headers module.
+
+Note that any messages which do not follow the header conventions will be automatically rejected with an "Invalid Message Format" error
 
 # Adding a new header
 
-If the header is unlikely to change during runtime (e.g. AG ID and NO), initialize it in the **\_\_init\_\_** function of the despatchers
+If the header is unlikely to change during runtime (e.g. AG ID and NO), initialize it in the `\_\_init\_\_` function of the despatchers
 
 If the header is likely to change during runtime (e.g. msg prefix), pass them as parameters to the respective handler functions (e.g. `attach_headers` for air despatcher)
 
-Update the handler functions accordingly to accomodate the new header
+Update the `split_headers` and `attach_headers` functions in the headers module to accomodate the new header, as well as the places in the despatcher nodes which call these functions. The **PREFIX_COUNT** and **SUFFIX_COUNT** at the top of the headers module should also be modified accordingly.
