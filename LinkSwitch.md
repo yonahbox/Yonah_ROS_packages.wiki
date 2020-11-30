@@ -80,7 +80,21 @@ To speed up the response time to failure, optimizations are added to the linkswi
 
 ## Telegram
 
+**Monitoring of router RSSI**
+
+The switcher node monitors the router's RSSI value using the RuTOS module. The monitoring is done in **monitor_router**. The RSSI value or status will be used to determine whether a local failure (due to lost internet or gsm connection) has occured, which will trigger an immediate link switch away from Telegram.
+
+> **TO-DO**
+>
+> The RSSI detection algorithm should be modified to predict potential drops in RSSI, instead of simply reacting to a low RSSI value; an approximation of RSSI signal behaviour is required. This will serve as the predictive "D" term for the overall linkswitch algorithm as mentioned above.
+
 ## SMS
+
+**Monitoring of router feedback**
+
+The switcher node monitors any feedback messages from the router's gsmctl system when sending a message over SMS. The SMS link node collects these feedback message and sends them over the **ogc/to_switcher** topic to the switcher node. If a "Timeout" or other error message occurs, it means a local failure has occured (e.g. router has lost connection, SIM card has run out of credits).
+
+When N successive "Timeout" messages (tracked using **self._timeout_counter**; see [Optimizations](#optimizations-1)) in a row are received, a link switch is triggered immediately.
 
 # Parameters to be tuned
 
@@ -89,3 +103,7 @@ To speed up the response time to failure, optimizations are added to the linkswi
 **Watchdog time**: Time (seconds) for watchdog on each link to count down to zero. List of 3 integers (one for each link). Defined as **self._max_time** in the watchdog class within the switcher node. Note that a separate instance of this list will be defined for each client (e.g. 2 instances will be called for one GCS communicating with 2 aircraft)
 
 ## Optimizations
+
+**RSSI threshold**: Threshold RSSI value below which router connectivity is considered low, and a link switch is triggered. Threshold is determined in **monitor_router**. It is recommended to set this threshold to -85, which is defined as a poor connection in [Teltonika's guide](https://wiki.teltonika-networks.com/view/Mobile_Signal_Strength_Recommendations#4G_.28LTE.29).
+
+**SMS timeout counter**: Number of gsmctl "Timeout" messages in a row to be received by the switcher node before a link switch is triggered. Defined as **self._timeout_counter** in switcher node, with the threshold set in **monitor_smsout**
