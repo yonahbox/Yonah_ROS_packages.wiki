@@ -37,19 +37,19 @@ Hardware that is required exclusively on air side
 
 ## Beaglebone Black Industrial
 
-![Beaglebone Black Industrial](images/BBB.png)
+![Beaglebone Black Industrial](images/getting-started/required-hardware/BBB.png)
 
 We use a Beaglebone Black Industrial as a companion computer to run all our custom software. It is linked to the router for communication with the ground. It is also the device which stores the mission files which will be needed by the autopilot. 
 
 ## Cube Black
 
-![Cube Black](images/Cube.png)
+![Cube Black](images/getting-started/required-hardware/Cube.png)
 
 The cube is the autopilot responsible for piloting the aircraft. 
 
 ## Wiz Serial to Ethernet
 
-![W5500S2E_Z1](images/Wiz.jpg)
+![W5500S2E_Z1](images/getting-started/required-hardware/Wiz.jpg)
 
 The WIZ serial to ethernet board is used to physically link the Cube Black to our RUT955 so that data can be transferred between our companion computer and the cube, as well as with the ground control station to afford more command and control to the operators. 
 
