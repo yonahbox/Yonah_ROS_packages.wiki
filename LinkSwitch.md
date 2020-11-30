@@ -44,15 +44,15 @@ The bulk of the link switch baseline algorithm is located in the switcher node, 
 
 The switcher maintains a watchdog instance for each client; e.g. if 1 ground operator communicates with 3 aircraft, then the switcher node on the ground side will maintain 3 watchdogs. The switcher node on each aircraft maintains only 1 watchdog timer (since there is only 1 ground). 
 
-The switcher monitors incoming data from each link by subscribing to the **ogc/from_telegram** and **ogc/from_sms** topics. When incoming data from a particular client is received, a trigger is sent to the watchdog instance for that link to reset itself.
+The switcher monitors incoming data from each link by subscribing to the `ogc/from_telegram` and `ogc/from_sms` topics. When incoming data from a particular client is received, a trigger is sent to the watchdog instance for that link to reset itself.
 
-When the watchdog instance for a particular client reaches zero, a link switch is triggered by modifying the **self._link** variable within the watchdog instance. At the same time, a notification is published to the despatchers (through the **ogc/from_switcher** topic) informing them of the link switch. This notification uses the following format:
+When the watchdog instance for a particular client reaches zero, a link switch is triggered by modifying the `self._link` variable within the watchdog instance. At the same time, a notification is published to the despatchers (through the `ogc/from_switcher` topic) informing them of the link switch. This notification uses the following format:
 
 * <"client sysid"> + <"target link to switch to">
 
 ### Air despatcher
 
-The air despatcher subscribes to the **ogc/from_switcher** topic, which is monitored by the **check_switcher** function. The notifications from the switcher are used to control the time interval of each regular payload handler (there are 3 handlers, one for each link), and start/stop them if necessary.
+The air despatcher subscribes to the `ogc/from_switcher` topic, which is monitored by the `check_switcher` function. The notifications from the switcher are used to control the time interval of each regular payload handler (there are 3 handlers, one for each link), and start/stop them if necessary.
 
 > **Note**
 >
@@ -60,15 +60,15 @@ The air despatcher subscribes to the **ogc/from_switcher** topic, which is monit
 
 ### Ground despatcher
 
-Similar to the air despatcher, the ground despatcher subscribes to the **ogc/from_switcher** topic, which is monitored by the **check_switcher** function. However, there are two major differences:
+Similar to the air despatcher, the ground despatcher subscribes to the `ogc/from_switcher` topic, which is monitored by the `check_switcher` function. However, there are two major differences:
 
 1. As the ground side does not send regular payload, a heartbeat message is sent instead. Heartbeats have similar [message headers](Message-Headers) as other messages, with a "h" msg prefix and "HB" in the data field.
 
 > It is possible that in the future, a "regular payload" sort of message can be transmitted from the ground side (e.g. to inform aircraft of the ground's location)
 
-2. To accomodate multi-aircraft handling, a **aircraft** class is used to monitor the link status and send heartbeats for each aircraft. An instance of this class is created for each aircraft being monitored.
+2. To accomodate multi-aircraft handling, a `aircraft` class is used to monitor the link status and send heartbeats for each aircraft. An instance of this class is created for each aircraft being monitored.
 
-When **check_switcher** receives a notification from switcher, it checks the client (aircraft) sysid and passes the notification to the appropriate aircraft instance. The instance switches the link of that particular aircraft, changing the time intervals of each heartbeat handler and starting/stopping them if necessary. This means it is possible for multiple aircraft instances to be on different links, e.g. The GCS talks to Aircraft 1 over Telegram and Aircraft 2 over SBD.
+When `check_switcher` receives a notification from switcher, it checks the client (aircraft) sysid and passes the notification to the appropriate aircraft instance. The instance switches the link of that particular aircraft, changing the time intervals of each heartbeat handler and starting/stopping them if necessary. This means it is possible for multiple aircraft instances to be on different links, e.g. The GCS talks to Aircraft 1 over Telegram and Aircraft 2 over SBD.
 
 > The aircraft instance only handles heartbeats and link switching for now. In the future, it could be expanded to handle more aircraft-specific jobs (e.g. sending non-heartbeat messages); this will make the despatcher code cleaner.
 
@@ -82,7 +82,7 @@ To speed up the response time to failure, optimizations are added to the linkswi
 
 **Monitoring of router RSSI**
 
-The switcher node monitors the router's RSSI value using the RuTOS module. The monitoring is done in **monitor_router**. The RSSI value or status will be used to determine whether a local failure (due to lost internet or gsm connection) has occured, which will trigger an immediate link switch away from Telegram.
+The switcher node monitors the router's RSSI value using the RuTOS module. The monitoring is done in `monitor_router`. The RSSI value or status will be used to determine whether a local failure (due to lost internet or gsm connection) has occured, which will trigger an immediate link switch away from Telegram.
 
 > **TO-DO**
 >
@@ -92,18 +92,18 @@ The switcher node monitors the router's RSSI value using the RuTOS module. The m
 
 **Monitoring of router feedback**
 
-The switcher node monitors any feedback messages from the router's gsmctl system when sending a message over SMS. The SMS link node collects these feedback message and sends them over the **ogc/to_switcher** topic to the switcher node. If a "Timeout" or other error message occurs, it means a local failure has occured (e.g. router has lost connection, SIM card has run out of credits).
+The switcher node monitors any feedback messages from the router's gsmctl system when sending a message over SMS. The SMS link node collects these feedback message and sends them over the `ogc/to_switcher` topic to the switcher node. If a "Timeout" or other error message occurs, it means a local failure has occured (e.g. router has lost connection, SIM card has run out of credits).
 
-When N successive "Timeout" messages (tracked using **self._timeout_counter**; see [Optimizations](#optimizations-1)) in a row are received, a link switch is triggered immediately.
+When N successive "Timeout" messages (tracked using `self._timeout_counter``; see [Optimizations](#optimizations-1)) in a row are received, a link switch is triggered immediately.
 
 # Parameters to be tuned
 
 ## Baseline
 
-**Watchdog time**: Time (seconds) for watchdog on each link to count down to zero. List of 3 integers (one for each link). Defined as **self._max_time** in the watchdog class within the switcher node. Note that a separate instance of this list will be defined for each client (e.g. 2 instances will be called for one GCS communicating with 2 aircraft)
+**Watchdog time**: Time (seconds) for watchdog on each link to count down to zero. List of 3 integers (one for each link). Defined as `self._max_time` in the watchdog class within the switcher node. Note that a separate instance of this list will be defined for each client (e.g. 2 instances will be called for one GCS communicating with 2 aircraft)
 
 ## Optimizations
 
-**RSSI threshold**: Threshold RSSI value below which router connectivity is considered low, and a link switch is triggered. Threshold is determined in **monitor_router**. It is recommended to set this threshold to -85, which is defined as a poor connection in [Teltonika's guide](https://wiki.teltonika-networks.com/view/Mobile_Signal_Strength_Recommendations#4G_.28LTE.29).
+**RSSI threshold**: Threshold RSSI value below which router connectivity is considered low, and a link switch is triggered. Threshold is determined in `monitor_router`. It is recommended to set this threshold to -85, which is defined as a poor connection in [Teltonika's guide](https://wiki.teltonika-networks.com/view/Mobile_Signal_Strength_Recommendations#4G_.28LTE.29).
 
-**SMS timeout counter**: Number of gsmctl "Timeout" messages in a row to be received by the switcher node before a link switch is triggered. Defined as **self._timeout_counter** in switcher node, with the threshold set in **monitor_smsout**
+**SMS timeout counter**: Number of gsmctl "Timeout" messages in a row to be received by the switcher node before a link switch is triggered. Defined as `self._timeout_counter` in switcher node, with the threshold set in `monitor_smsout`
