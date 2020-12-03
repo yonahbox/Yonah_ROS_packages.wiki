@@ -69,6 +69,22 @@ List of `device` objects for every aircraft
 
 Contains information required for the SBD link server communication link
 
+## Generating the list of valid devices
+
+Among the superset of `device` objects in the JSON file, a subset will be defined as **valid devices**, with their IDs known as **valid ids**. The purpose of having this subset is to ensure that a command does not accidentally get sent to an aircraft that is not scheduled to fly
+
+For example, among a fleet of 10 aircraft in a delivery node, all 10 aircraft are listed in the JSON file. If, on a particular day, Aircraft 5 is on the ground undergoing maintenance while the others are flying missions, we don't want the ground operator to send commands to Aircraft 5 by accident!
+
+However, manually specifying the valid devices and syncing them across all aircraft and GCS prior to each mission is time consuming and prone to errors. The existing [file syncing systems](File-Syncing) can help to sync the JSON file, but it doesn't help to solve human error (e.g. specifying a wrong ID for a particular device). The Fall 2020 upgrades to the Identifier system introduce a simple way to generate a list of valid devices and sync them across all aircraft/GCS,
+
+### Ground side
+
+### Admin Server Side
+
+### Air Side
+
+### Adding a new device
+
 ## Identifiers class
 
 The identifiers class handles all the interactions with the `identifiers.json` file. When an instance of the class is initialized, it reads the file and stores all the information in several lists. 
