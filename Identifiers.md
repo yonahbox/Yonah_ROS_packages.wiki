@@ -126,6 +126,11 @@ In the Fall 2020 upgrade, the method of adding a new device is:
 
 The current system of syncing valid IDs and adding a new device relies on communication via Telegram. This works only in the event of internet connection.
 
+In the event of connection loss or no cellular coverage, the fallback is to manually sync the valid IDs via ssh connections; currently there is no user-friendly way to do this. Proposed improvements to make the Identifier system resilient to no-internet situations are:
+
+* **Use SBD messaging**. Instead of sending messages purely by Telegram, send them over both Telegram and SBD; the admin server and devices (e.g. an aircraft waiting for valid ID list on startup) then act on whichever message is received first.
+* **Design a local, user-friendly ssh system**: This entails syncing the valid IDs within a local network that does not rely on internet connection.
+
 ## Identifiers class
 
 The identifiers class handles all the interactions with the `identifiers.json` file. When an instance of the class is initialized, it reads the file and stores all the information in several lists. 
