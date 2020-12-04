@@ -75,15 +75,56 @@ Among the superset of `device` objects in the JSON file, a subset will be define
 
 For example, among a fleet of 10 aircraft in a delivery node, all 10 aircraft are listed in the JSON file. If, on a particular day, Aircraft 5 is on the ground undergoing maintenance while the others are flying missions, we don't want the ground operator to send commands to Aircraft 5 by accident!
 
+The identifier system will block messages sent out to invalid devices, and reject incoming messages from the same devices. As the list of aircraft/GCS deployed for each mission can vary from day to day, the valid device subset will change frequently.
+
 However, manually specifying the valid devices and syncing them across all aircraft and GCS prior to each mission is time consuming and prone to errors. The existing [file syncing systems](File-Syncing) can help to sync the JSON file, but it doesn't help to solve human error (e.g. specifying a wrong ID for a particular device). The Fall 2020 upgrades to the Identifier system introduce a simple way to generate a list of valid devices and sync them across all aircraft/GCS,
 
 ### Ground side
 
+Prior to starting a mission, the RQT will display a window informing the ground operator to key in the list of valid device ids for that mission. Once the valid IDs are entered,
+
+* They will be saved in a file `~/.valid_ids`, which will be accessed by the identifiers on the ground side
+* They will be sent out to Yonah's centralised admin server via a Telegram message, to be dissemniated to all valid devices.
+
+> **Note**
+>
+> The GCS must already be a recognized device (i.e. its details should be in the JSON file stored in the admin server). Otherwise, its message to the admin server will be rejected.
+
 ### Admin Server Side
+
+Yonah's centralized AWS server contains a script called `telegram_admin` which runs 24/7.
+
+> **TO-DO**
+>
+> This script is currently located in the `src` folder of the telegram package. It will eventually be moved to the **Yonah_scripts** repo; link will be added when it is ready.
+
+The admin server maintains the master copy of the [JSON file](#The-JSON-file). Prior to each mission, when the GCS sends the list of valid IDs to the server, the server will refer to the JSON file and forward this list to all other devices in the list via Telegram.
+
+Why not let the GCS send the valid id list directly to all other devices instead of going through a server? Having a centralized server simplifies the overall communication structure and improves security (e.g. we no longer have to worry about how to send information to previously invalid devices which we want to add to the valid device subset).
+
+The admin server also serves another purpose: To add a new device and assign it a device ID in a user-friendly manner. This will be explained in [adding a new device](#Adding-a-new-device) section
 
 ### Air Side
 
+Prior to a mission, when the aircraft boots up, the OGC ROS nodes will not be running. Instead, a script called `tele_bone` will be running on the aircraft companion computer. The script waits for the admin server to send it the list of valid IDs.
+
+Once the valid IDs are received, they are stored in a file `~/.valid_ids`. The script terminates, and the OGC ROS nodes are auto launched. The identifiers node then refers to the file to access the subset of valid devices.
+
 ### Adding a new device
+
+In addition to syncing the valid ID list prior to a mission, the Fall 2020 upgrades to the Identifier system also make it easier to add a new device. Previously, adding a new device was done manually by adding the details to the JSON file, and adding the IDs to the OGC ROSlaunch files. Again, this was prone to human error (e.g. it is easy to specify a wrong ID in the ROSlaunch files).
+
+In the Fall 2020 upgrade, the method of adding a new device is:
+
+* When a new device is to be added, a GCS **that is already recognized by the admin server** (i.e. its details are in the admin server's JSON file) must be used to add the device
+* A popup window in the GCS RQT prompts the user to add the device details (e.g. ID, phone number, Rockblock IMEI)
+* The details are sent to the admin server, which adds them to the JSON file.
+* The admin server sends a telegram message to the added device, informing it of its assigned ID.
+* The device saves the ID into a file to be accesssed the next time the OGC nodes are being run.
+
+### Potential Improvements
+
+The current system of syncing valid IDs and adding a new device relies on communication via Telegram. This works only in the event of internet connection.
 
 ## Identifiers class
 
