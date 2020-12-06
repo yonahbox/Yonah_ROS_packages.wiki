@@ -28,11 +28,12 @@ Yonah's OGC serves to value add on the following:
 * SMS Telemetry
 * SBD (Satellite) Telemetry
 * Message Headers
+* Link Switching (Baseline)
 
 **Dani Purwadi**
 * RQT User Interface
 * Regular Payload
-* Feedback and Debug Message Design
+* Feedback Message Design
 
 **Rumesh Sudhaharan**
 * Telegram (Cellular Data) Telemetry
@@ -40,7 +41,7 @@ Yonah's OGC serves to value add on the following:
 * File Syncing
 
 **Wang Huachen**
-* Mission Handling
+* Mission Handling (including Return-From-Flight Ops)
 * Statustext Handling
 * SMS Telemetry
-* Return-From-Flight (Rff) Ops
+* Link Switching (Optimization)
