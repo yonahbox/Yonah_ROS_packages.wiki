@@ -42,7 +42,11 @@ The general format of the file is as follows
 		"rock7_username": "string",
 		"rock7_password": "string",
 		"aws_url": "string"
-	}
+	},
+        "admin": {
+                "number": "string",
+                "telegram_id": integer
+        }
 }
 ```
 ### device
@@ -92,11 +96,7 @@ Prior to starting a mission, the RQT will display a window informing the ground 
 
 ### Admin Server Side
 
-Yonah's centralized AWS server contains a script called `telegram_admin` which runs 24/7.
-
-> **TO-DO**
->
-> This script is currently located in the `src` folder of the telegram package. It will eventually be moved to the **Yonah_scripts** repo; link will be added when it is ready.
+Yonah's centralized AWS server contains a script called `ogc_admin` which runs 24/7.
 
 The admin server maintains the master copy of the [JSON file](#The-JSON-file). Prior to each mission, when the GCS sends the list of valid IDs to the server, the server will refer to the JSON file and forward this list to all other devices in the list via Telegram.
 
@@ -106,7 +106,7 @@ The admin server also serves another purpose: To add a new device and assign it 
 
 ### Air Side
 
-Prior to a mission, when the aircraft boots up, the OGC ROS nodes will not be running. Instead, a script called `tele_bone` will be running on the aircraft companion computer. The script waits for the admin server to send it the list of valid IDs.
+Prior to a mission, when the aircraft boots up, the OGC ROS nodes will not be running. Instead, a script called `telegram_bone` will be running on the aircraft companion computer. The script waits for the admin server to send it the list of valid IDs.
 
 Once the valid IDs are received, they are stored in a file `~/.valid_ids`. The script terminates, and the OGC ROS nodes are auto launched. The identifiers node then refers to the file to access the subset of valid devices.
 
