@@ -14,7 +14,7 @@ One possible issue with the automatic syncing is that while an aircraft is in th
 
 When syncthing is paused, it stops all communication with its peers, preventing any further file syncing.
 
-synchting currently does not resume once the mission has ended
+syncthing currently does not resume once the mission has ended
 
 ## syncthing class
 
@@ -28,7 +28,7 @@ Syncthing does not have a default API method to add new devices and folders. To 
 
 ## syncthing_node
 
-This node handles the interaction between the synchting class and the rest of our ROS system. It also keeps track of any changes made to the local files by syncthing and announces these changes in case any other node has to refresh the files.
+This node handles the interaction between the syncthing class and the rest of our ROS system. It also keeps track of any changes made to the local files by syncthing and announces these changes in case any other node has to refresh the files.
 
 ### ROS topics
  - [ogc/files/syncthing](#interacting-with-syncthing)
