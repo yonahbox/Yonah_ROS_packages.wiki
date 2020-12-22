@@ -64,4 +64,6 @@ To set up the admin account on AWS, you will need to clone the [yonah scripts](h
 
 # Ground Side Installation
 
+Clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo and go to the `setup` directory. run the `gcs_setup.sh` script. This script will install all the required packages and build telegram. At the end of the setup, it will ask for a phone number, this is the phone number that will be used by the GCS. It will the ask for an OTP sent to telegram. After this, it will ask for the admin phone number. This is the phone number used by the admin account. The script will pause after this is given and you will need another authorized GCS. In the authorized GCS, you will need to go to full menu>change identifiers>add new ground identifier and provide the required information. Once you click ok, it will send a message to admin which will set the device id for the ground device. The setup script on the ground device should have exited now and you can restart the GCS to complete the setup
+
 # Server Side Installation
