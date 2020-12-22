@@ -1,5 +1,4 @@
 # Syncthing
-*note: this work is still in beta and not considered stable for use just yet*
 
 ## About
 
@@ -22,6 +21,10 @@ synchting currently does not resume once the mission has ended
 This class acts the interface with the syncthing [REST API](https://docs.syncthing.net/dev/rest.html). The REST API requires an api key stored in `$HOME/.config/syncthing/config.xml`. This api key is extracted when the class is initialized.
 
 The `pause` and `resume` methods simply pause and resume the local syncthing instance runnning on the device. 
+
+### Adding new devices
+
+Syncthing does not have a default API method to add new devices and folders. To get around this, the `add_device` function gets the current configuration, edits it and sends it back with the new device and folder information in it. 
 
 ## syncthing_node
 
