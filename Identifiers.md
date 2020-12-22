@@ -73,6 +73,12 @@ List of `device` objects for every aircraft
 
 Contains information required for the SBD link server communication link
 
+### admin
+
+Contains details needed for communicating with the admin account
+
+`telegram_id` is the main field needed, the `number` field is there to make it easier to identify which number is acting as the admin.
+
 ## Generating the list of valid devices
 
 Among the superset of `device` objects in the JSON file, a subset will be defined as **valid devices**, with their IDs known as **valid ids**. The purpose of having this subset is to ensure that a command does not accidentally get sent to an aircraft that is not scheduled to fly
