@@ -149,22 +149,29 @@ These methods are exposed to the rest of the system as ROS services through the 
 
 This node creates the following services
 
-| Service 						| Service Type							| Description 	|
-| :---							| :---									| :---			|
-| /identifiers/get/number		| [GetDetails](#GetDetails)			| Get phone number associated with an identifier |
-| /identifiers/get/imei 		| [GetDetails](#GetDetails)			| Get imei number associated with an identifier	|
-| /identifiers/get/serial 		| [GetDetails](#GetDetails)			| Get serial number associated with an identifier	|
-| /identifiers/get/ids 			| [GetIds](#GetIds)	 				| Get list of all ids that exist in the identifiers file |
-| /identifiers/get/telegram_id 	| [GetDetails](#GetDetails)			| Get telegram_id associated with an identifier	|
-| /identifiers/get/all 			| [GetAllDetails](#GetAllDetails)		| Get the device object associated with an identifier	|
-| /identifiers/self/imei 		| [GetSelfDetails](#GetSelfDetails)	| Get imei number of own device	|
-| /identifiers/self/serial 		| [GetSelfDetails](#GetSelfDetails)	| Get serial number of own device |
-| /identifiers/self/sbd 		| [GetSBDDetails](#GetSBDDetails)		| Get SBD details needed for SBD communication	|
-| /identifiers/add/device 		| [AddNewDevice](#AddNewDevice)		| Add a new device to the identifiers file	|
-| /identifiers/add/telegram_id 	| [EditDevice](#EditDevice)			| Add the telegram_id for an existing device	|
-| /identifiers/edit/device 		| [AddTelegramId](#AddTelegramId)		| Edit an existing device in the identifiers file	|
-| /identifiers/check/proper 	| [CheckSender](#CheckSender)			| Perform a proper check to see if message was sent by a valid sender	|
-| /identifiers/check/lazy 		| [CheckSender](#CheckSender)			| Perform a lazy check (Check message headers) to see if message was sent by a valid sender. Mainly used in SBD rockblock to rockblock communication |
+| Service 							| Service Type							| Description 	|
+| :---								| :---									| :---			|
+| /identifiers/get/number			| [GetDetails](#GetDetails)				| Get phone number associated with an identifier |
+| /identifiers/get/imei 			| [GetDetails](#GetDetails)				| Get imei number associated with an identifier	|
+| /identifiers/get/serial 			| [GetDetails](#GetDetails)				| Get serial number associated with an identifier	|
+| /identifiers/get/ids 				| [GetIds](#GetIds)	 					| Get list of all ids that exist in the identifiers file |
+| /identifiers/get/telegram_id 		| [GetDetails](#GetDetails)				| Get telegram_id associated with an identifier	|
+| /identifiers/get/admin_id			| [GetDetails](#GetDetails)				| Get the telegram_id of admin |
+| /identifiers/get/valid_ids 		| [GetIds](#GetIds)						| Get list of valid_ids |
+| /identifiers/get/id 				| [GetId](#GetId)						| Get the id associated with the details given |
+| /identifiers/get/syncthing_ids	| [GetSyncthingIds](#GetSyncthingIds)	| Get all syncthing_ids in identifiers file |
+| /identifiers/get/all 				| [GetAllDetails](#GetAllDetails)		| Get the device object associated with an identifier	|
+| /identifiers/self/self_id			| [GetSelfDetails](#GetSelfDetails)		| Get the id of the device this is running on
+| /identifiers/self/imei 			| [GetSelfDetails](#GetSelfDetails)		| Get imei number of own device	|
+| /identifiers/self/serial 			| [GetSelfDetails](#GetSelfDetails)		| Get serial number of own device |
+| /identifiers/self/sbd 			| [GetSBDDetails](#GetSBDDetails)		| Get SBD details needed for SBD communication	|
+| /identifiers/add/device 			| [AddNewDevice](#AddNewDevice)			| Add a new device to the identifiers file	|
+| /identifiers/edit/device 			| [EditDevice](#EditDevice)				| Edit an existing device in the identifiers file	|
+| /identifiers/add/telegram_id 		| [AddTelegramId](#AddTelegramId)		| Add the telegram_id for an existing device	|
+| /identifiers/set/st_id 			| [SetDetails](#SetDetails)				| Set the syncthing id for a particular device |
+| /identifiers/set/valid_ids		| [SetIds](#SetIds)						| Set the valid ids for this session |
+| /identifiers/check/proper 		| [CheckSender](#CheckSender)			| Perform a proper check to see if message was sent by a valid sender	|
+| /identifiers/check/lazy 			| [CheckSender](#CheckSender)			| Perform a lazy check (Check message headers) to see if message was sent by a valid sender. Mainly used in SBD rockblock to rockblock communication |
 
 ## Services
 
@@ -181,7 +188,30 @@ All services using this service type return information about the opposite devic
 ### GetIds
 
 This service type is to get all the identifers that currently exist. It does not expect any input.
-Two `uint8_t` arrays are returned, `air_ids` contains all the identifiers in use for aircrafts and `ground_ids contains all the identifiers in use for GCS.
+Two `uint8_t` arrays are returned, `air_ids` contains all the identifiers in use for aircrafts and `ground_ids` contains all the identifiers in use for GCS.
+
+### GetId
+
+This service type is used to get the device id based on some information.
+The `type` field expects a an integer between 0 and 5
+
+| type 	| field			|
+| :---: | :---			|
+| 0		| label 		|
+| 1		| number 		|
+| 2		| imei 			|
+| 3		| rb_serial		|
+| 4		| telegram_id	|
+| 5		| syncthing_id 	|
+
+If the type of data being provided is a string, it should be put in `data` and if it is an integer, it should be put in `data_int`
+
+The service call returns a `uint8` called `id` contianing the id itself and a `bool` called `is_air` to indicate if the device is an air or ground device.
+
+### GetSyncthingIds
+
+This service type is used to get the syncthing ids stored in the identifiers file.
+`data` contains a string with all the ids separated by a space.
 
 ### GetAllDetails
 
@@ -256,6 +286,17 @@ The service expects the following inputs
 | telegram_id	| int64_t	|
 
 The service returns a boolean value indicating whether the operation was succesful.
+
+### SetDetails
+
+This service type is used to set the syncthing id for the device it is running on.
+The id is sent in the `data` field.
+The service returns a `bool` called `result` indicating whether the function was successful.
+
+### SetIds
+
+This service type is used to set the valid ids for the current session.
+The list of valid ids is sent as an `uint8` array. The service returns `result` as a `bool` to indicate whether the service call was successful.
 
 ### CheckSender
 
