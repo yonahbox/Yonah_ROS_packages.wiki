@@ -19,8 +19,8 @@ Follow [this](https://www.digikey.com/eewiki/display/linuxonarm/BeagleBone+Black
 
 ``` 
 git clone https://github.com/yonahbox/Yonah_scripts.git
-cd Yonah_scripts/Bonesetup
-bash 00_Bonesetup.sh
+cd Yonah_scripts/setup
+bash bone_setup.sh
 ```
 
 This will setup the bone with the required packages
@@ -39,28 +39,7 @@ gunzip --stdout <image.img.gz> | sudo dd bs=4M of=<device name>
 
 Once the process is completed, you can put the micro SD card into a beaglebone and boot it up.
 
-Now that you have a working version of Ubuntu 20.04 running on your bone, you need to get it up to date. Once the bone boots up, connect to it via SSH and run the following commands
-
-```
-sudo apt update
-sudo apt upgrade
-```
-
-It would also be a good idea to update the yonah packages as well
-
-```
-cd ~/Yonah_ROS_packages
-git pull
-cd ogc
-catkin_make
-```
-
-You will also need to create a new RSA key and convert it to be compatible with paramiko
-
-```
-ssh-keygen -t rsa
-ssh-keygen -p -m PEM -f ~/.ssh/id_rsa
-```
+The loaded image will begin its setup process once a user SSHs into it, this is to allow the script to receive some user input and inform the user when setup has completed. Once you SSH into the bone, it will immediately begin its setup process. It may ask for the sudo password a few times. At the end of the setup, it will ask for a phone number to set up telegram, this is the phone number that will be used by the device itself. After this, it will ask for an OTP. The OTP will be sent to the telegram account, so you will need another device with telegram authorized to receive the OTP. It will then ask for an admin number. This is the phone number used by the admin telegram account. Once this is done, you will need to use a GCS that has already been setup. Open rqt, go to full menu->change identifiers>add new air identifiers and fill in the appropriate information. Once you press ok, it will send a message to the admin account which will assign the new bone its device id and complete the setup. The bone will now print setup complete and exit the script. You can now reboot the bone to finish the setup.
 
 ## Post installation
 
@@ -79,32 +58,9 @@ chmod 700 /etc/dropbear
 chmod 600 /etc/dropbear/authorized_keys
 ```
 
-### Telegram
-If you followed the cloning method, you will need to setup telegram here, the scripting method should have already completed this. In order for the bone to communicate over telegram, it has to be authenticated with a telegram account. This can be done by running a script from the `yonah_scripts` repo
-
-```
-cd ~/Yonah_scripts/Bonesetup/telegram
-./tele_auth
-```
-
-The script will ask for the phone number (in the format 6512345678). Once entered, the number will receive an OTP that has to then be entered into the program.
-
-### Syncthing
-
-By default, syncthing only allows access to its web ui from the device itself. This can be changed by editing the `~/.config/syncthing/config.xml` file. You will need to open the file (using some text editing program like `nano` or `vim`) and change the tag in `configuration` -> `gui` -> `address` from `127.0.0.1:8384` to `0.0.0.0:8384` and restart syncthing.
-
-Once it has started, you will be able to access the syncthing web ui at `<ip address of bone>:8384`
-
-In the bottom right of the web ui, select `Add Remote Device`
-- If you are connected to the same network as another device running syncthing, it will appear here, if not you will have to enter a device id
-- Ensure that you name the device correctly (this can help with identifiying the device later on)
-- In the sharing menu, select introducer and folder to share
-
-You will now have to go to the other devices and accept the device request and folder request. This has to be done on all devices to ensure proper syncing
-
-You may also need to restart syncthing for all the connections to occur properly
-
 ### AWS
+
+To set up the admin account on AWS, you will need to clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo, go to the `setup/aws` directory and run `systemd_setup.sh`. This will download the required files, copy them to the correct location and enable the required systemd services for the script to function properly.
 
 # Ground Side Installation
 
