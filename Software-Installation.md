@@ -70,7 +70,7 @@ Clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo and go
 
 To set up the admin account on AWS, you will need to clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo, go to the `setup/aws` directory and run `systemd_setup.sh`. This will download the required files, copy them to the correct location and enable the required systemd services for the script to function properly.
 
-# Initial setup
+# Initial setup of identifiers system
 
 The initial setup of a new system with admin can be troublesome. The setup of a new GCS expects an admin account but a fresh install of an admin account has an empty identifiers file and so will not listen to any other GCS.
 
@@ -103,7 +103,9 @@ Therefore, there is a considerable amount of manual intervention required when d
 	}
 }
 ```
-At this stage, the gcs_telegram_id is the only value that needs to be accurate
+At this stage, the gcs_telegram_id is the only value that needs to be accurate.
+
+The `user_id` can be found by using the [@userinfobot](https://telegram.me/userinfobot) in telegram
 
 ### On GCS
 
