@@ -50,14 +50,9 @@ All messages received from tdlib will also have the `@type` key which can be che
 TDLib assigns each user a unique `user_id` which is needed to send messages to others. For private chats, `user_id` and `chat_id` are the same. The `user_id` can be obtained through several methods. 
 
  - calling `getChats()` will return a `chats` object containing a list of chat_ids. calling `getChat()` on these ids will return `chat` objects which contain the name of the users/groups that the user has in their chat list. calling `getUser()` on the chat_ids belonging to private chats will return `user` objects containing the `first_name`, `last_name`, `username` and `phone_number` (depending on privacy settings) of the user.
- - calling `getContacts()` will return a `users` object containing the user_ids of the numbers stored in contacts. `getUser()` can be called with these user_ids to get more details about the contact.
+ - The user can be added to contacts using `importContacts` and then calling `getContacts()` which will return a `users` object containing the user_ids of the numbers stored in contacts. `getUser()` can be called with these user_ids to get more details about the contact.
 
-The telegram link works by adding numbers given in the identifiers file (see identifiers section) to the contacts and then searching the contacts to get the user_id. The user_id is then stored in the identifiers file as well to avoid checking the contacts everytime.
-
-Due to the nature of the telegram link, its initialization is co-dependent on the `identifiers_server` node. The following diagram should explain the relationship
-
-
-![telegram identifiers init relationship](images/ogc/development/telegram/telegram_identifiers_init_flow.png)
+When a new device is added to the identifiers file, the `ogc_admin` script (in [yonah scripts](https://github.com/yonahbox/yonah_scripts)) will get the telegram `user_id` and add it to the identifiers file. This file is then synced to all the other devices. When the other devices try to send messages over telegram, it will retrieve the recipients `user_id` from the `identifiers_server` node and send the message 
 
 ### Functions
 The functions in the `Td` class are just wrappers to make it easier to interact with tdlib. A short description of what each function does is included in the script itself as comments.
@@ -76,6 +71,8 @@ The link requires the following services from the identifiers package in order t
  - `identifiers/get/telegram_id` - get the telegram user_id of a valid id
  - `identifiers/add/telegram_id` - add a telegram user_id to the identifiers file
  - `identifiers/check/proper` - Check if a received message is from a valid sender
+ - `identifiers/get/admin_id` - Get the user_id of the admin account
+ - `identifiers/self/self_id` - Get the device id of the device this is running on
 
 ## Sending Messages
 The link listens to 2 ROS topics to send messages, both topics expect a `LinkMessage` message.
@@ -95,13 +92,6 @@ The `data` attribute must the path to the file realtive to the `$HOME/Sync` dire
 The telegram user_id is obtained from the `identifiers/get/telegram_id` service using the value from the `id` attribute.
 
 The path to the file is also sent as a caption with the file.
-
-## Adding contacts
-The link listens to the `ogc/to_telegram/contact` for `ContactInfo` messages. the information received in this topic will be added to the telegram accounts contacts.
-
-Currently only the identifiers node sends messages over this topic. The flow of events within telegram once a request to add contact is as follows
-
-![telegram add contacts](images/ogc/development/telegram/get_telegram_id_for_identifiers.png)
 
 ## Receiving messages
 
