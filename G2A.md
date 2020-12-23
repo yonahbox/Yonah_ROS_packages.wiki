@@ -101,7 +101,7 @@ This finds &lt;wpfilename.txt&gt; and loads it into ArduPilot.
 </td>
         </tr>
         <tr>
-            <td rowspan=4>mission</td>
+            <td rowspan=3>mission</td>
             <td>load &lt;missionfilename.txt&gt;</td>
             <td>
             
