@@ -85,7 +85,7 @@ The interval for regular payloads will be changed to `self._interval_2`.
 See the string column of [this table](Regular-Payload-Design#Annex-A)
             
 </td>
-            <td>The aircraft will be set to the mode specified. </td>
+            <td>The aircraft will be set to the specified mode. </td>
         </tr>
         <tr>
             <td rowspan=2>wp</td>
@@ -114,10 +114,6 @@ This finds &lt;missionfilename.txt&gt; and loads it into the despatcher. Mission
             <td>Goes to the next waypoint file in the mission and loads it into ArduPilot. </td>
         </tr>
         <tr>
-            <td>write</td>
-            <td>Beta function</td>
-        </tr>
-        <tr>
             <td>update</td>
             <td>
             
@@ -127,7 +123,3 @@ This is a internal command used for [syncing of the waypoints folder](Mission-Sy
         </tr>
     </tbody>
 </table>
-
-# RQT
-
-Placeholder
