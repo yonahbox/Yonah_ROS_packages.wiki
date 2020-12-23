@@ -10,12 +10,13 @@ Every message transmitted across the OGC's links come with their own message hea
 | Msg Prefix | Lists the category which the message falls under (see "Message Types" section below) |
 | Device Type | Type of device that the message originated from.<br>1 = Originated from aircraft, 0 = originated from GCS.
 | System ID (SYS ID) | ID that is associated with the aircraft or GCS.<br>E.g. if the message originated from Aircraft 2, then this field contains "2". |
+| UUID | Universally Unique Identifier. An ID used to track Ground-to-Air commands and incremented by one for each new G2A command.<br>Used in [Feedback Message System](Feedback).<br>For non-G2A commands, this field is always zero |
 | UNIX Timestamp | Contains the UNIX Timestamp _at the time when the message was transmitted from the aircraft_. |
 | Payload | Main Payload |
 
 >**Important**
 >
->The entire message -- including its headers -- should not exceed 50 bytes.
+>The entire message -- including its headers -- should not exceed 50 bytes (this bottleneck is set by SBD, which expends 1 credit for every 50 bytes sent)
 
 # Message Types
 
@@ -25,7 +26,7 @@ Currently, OGC supports the following message types:
 |----------|-----------------------------------------------------------------------------------------|
 | a        | Acknowledgements. Sent by aircraft to acknowledge G2A commands                          |
 | h        | Heartbeat messages. Sent by GCS to let aircraft know that ground side is alive          |
-| m        | Mission sync. Used when syncing mission/waypoint files over air and ground (**_beta_**) |
+| m        | Mission sync. Used when syncing mission/waypoint files over air and ground              |
 | r        | Regular payload                                                                         |
 | s        | Statustext messages. Used to interpret Ardupilot Statustexts                            |
 | i        | Info level commands/messages. Reserved for any messages that don't fall into any of the msg types above. Also used for most G2A commands |
@@ -56,6 +57,7 @@ The variables in the despatcher nodes that store outgoing message headers are:
 * **self._is_air**: Device Type. Hardcoded into air/gnd despatcher
 * **self._id**: SYS ID. Passed to the despatcher as a rosparam
 * The msg type prefix is declared as a character immediately prior to being passed to `attach_headers`
+* The UUID is taken from the uuid field in the LinkMessage msg
 * The UNIX Timestamp is calculated directly using rospy's gettime function
 
 ## Incoming messages
@@ -71,3 +73,5 @@ If the header is unlikely to change during runtime (e.g. AG ID and NO), initiali
 If the header is likely to change during runtime (e.g. msg prefix), pass them as parameters to the respective handler functions (e.g. `attach_headers` for air despatcher)
 
 Update the `split_headers` and `attach_headers` functions in the headers module to accomodate the new header, as well as the places in the despatcher nodes which call these functions. The **PREFIX_COUNT** and **SUFFIX_COUNT** at the top of the headers module should also be modified accordingly.
+
+Next, update all other places which may use the headers (e.g. regular payload module, SBD) @TODO: Consolidate the regular payload and SBD header handling into the headers module.
