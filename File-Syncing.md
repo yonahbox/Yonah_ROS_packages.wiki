@@ -1,5 +1,4 @@
 # File Syncing
-*note: this work is still in beta and not considered stable for use just yet*
 
 ## About
 
@@ -7,7 +6,7 @@ With multiple aircrafts and some files (mission files, waypoint files, identifie
 
 ## Syncthing Method
 
-[Syncthing](Syncthing) is a thrid-party software which is able to sync specified folders across all devices in a predefined network using peer-to-peer communication. 
+[Syncthing](Syncthing) is a third-party software which is able to sync specified folders across all devices in a predefined network using peer-to-peer communication. 
 
 ## Telegram Method
 
@@ -19,7 +18,7 @@ Using the [Telegram](Sync-Telegram) link, we are also able to send updated files
 
 ## Fallover logic between both methods
 
-For an aircraft, syncthing is designed to pause when the aircraft is on a mission (i.e. not in base; the aircraft could be flying, or landed at the delivery point). When the aircraft is in base, syncthing is active and the telegram method is disabled (@TODO: Clarify this!).
+For an aircraft, syncthing is designed to pause when the aircraft is on a mission (i.e. not in base; the aircraft could be flying, or landed at the delivery point). When the aircraft is in base, syncthing is active and the telegram method is disabled (you can still use the telegram method, but a pop up will warn you).
 
 The reason behind this logic is to prevent undesired updates of the waypoint/mission files in the middle of a flight. When syncthing pauses, the telegram method becomes available to the ground operator, should they deem it necessary to manually update files on the aircraft (e.g. upload an emergency waypoint file to bring the aircraft back to base)
 
