@@ -22,29 +22,45 @@ This class acts the interface with the syncthing [REST API](https://docs.syncthi
 
 The `pause` and `resume` methods simply pause and resume the local syncthing instance runnning on the device. 
 
+### Getting current devices
+
+The `get_devices` function returns a list of syncthing device ids that have already been added to the local syncthing account
+
 ### Adding new devices
 
 Syncthing does not have a default API method to add new devices and folders. To get around this, the `add_device` function gets the current configuration, edits it and sends it back with the new device and folder information in it. 
 
+### Getting status
+
+The `check_paused` function returns a boolean indicating whether syncthing is currently paused or not. It returns `True` if syncthing is paused and `False` when it is not.
+
 ## syncthing_node
 
 This node handles the interaction between the syncthing class and the rest of our ROS system. It also keeps track of any changes made to the local files by syncthing and announces these changes in case any other node has to refresh the files.
+
+### ROS services
+
+the syncthing node currently offers the `syncthing/get/status` service of type [GetStatus](#GetStatus). This can be used to check if syncthing is currently paused.
+
+#### GetStatus
+
+This service type has no input parameters and returns a `bool` named `status` to indicate if syncthing is paused
 
 ### ROS topics
  - [ogc/files/syncthing](#interacting-with-syncthing)
  - [ogc/files/modified](#keeping-track-of-changes)
  - [ogc/files/conflict](#in-case-of-conflicts)
 
-### interacting with syncthing
+#### interacting with syncthing
 The node listens on the `ogc/files/syncthing` topic for any commands for syncthing. Currently only `pause` and `resume` are in use
 
-### Keeping track of changes
+#### Keeping track of changes
 
 [inotify](https://pypi.org/project/inotify/) is used to know if a local copy of the file has been changed by syncthing. inotify is a tool used to watch for changes made to the filesystem.
 
 If a file changes name from `.syncthing.<filename>.tmp` to `<filename>`, it is recognized as a change made by syncthing. The `<filename>` is then published to `ogc/files/modified` to inform all other nodes that a file has been changed in case they need to update themselves with the new files.
 
-### In case of conflicts
+#### In case of conflicts
 
 File conflicts can happen if a single file is updated at the same time by two devices. If a file conflict happens, syncthing saves both versions of the file with one of them in the form `<filename>.sync-conflict-<date>-<time>-<modifier device id>.<ext>`. If such a file is identified, `<filename>.<ext>` will be published to the `ogc/files/conflict` topic.
 
