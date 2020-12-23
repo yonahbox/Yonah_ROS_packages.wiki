@@ -103,9 +103,9 @@ Therefore, there is a considerable amount of manual intervention required when d
 	}
 }
 ```
-At this stage, the gcs_telegram_id is the only value that needs to be accurate.
+At this stage, the gcs telegram_id is the only value that needs to be accurate.
 
-The `user_id` can be found by using the [@userinfobot](https://telegram.me/userinfobot) in telegram
+The gc telegram_id can be found by using the [@userinfobot](https://telegram.me/userinfobot) in telegram. The bot returns `id` which has to be copied into the identifiers file.
 
 ### On GCS
 
