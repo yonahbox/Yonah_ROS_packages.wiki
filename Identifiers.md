@@ -1,7 +1,7 @@
 # Identifiers
 
 ## About
-To work in a multiple-aircraft scenario with multiple unique communication links, we needed an addressing method to uniquely identify each aircraft and ground control station (GCS) irrespsective of the link. We decided to identify each device with 2 integers.
+To work in a multiple-aircraft scenario with multiple unique communication links, we needed an addressing method to uniquely identify each aircraft and ground control station (GCS) irrespective of the link. We decided to identify each device with 2 integers.
 
 | Digit | Range | Description								|
 | :---:	| :---:	| :---	 									|
@@ -58,7 +58,7 @@ This is the object containing all the required information about a specific devi
 | number		| string	| Phone number associated with the device |
 | imei			| string	| IMEI number of the rockblock module for that device |
 | rb_serial		| string	| serial number of the rockblock module for that device |
-| telegram_id	| number	| telegram user_id for the phone number specifier, this value may not be present as it is only added if the phone number is successfuly added to a devices contacts |
+| telegram_id	| number	| telegram user_id for the phone number specifier, this value may not be present as it is only added if the phone number is successfully added to a devices contacts |
 | syncthing_id	| string	| syncthing device id, this is used for file syncing. Similar to telegram, this may not be present and is only added if the syncthing node is able to startup properly |
 
 ### ground
@@ -94,7 +94,7 @@ However, manually specifying the valid devices and syncing them across all aircr
 Prior to starting a mission, the RQT will display a window informing the ground operator to key in the list of valid device ids for that mission. Once the valid IDs are entered,
 
 * They will be saved in a file `~/.valid_ids`, which will be accessed by the identifiers on the ground side
-* They will be sent out to Yonah's centralised admin server via a Telegram message, to be dissemniated to all valid devices.
+* They will be sent out to Yonah's centralised admin server via a Telegram message, to be disseminated to all valid devices.
 
 > **Note**
 >
@@ -126,7 +126,7 @@ In the Fall 2020 upgrade, the method of adding a new device is:
 * A popup window in the GCS RQT prompts the user to add the device details (e.g. ID, phone number, Rockblock IMEI)
 * The details are sent to the admin server, which adds them to the JSON file.
 * The admin server sends a telegram message to the added device, informing it of its assigned ID.
-* The device saves the ID into a file to be accesssed the next time the OGC nodes are being run.
+* The device saves the ID into a file to be accessed the next time the OGC nodes are being run.
 
 ### Potential Improvements
 
@@ -187,7 +187,7 @@ All services using this service type return information about the opposite devic
 
 ### GetIds
 
-This service type is to get all the identifers that currently exist. It does not expect any input.
+This service type is to get all the identifiers that currently exist. It does not expect any input.
 Two `uint8_t` arrays are returned, `air_ids` contains all the identifiers in use for aircrafts and `ground_ids` contains all the identifiers in use for GCS.
 
 ### GetId
@@ -206,7 +206,7 @@ The `type` field expects a an integer between 0 and 5
 
 If the type of data being provided is a string, it should be put in `data` and if it is an integer, it should be put in `data_int`
 
-The service call returns a `uint8` called `id` contianing the id itself and a `bool` called `is_air` to indicate if the device is an air or ground device.
+The service call returns a `uint8` called `id` containing the id itself and a `bool` called `is_air` to indicate if the device is an air or ground device.
 
 ### GetSyncthingIds
 
@@ -253,7 +253,7 @@ This service expects the following input, their description is available in the 
 | imei 		| string 	|
 | rb_serial | string 	|
 
-The service returns a boolean value indicating whether the operation was succesful.
+The service returns a boolean value indicating whether the operation was successful.
 
 ### EditDevice
 
@@ -272,7 +272,7 @@ The service has the following inputs
 
 Only the information being changed has to be provided, the remaining are optional.
 
-The service returns a boolean value indicating whether the operation was succesful.
+The service returns a boolean value indicating whether the operation was successful.
 
 ### AddTelegramId
 
@@ -285,7 +285,7 @@ The service expects the following inputs
 | number 		| string 	|
 | telegram_id	| int64_t	|
 
-The service returns a boolean value indicating whether the operation was succesful.
+The service returns a boolean value indicating whether the operation was successful.
 
 ### SetDetails
 
@@ -307,4 +307,4 @@ This service type is used to check if an incoming message was sent by a valid se
 | details 		| string 	| The lazy check expects the message itself while the proper check expects the identifying information <br> user_id for telegram<br> phone number for SMS<br> serial number for SBD
 | link 			| uint8_t	| Possible values are:<br> 0: Telegram,<br> 1: SMS,<br> 2: SBD |
 
-The service returns a boolean value indicatio whether the message was sent from a valid sender
+The service returns a boolean value indication whether the message was sent from a valid sender
