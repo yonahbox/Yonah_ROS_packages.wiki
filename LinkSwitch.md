@@ -74,7 +74,7 @@ When `check_switcher` receives a notification from switcher, it checks the clien
 
 # Optimizations
 
-As the baseline algorithm is reactive, the switch only happens after an failure has occured (similar to the P term in a PID controller). E.g. when aircraft loses internet connection and stops sending and receive messages over Telegram, the watchdog on both sides will count down to zero before switching to SMS. Naturally, there will be delays involved.
+As the baseline algorithm is reactive, the switch only happens after a failure has occured (similar to the P term in a PID controller). E.g. when aircraft loses internet connection and stops sending and receive messages over Telegram, the watchdog on both sides will count down to zero before switching to SMS. Naturally, there will be delays involved.
 
 To speed up the response time to failure, optimizations are added to the linkswitch code. They exploit the speed of detecting a local failure, as well as predictive control (similar to the "D" in a PID controller) to trigger a link switch earlier.
 
@@ -88,13 +88,19 @@ The switcher node monitors the router's RSSI value using the RuTOS module. The m
 >
 > The RSSI detection algorithm should be modified to predict potential drops in RSSI, instead of simply reacting to a low RSSI value; an approximation of RSSI signal behaviour is required. This will serve as the predictive "D" term for the overall linkswitch algorithm as mentioned above.
 
+**Timeout**
+
+The switcher node monitors any feedback messages from the telegram API when sending a message over Telegram. The Telegram link node collects these feedback messages and sends them over the `ogc/to_switcher_telegram` topic to the switcher node. If the feedback for a particular message is not received by the node within 5 seconds of attempting to send the message, a "Timeout" will occur.
+
+When N successive "Timeout" messages (tracked using `self._timeout_counter``; see [Optimizations](#optimizations-1)) in a row are received, a link switch is triggered immediately.
+
 ## SMS
 
 **Monitoring of router feedback**
 
-The switcher node monitors any feedback messages from the router's gsmctl system when sending a message over SMS. The SMS link node collects these feedback message and sends them over the `ogc/to_switcher` topic to the switcher node. If a "Timeout" or other error message occurs, it means a local failure has occured (e.g. router has lost connection, SIM card has run out of credits).
+The switcher node monitors any feedback messages from the router's gsmctl system when sending a message over SMS. The SMS link node collects these feedback messages and sends them over the `ogc/to_switcher_sms` topic to the switcher node. If a "Timeout" or other error message occurs, it means a local failure has occurred (e.g. router has lost connection, SIM card has run out of credits).
 
-When N successive "Timeout" messages (tracked using `self._timeout_counter``; see [Optimizations](#optimizations-1)) in a row are received, a link switch is triggered immediately.
+A problem with the RUT955 router is that the router timeout is blocking and we will not be able to use other gsmctl functions such as reading messages or checking the RSSI after that happens. To counter this, we stop the functions which rely on gsmctl for 8 minutes before trying again. 
 
 # Parameters to be tuned
 
@@ -106,4 +112,4 @@ When N successive "Timeout" messages (tracked using `self._timeout_counter``; se
 
 **RSSI threshold**: Threshold RSSI value below which router connectivity is considered low, and a link switch is triggered. Threshold is determined in `monitor_router`. It is recommended to set this threshold to -85, which is defined as a poor connection in [Teltonika's guide](https://wiki.teltonika-networks.com/view/Mobile_Signal_Strength_Recommendations#4G_.28LTE.29).
 
-**SMS timeout counter**: Number of gsmctl "Timeout" messages in a row to be received by the switcher node before a link switch is triggered. Defined as `self._timeout_counter` in switcher node, with the threshold set in `monitor_smsout`
+**Telegram timeout counter**: Number of "Timeout" messages in a row to be received by the switcher node before a link switch is triggered. Defined as `self._timeout_counter` in switcher node, with the threshold set in `LinkSwitchTimeout.time`in the Telegram Link node. 
