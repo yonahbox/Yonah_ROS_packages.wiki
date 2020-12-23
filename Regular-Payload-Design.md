@@ -6,9 +6,9 @@ Regular Payload is a custom message that delivers key information regarding the 
 
 ### Code Architecture
 
-The message is initialised in `self.entries` under `/ogc_ws/src/despatcher/scripts/[regular.py](http://regular.py).` The values of each entry is passed from `air_despatcher.py` into methods in `regular.py` which converts it into a `RegularPayload` message and send it back to the `air_despatcher` to be sent to the ground.
+The message is initialised in `self.entries` under [`/ogc_ws/src/despatcher/scripts/regular.py`](https://github.com/yonahbox/Yonah_ROS_packages/blob/dev/ogc_ws/src/despatcher/scripts/regular.py). The values of each entry is passed from `air_despatcher.py` into methods in `regular.py` which converts it into a `RegularPayload` message and send it back to the `air_despatcher` to be sent to the ground.
 
-On the ground, `gnd_despatcher.py` receives the regular payload and parse the data using the `convert_to_rosmsg` method in `regular.py` and publish it to `rqt_mypkg` as a ROS message defined in `RegularPayload.msg`
+On the ground, `gnd_despatcher.py` receives the regular payload and parse the data using the `convert_to_rosmsg` method in `regular.py` and publish it to `yonah_rqt` as a ROS message defined in `RegularPayload.msg`
 
 ## Data Structure
 
@@ -54,7 +54,7 @@ It is located at `ogc_ws/src/scripts`, and this is where the parsing of the `Reg
     - [NOTE] if you are planning to add an entry, you must create a new method under `air_payload` class which is responsible for assigning a new value of the entry in `self.entries`.
 
 3. `my_module.py`
-This is located at `ogc_ws/src/rqt_mypkg/src/rqt_mypkg` and this is where the UI/display functions are located. To edit an entry there are a few sections that you must check beforehand
+This is located at `ogc_ws/src/yonah_rqt/src/yonah_rqt` and this is where the UI/display functions are located. To edit an entry there are a few sections that you must check beforehand
     - `regular_payload`
     The `gnd_despatcher.py` will pass the `RegularPayload.msg` as a ROS message as defined in `convert_to_rosmsg` and rqt receives it and pass it to `regular_payload` function. This is where the Signal-Slot is defined, if you are unclear about how a Signal-Slot function works, please refer to the [rqt wiki page](OGC-RQt). 
         - The important part of this is to check whether the entry is connected to the correct signal channel with the correct data type that is assigned to the channel (all the signals channels are defined in the `Communicate (QObject)` class. 
