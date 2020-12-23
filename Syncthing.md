@@ -14,8 +14,6 @@ One possible issue with the automatic syncing is that while an aircraft is in th
 
 When syncthing is paused, it stops all communication with its peers, preventing any further file syncing.
 
-syncthing currently does not resume once the mission has ended
-
 ## syncthing class
 
 This class acts the interface with the syncthing [REST API](https://docs.syncthing.net/dev/rest.html). The REST API requires an api key stored in `$HOME/.config/syncthing/config.xml`. This api key is extracted when the class is initialized.
