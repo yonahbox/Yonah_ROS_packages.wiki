@@ -66,9 +66,63 @@ Clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo and go
 
 # Server Side Installation
 
-### Systemd setup
+The server should be running Ubuntu 16.04, 18.04 or 20.04. 4 main steps are required in the server setup:
 
-To set up the admin account on AWS, you will need to clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo, go to the `setup/aws` directory and run `systemd_setup.sh`. This will download the required files, copy them to the correct location and enable the required systemd services for the script to function properly.
+1. Data Link (Tech) script
+2. Giving devices ssh access to the server
+3. Setting up of Apache2 server (for OGC SBD Link)
+4. Setting up of systemd service (for OGC Identifiers System)
+
+> The setup has been tested with Amazon Web Services (AWS) server. It should work on other services that also run Linux, but the installation procedures may be slightly different.
+## Data Link (Tech) script
+
+The script for Data Link (Tech) is **socket_server.py** and it can be found in the [Yonah_scripts](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/socket_server.py) folder. This script should be downloaded from the repository and added to the home folder of the server.
+
+After adding the script, the next step is to set the script to autostart on server bootup. This is done using crontab (@TODO: This will eventually be deprecated in favour of systemd, so as to standardize with other components of the server)
+
+* To edit crontab: Type crontab -e
+* At the end of the file, add the following line: python3 socket_server.py <aircraft no>&
+* E.g. if running Nemo 4 and 5 Data link on the server, the command will be python3 socket_server.py 4 5&
+* More info can be found in this [forum post on crontab](https://askubuntu.com/questions/814/how-to-run-scripts-on-start-up).
+
+## Giving devices ssh access to the server
+
+Devices that communicate using the Data Link (Tech) and OGC SBD Link require ssh access to the server. The simplest way to add them is to directly add the public RSA keys of these devices to the `~/.ssh/authorized_keys` file in the server. This has to be done using a device that already has prior access to the server.
+
+An alternate, automated method to add keys to the server is explained in this [post](https://serverfault.com/questions/201811/how-to-send-my-public-keys-to-ec2-server). However, this still requires a device with existing access to the server.
+
+## Setting up Apache2 service
+
+The Apache2 web hosting service is used to receive messages from Rockblock's servers (over the SBD Link) and forward them to the GCS. 
+
+To tnstall Apache2 web services; while ssh-ed into the server, type **sudo apt-get install apache2**
+
+Check that Apache2 is running by typing the server IP address in your browser; you should see the Apache 2 default web page. If Apache 2 doesn’t load, troubleshoot the following:
+
+* Ensure Apache 2 service is running: **sudo systemctl status apache2.service**
+* Ensure the security group of the server is configured to allow incoming HTTP requests on port 80 (e.g. if using AWS EC2, modify the security settings through the EC2 management console)
+* If the server has UFW firewall enabled, allow Apache 2 to access firewall:
+Check firewall status: sudo ufw status
+* If status shows that firewall is active, allow Apache 2 through the firewall using **sudo ufw allow ‘Apache Full’**
+* More information on the troubleshooting and setup process can be found [here](https://geekylane.com/set-up-an-apache2-webserver-on-ubuntu-18-04-ec2-instance-aws/) and [here](https://www.cloudbooklet.com/how-to-install-apache-on-ubuntu-amazon-ec2-instance-aws/)
+
+In order to receive information and interact with external parties, the Apache server must be configured to use the Common-Gateway-Interface (CGI). The following steps to enable CGI are taken from [this guide](https://code-maven.com/set-up-cgi-with-apache).
+* Enable the cgi.load mod with **cd /etc/apache2/mods-enabled** and **sudo ln -s ../mods-available/cgi.load**
+* Then reload apache2 with **sudo service apache2 reload**
+
+Next, create a folder which Apache has [permissions to read/write/execute](https://askubuntu.com/questions/6723/change-folder-permissions-and-ownership), otherwise a ["Permission Denied" error](https://stackoverflow.com/questions/33622113/python-cgi-script-permission-denied-when-writing-file) will be thrown when it tries to read and write data: 
+
+* The user and group that Apache belongs to is called **www-data**
+* The current design of the SBD link uses a file called `buffer.txt` in the folder `/satcomms_server`, located in the server root directory. Messages from the Rock 7 server will be posted to this file, and the GCS will call Apache to read this file and pass the information to it.
+* Create the folder and file in the server
+* Run **chown www-data:www-data /satcomms_server** (change folder ownership) and **chown www-data:www-data /satcomms_server/** (change ownership for all files in that folder)
+* Then do **ls -l /** and **ls -l /satcomms_server** to verify that the ownership of the entire folder and its files are transferred to www-data
+
+Finaly, upload SBD server-based files ([sbd_from_server.py](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/sbd_from_server.py) and [sbd_to_gcs.py](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/sbd_to_gcs.py)) into the server's **/usr/lib/cgi-bin** folder
+
+## Systemd setup
+
+To set up the admin account on the server, you will need to clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo, go to the `setup/aws` directory and run `systemd_setup.sh`. This will download the required files, copy them to the correct location and enable the required systemd services for the script to function properly.
 
 # Initial setup of identifiers system
 
