@@ -12,7 +12,7 @@ Mission handling does not have it's own node and is integrated into the despatch
 
 2. **Waypoint File**
 
-    The waypoint file is a file containing the coordinates of each waypoint along the way to a particular destination, and only contains 1 takeoff and landing. This contains all the fields required in the `mavros/Waypoint.msg` message and adds an additional 'last modified time' for the purposes of [file syncing](File-Syncing). 
+    The waypoint file is a file containing the coordinates of each waypoint along the way to a particular destination, and only contains 1 takeoff and landing. This contains all the fields required in the `mavros/Waypoint.msg` message. 
 
 3. **Mission File**
 
