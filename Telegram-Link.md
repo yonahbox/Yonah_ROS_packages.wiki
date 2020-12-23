@@ -13,7 +13,7 @@ Disadvantages
 
 ## Overview
 
-This link uses the JSON interface for [TDLib](https://github.com/tdlib/td) to communicate using telegram. Th `Td` class contains all the required functions to interact with `TDLib`.
+This link uses the JSON interface for [TDLib](https://github.com/tdlib/td) to communicate using telegram. The `Td` class contains all the required functions to interact with `TDLib`.
 
 ## Td
 
@@ -87,7 +87,7 @@ When message is received in the topic, the telegram link will call the `identifi
 ### Sending files
 The link listens to `ogc/to_telegram/file` to receive requests for sending files.
 
-The `data` attribute must the path to the file realtive to the `$HOME/Sync` directory and the `id` attribute must have a valid id from the identifiers file
+The `data` attribute must the path to the file relative to the `$HOME/Sync` directory and the `id` attribute must have a valid id from the identifiers file
 
 The telegram user_id is obtained from the `identifiers/get/telegram_id` service using the value from the `id` attribute.
 
