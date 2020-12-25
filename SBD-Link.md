@@ -174,8 +174,6 @@ The python struct module is used to perform the binary compression/uncompression
 
 ## Switching between RB-2-RB and server methods
 
-**_Note: This is a beta feature_**
-
 ![Switch State Machine](images/ogc/development/sbd-link/sbd_switch_state.png)
 
 _State machine detailing the switch between both methods_
