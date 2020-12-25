@@ -50,3 +50,4 @@
    * [RFF](RFF)
 * [RQt](OGC-RQt)
 * [Statustext Handling](Statustext)
+* [Planned Improvements](Planned-Improvements)
