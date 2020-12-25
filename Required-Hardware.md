@@ -65,4 +65,4 @@ Hardware that is required exclusively on ground side
 
 ## Laptop
 
-A laptop with Ubuntu 16.04 or 20.04 is required to run the Ground Control System to control a fleet of aircraft. 
+A laptop with Ubuntu 20.04 is required to run the Ground Control System to control a fleet of aircraft. 
