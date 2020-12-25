@@ -13,6 +13,8 @@ The "aircraft class" system used by the ground despatcher can be used by the air
 
 ## Feedback Message System
 
+The timeout parameters for single-tick and double-tick feedback are the same regardless of whether the link is on Telegram, SMS or SBD. This is not the most flexible; obviously, SBD needs a higher timeout than Telegram due to the differences in latency! The timeout parameters need to be separated for each link.
+
 ## Headers module
 
 The purpose of the headers module is to ensure that adding a new header is less troublesome since all handling of message headers is now consolidated in a single area. However, there are still several parts of the OGC code (e.g. RFF, SBD, Regular Payload) where the header implementation is still hardcoded.
@@ -26,6 +28,24 @@ The improvements that can be made are:
 * Maintain a list of parts in the OGC system that requires message header handling, so that it is easier to know where to change when modifying message headers.
 
 ## Identifiers
+
+The centralised admin system for assigning self and valid ids are user friendly and work well with internet connection. However, as Telegram is the only means of communication in this system, it falls apart when internet connection is down. Devices that initialise in areas without internet will be stuck forever waiting for the list of valid IDs.
+
+A means of communicating without internet, or even cellular connection, is required. There are two suggested methods:
+
+**Dual Telegram-SBD setup**
+
+The identifier request and response messages sent over Telegram can simultaneously sent over SBD, with devices acting on whichever message gets received first. The SBD link should be set up such that both air and ground can communicate with the admin server without cellular connnection, for example:
+
+* The ground sends a message to the admin server using the ground Rockblock (the link to the specific script in the admin server should be preconfigured in the Rock 7 admin console)
+* Upon receiving the message, the admin server does the necessary parsing and forwards all information to the Rock 7 servers, which in turn forward them to the aircrafts' Rockblocks.
+
+**Local SSH forwarding**
+
+The GCS can send the list of valid ids directly to each aircraft via ssh file transfer. However, the traditional method of connecting to the aircraft's wifi and then doing the ssh file transfer via command line is too complex. Should this route be taken, a system should be designed such that:
+
+* The GCS can automatically detect and connect to each aircraft's wifi in turn
+* After connecting, the ssh file transfer process (and overcoming potential conflicts in SHA fingerprinting) must be automated.
 
 ## SBD Link
 
@@ -55,3 +75,5 @@ There are a few messages that are handled internally within SBD (e.g. switch com
 The proposed solution is to revert to the traditional method of passing all messages to the despatcher nodes, and then notifying SBD of any required changes only when necessary.
 
 ## Regular Payload module
+
+The layout of the regular payload module is such that it is difficult to know which component of the regular payload list corresponds to which entry; this also leads to difficulty in adding or modifying entries in the regular payload.
