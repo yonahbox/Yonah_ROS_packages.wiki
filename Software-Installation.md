@@ -68,15 +68,27 @@ Clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo and go
 
 The server should be running Ubuntu 16.04, 18.04 or 20.04. 4 main steps are required in the server setup:
 
-1. Data Link (Tech) script
-2. Giving devices ssh access to the server
-3. Setting up of Apache2 server (for OGC SBD Link)
-4. Setting up of systemd service (for OGC Identifiers System)
+1. Initial setup of systemd and other critical files
+2. Data Link (Tech) script
+3. Giving devices ssh access to the server
+4. Setting up of Apache2 server (for OGC SBD Link)
 
-> The setup has been tested with Amazon Web Services (AWS) server. It should work on other services that also run Linux, but the installation procedures may be slightly different.
+> The setup is designed for Amazon Web Services (AWS) server. It should work on other services that also run Linux, but the installation procedures may be slightly different.
+
+## Initial setup
+
+To set up the admin account on the server, you will need to:
+1. SSH into the server
+2. Clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo into the server's home directory
+3. Go to the `setup/aws` directory and run `server_setup.sh`.
+
+This script will copy the Data Link (Tech), SBD and OGC service files to the correct location and enable the required systemd services for the OGC service to function properly.
+
+After this initial setup, the system will prompt you to do further manual configurations, which are shown below.
+
 ## Data Link (Tech) script
 
-The script for Data Link (Tech) is **socket_server.py** and it can be found in the [Yonah_scripts](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/socket_server.py) folder. This script should be downloaded from the repository and added to the home folder of the server.
+The script for Data Link (Tech) is **socket_server.py** and it can be found in the [Yonah_scripts](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/socket_server.py) folder. This script should already have been copied to the server's home folder in the initial setup step; if not, copy it manually.
 
 After adding the script, the next step is to set the script to autostart on server bootup. This is done using crontab (@TODO: This will eventually be deprecated in favour of systemd, so as to standardize with other components of the server)
 
@@ -118,11 +130,7 @@ Next, create a folder which Apache has [permissions to read/write/execute](https
 * Run **chown www-data:www-data /satcomms_server** (change folder ownership) and **chown www-data:www-data /satcomms_server/** (change ownership for all files in that folder)
 * Then do **ls -l /** and **ls -l /satcomms_server** to verify that the ownership of the entire folder and its files are transferred to www-data
 
-Finaly, upload SBD server-based files ([sbd_from_server.py](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/sbd_from_server.py) and [sbd_to_gcs.py](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/sbd_to_gcs.py)) into the server's **/usr/lib/cgi-bin** folder
-
-## Systemd setup
-
-To set up the admin account on the server, you will need to clone the [yonah scripts](https://github.com/yonahbox/yonah_scripts) repo, go to the `setup/aws` directory and run `systemd_setup.sh`. This will download the required files, copy them to the correct location and enable the required systemd services for the script to function properly.
+Finaly, ensure that SBD server-based files ([sbd_from_server.py](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/sbd_from_server.py) and [sbd_to_gcs.py](https://github.com/yonahbox/Yonah_scripts/blob/master/AWS/sbd_to_gcs.py)) are present in the server's **/usr/lib/cgi-bin** folder. They should already have been copied over in the initial setup step
 
 # Initial setup of identifiers system
 
