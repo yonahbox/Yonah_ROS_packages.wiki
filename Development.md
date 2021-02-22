@@ -15,6 +15,9 @@ The Ops Ground Control is designed around the ROS framework in a Linux environme
 
 While most packages have two separate environments - one for the aircraft and one for the ground - some packages contain nodes that can run symmetrically on both air and ground (e.g. telegram link)
 
+The nodes and their communication on the **ground side** can be easily visualised using the RQT Graphing tool:
+
+![OGC Rosgraph](images/ogc/development/ogc_rosgraph.png)
 # Package Breakdown
 
 | Package   | Node(s)        | Category   | Description						    |
