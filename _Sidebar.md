@@ -6,9 +6,12 @@
 * [Required Software](Required-Software)
 * [Software Installation](Software-Installation)
 
-## Ops Ground Control (OGC)
+## [Data and SMS (Tech)](Data-SMS-Tech)
 
-### [Overview](Ops-Ground-Control-(OGC))
+* Data (Tech)
+* SMS (Tech)
+
+## [Ops Ground Control (OGC)](Ops-Ground-Control-(OGC))
 
 ### Setup
 
