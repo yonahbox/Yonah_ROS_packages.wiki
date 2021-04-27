@@ -9,11 +9,13 @@ The air and ground despatchers are kept as separate nodes.
 * The ground despatcher creates a new aircraft class for each aircraft, to monitor link status and heartbeat sending for each aircraft.
 * The air despatcher monitors link status and heartbeat sending in its main class; it does not spawn a separate class for each GCS as the current assumes a single GCS in the overall system.
 
-The "aircraft class" system used by the ground despatcher can be used by the air despatcher to accomodate **multi-GCS scenarios**. This would help to make both despatchers more symmetrical, making it easier to modularize the code for both nodes.
+The "aircraft class" system used by the ground despatcher can be used by the air despatcher to accommodate **multi-GCS scenarios**. This would help to make both despatchers more symmetrical, making it easier to modularize the code for both nodes.
 
 ## Feedback Message System
 
 The timeout parameters for single-tick and double-tick feedback are the same regardless of whether the link is on Telegram, SMS or SBD. This is not the most flexible; obviously, SBD needs a higher timeout than Telegram due to the differences in latency! The timeout parameters need to be separated for each link.
+
+In addition, a more effective way (Jacobson's algorithm) of calculating the watchdog heartbeat timeout parameter for the switcher node was added in the [Yonah OGC v2.1 release](https://github.com/yonahbox/Yonah_ROS_packages/releases/tag/ogc_v2.1). This feature should be extended to calculating the timeout parameters for the feedback message system as well.  
 
 ## Headers module
 
